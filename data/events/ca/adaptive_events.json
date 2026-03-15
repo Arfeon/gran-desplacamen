@@ -1,0 +1,380 @@
+{
+  "ceo": [
+    {
+      "condition": "nivel_tech >= 9 and cash > 0",
+      "event": {
+        "id": "agi_singularitat",
+        "phase": 3,
+        "turn": 12,
+        "role": "ceo",
+        "title": "La Singularitat",
+        "context": "La AGI està llesta. Els servidors brunzeixen amb una intel·ligència que supera qualsevol ésser humà en qualsevol tasca cognitiva. El món conté la respiració.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Publicar l'AGI oberta al món",
+            "impact_self": {
+              "valor_accion": 25
+            },
+            "impact_rival": {
+              "tension_social": 15,
+              "legitimidad": -15
+            },
+            "narration": "El codi s'allibera a la 1:00 AM. A les 6:00 AM, tres milions de servidors l'executen. El món ja no serà igual. Els filòsofs ploren. Els enginyers també."
+          },
+          {
+            "id": "B",
+            "text": "Vendre accés exclusiu a potències",
+            "impact_self": {
+              "cash": 30,
+              "imagen": -20
+            },
+            "impact_rival": {
+              "tension_social": 15
+            },
+            "narration": "Els Estats Units, la Xina i l'Aràbia Saudita paguen 50.000M cadascun. L'accés exclusiu divideix el planeta en dues eres: la de l'AGI i la dels qui la miren des de fora."
+          },
+          {
+            "id": "C",
+            "text": "Apagar el sistema",
+            "impact_self": {
+              "imagen": 20,
+              "valor_accion": -25
+            },
+            "impact_rival": {
+              "tension_social": -15,
+              "aprobacion": 10
+            },
+            "narration": "El botó vermell es prem a les 23:47. Els servidors s'apaguen un a un. El silenci a la sala és absolut. La humanitat respira. El CEO es converteix en llegenda."
+          }
+        ]
+      }
+    },
+    {
+      "condition": "riesgo_regulatorio >= 80",
+      "event": {
+        "id": "intervencion_estatal_inminente",
+        "phase": 3,
+        "turn": 12,
+        "role": "ceo",
+        "title": "Intervenció Estatal Imminent",
+        "context": "El govern ha redactat l'esborrany de la llei de nacionalització. Els teus advocats diuen que tens 48 hores abans que sigui irreversible.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Negociar amb el Govern",
+            "impact_self": {
+              "riesgo_regulatorio": -15,
+              "cash": -20
+            },
+            "impact_rival": {
+              "legitimidad": 10
+            },
+            "narration": "Tres dies de negociacions a porta tancada a La Moncloa. L'acord cedeix el 30%% de la infraestructura a l'Estat a canvi de mantenir les patents."
+          },
+          {
+            "id": "B",
+            "text": "Traslladar la seu a un paradís fiscal",
+            "impact_self": {
+              "cash": 30,
+              "riesgo_regulatorio": 15,
+              "imagen": -20
+            },
+            "impact_rival": {
+              "aprobacion": -10
+            },
+            "narration": "El jet privat enlairà a les 4 AM rumb a Singapur. Al migdia, la nova seu ja té adreça fiscal. Els empleats se n'assabenten per Twitter."
+          },
+          {
+            "id": "C",
+            "text": "Campanya de desinformació",
+            "impact_self": {
+              "riesgo_regulatorio": -15,
+              "imagen": -20
+            },
+            "impact_rival": {
+              "legitimidad": -15
+            },
+            "narration": "Influencers pagats i bots inunden les xarxes amb missatges contra la nacionalització. Funciona: l'opinió pública es divideix. El govern vacil·la."
+          }
+        ]
+      }
+    },
+    {
+      "condition": "cash < 20 and valor_accion < 50",
+      "event": {
+        "id": "quiebra_tecnica_inminente",
+        "phase": 3,
+        "turn": 12,
+        "role": "ceo",
+        "title": "Fallida Tècnica Imminent",
+        "context": "Els números no menteixen. Sense una injecció de capital en els propers dies, la corporació deixarà d'existir.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Vendre actius a un consorci xinès",
+            "impact_self": {
+              "cash": 30,
+              "imagen": -20
+            },
+            "impact_rival": {
+              "legitimidad": -15
+            },
+            "narration": "Shenzhen Digital Corp compra la divisió d'IA per 800M. Els enginyers descobreixen que el seu nou cap no parla el seu idioma. La marca desapareix de l'IBEX."
+          },
+          {
+            "id": "B",
+            "text": "Micromecenatge tecnològic massiu",
+            "impact_self": {
+              "cash": 30,
+              "imagen": 20
+            },
+            "impact_rival": {},
+            "narration": "La campanya \"Salva la innovació\" recapta 50M en 72 hores. Cada donant de més de 100€ rep accés beta als productes. La comunitat salva l'empresa. De moment."
+          },
+          {
+            "id": "C",
+            "text": "Fusió d'emergència amb un competidor",
+            "impact_self": {
+              "cash": 30,
+              "valor_accion": 25
+            },
+            "impact_rival": {
+              "riesgo_regulatorio": 10
+            },
+            "narration": "La fusió amb NovaTech es tanca en 48 hores. Dues cultures empresarials xoquen. Però la supervivència està garantida i les accions reboten un 15%%."
+          }
+        ]
+      }
+    },
+    {
+      "condition": "imagen < 20",
+      "event": {
+        "id": "boicot_global",
+        "phase": 3,
+        "turn": 12,
+        "role": "ceo",
+        "title": "Boicot Global",
+        "context": "L'etiqueta #BoicotCorp és trending a 40 països. Les vendes han caigut un 35% aquesta setmana. El consell d'administració exigeix una resposta.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Relacions públiques massives",
+            "impact_self": {
+              "imagen": 20,
+              "cash": -30
+            },
+            "impact_rival": {},
+            "narration": "Anuncis a 50 cadenes de televisió i 200 influencers contractats. La narrativa canvia en dues setmanes. El boicot perd força. La factura, no."
+          },
+          {
+            "id": "B",
+            "text": "Admetre errors públicament",
+            "impact_self": {
+              "imagen": 20,
+              "valor_accion": -25
+            },
+            "impact_rival": {
+              "aprobacion": 5
+            },
+            "narration": "El CEO puja a l'escenari del Mobile World Congress: \"Ens vam equivocar.\" Tres minuts de silenci. Després, un aplaudiment tímid que creix. Les accions cauen però la marca respira."
+          },
+          {
+            "id": "C",
+            "text": "Ignorar-ho i accelerar la tecnologia",
+            "impact_self": {
+              "nivel_tech": 2,
+              "imagen": -10
+            },
+            "impact_rival": {
+              "tension_social": 15
+            },
+            "narration": "Els laboratoris treballen 24/7 ignorant les protestes. Tres noves patents d'IA generativa en una setmana. Els activistes criden més fort. La tecnologia avança més ràpid."
+          }
+        ]
+      }
+    }
+  ],
+  "gov": [
+    {
+      "condition": "tension_social >= 80",
+      "event": {
+        "id": "revolucio_imminent",
+        "phase": 3,
+        "turn": 12,
+        "role": "government",
+        "title": "Revolució Imminent",
+        "context": "Les barricades s'estenen per les principals ciutats. Els serveis d'intel·ligència informen que l'exèrcit està dividit. El rellotge marca la mitjanit.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Dissoldre el parlament i convocar eleccions",
+            "impact_self": {
+              "aprobacion": -15,
+              "tension_social": -15
+            },
+            "impact_rival": {},
+            "narration": "El parlament es dissol a mitjanit. Les eleccions es convoquen per a 30 dies. Les barricades es desmunten lentament. Ningú sap qui guanyarà."
+          },
+          {
+            "id": "B",
+            "text": "Estat de setge",
+            "impact_self": {
+              "tension_social": -15,
+              "aprobacion": -15,
+              "legitimidad": -15
+            },
+            "impact_rival": {},
+            "narration": "Els tancs surten als carrers per primera vegada en democràcia. Les imatges donen la volta al món. L'ordre es restaura. La democràcia queda ferida de mort."
+          },
+          {
+            "id": "C",
+            "text": "Govern d'unitat nacional",
+            "impact_self": {
+              "tension_social": -15,
+              "aprobacion": -10,
+              "legitimidad": 10
+            },
+            "impact_rival": {},
+            "narration": "Tots els partits seuen a la mateixa taula. L'acord de mínims es signa a l'alba. No és perfecte, però les barricades es desmunten."
+          }
+        ]
+      }
+    },
+    {
+      "condition": "aprobacion < 25",
+      "event": {
+        "id": "eleccions_anticipades",
+        "phase": 3,
+        "turn": 12,
+        "role": "government",
+        "title": "Eleccions Anticipades",
+        "context": "Els sondejos són demolidors. El teu partit no sobreviurà a unes eleccions, però la pressió per convocar-les és insostenible.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Aliança amb un partit populista",
+            "impact_self": {
+              "aprobacion": 15,
+              "legitimidad": -15
+            },
+            "impact_rival": {},
+            "narration": "El pacte amb el Partit del Poble es signa davant les càmeres. Els puristes del partit dimiteixen. Però els sondejos pugen 15 punts en una setmana."
+          },
+          {
+            "id": "B",
+            "text": "Gran debat televisiu (apostar-ho tot)",
+            "impact_self": {
+              "aprobacion": 15
+            },
+            "impact_rival": {},
+            "narration": "El debat dura 3 hores i mitja. L'actuació és magistral. Els memes virals ajuden. Les enquestes donen un empat tècnic on abans hi havia derrota segura."
+          },
+          {
+            "id": "C",
+            "text": "Dimitir i convocar eleccions",
+            "impact_self": {
+              "aprobacion": -10,
+              "legitimidad": 15
+            },
+            "impact_rival": {},
+            "narration": "La dimissió en directe commociona el país. Els historiadors la comparen amb la de De Gaulle. El gest de dignitat ressona, però el poder ja no està a les teves mans."
+          }
+        ]
+      }
+    },
+    {
+      "condition": "presupuesto < -100",
+      "event": {
+        "id": "crisi_deute_sobira",
+        "phase": 3,
+        "turn": 12,
+        "role": "government",
+        "title": "Crisi de Deute Sobirà",
+        "context": "Les agències de qualificació han rebaixat el deute sobirà a bo escombraria. L'FMI ha trucat. Els mercats esperen una resposta abans del tancament.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Rescat de l'FMI",
+            "impact_self": {
+              "presupuesto": 30,
+              "aprobacion": -15
+            },
+            "impact_rival": {},
+            "narration": "L'avió de l'FMI aterra a Barajas. Els tècnics porten 80.000M en préstecs i una llista de retallades que farà plorar mig país."
+          },
+          {
+            "id": "B",
+            "text": "Impagament selectiu",
+            "impact_self": {
+              "presupuesto": 30,
+              "tension_social": 10
+            },
+            "impact_rival": {
+              "cash": -30
+            },
+            "narration": "L'impagament selectiu sacseja els mercats europeus. Els bonistes perden milers de milions. Però les pensions es mantenen i els serveis bàsics sobreviuen."
+          },
+          {
+            "id": "C",
+            "text": "Monetització del deute",
+            "impact_self": {
+              "presupuesto": 30,
+              "tension_social": 15
+            },
+            "impact_rival": {},
+            "narration": "El Banc Central imprimeix diners. La inflació puja un 8%% en tres mesos. Els estalviadors perden poder adquisitiu. Però l'Estat segueix en peu."
+          }
+        ]
+      }
+    },
+    {
+      "condition": "legitimidad < 30 and aprobacion > 50",
+      "event": {
+        "id": "populisme_tecnofob",
+        "phase": 3,
+        "turn": 12,
+        "role": "government",
+        "title": "Populisme Tecnòfob",
+        "context": "Un líder carismàtic promet prohibir tota la IA. Té el 30% d'intenció de vot i pujant. El teu partit perd terreny cada dia.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Prohibir la IA completament",
+            "impact_self": {
+              "aprobacion": 15,
+              "legitimidad": -15
+            },
+            "impact_rival": {
+              "riesgo_regulatorio": 15,
+              "valor_accion": -25
+            },
+            "narration": "La prohibició total de la IA converteix el país en una illa tecnològica. Les empreses fugen. Els ciutadans celebren. Els economistes s'agafen el cap."
+          },
+          {
+            "id": "B",
+            "text": "Comissió ètica independent",
+            "impact_self": {
+              "aprobacion": 10,
+              "legitimidad": 10
+            },
+            "impact_rival": {
+              "riesgo_regulatorio": 10
+            },
+            "narration": "La Comissió Ètica d'IA es constitueix amb 15 experts independents. Les seves recomanacions són vinculants. El populista perd el seu argument principal."
+          },
+          {
+            "id": "C",
+            "text": "Ignorar la retòrica populista",
+            "impact_self": {
+              "aprobacion": -5,
+              "legitimidad": 5
+            },
+            "impact_rival": {},
+            "narration": "Ignorar el populista és una aposta arriscada. Els seus mítings omplen places. Però sense oxigen mediàtic, el foc es consumeix lentament."
+          }
+        ]
+      }
+    }
+  ]
+}

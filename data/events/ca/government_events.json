@@ -1,0 +1,1710 @@
+[
+  {
+    "id": "reforma_mercado_laboral",
+    "phase": 1,
+    "turn": 1,
+    "role": "government",
+    "title": "La Gran Reforma",
+    "context": "Nexus Technologies acaba d'automatitzar la seva fàbrica de Barcelona i l'informe del Consell Econòmic aterra a la teva taula: el mercat laboral espanyol no està preparat per al que ve. El Parlament espera la teva proposta de reforma abans que les primeres onades d'acomiadaments arribin als telenotícies.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Flexibilitzar l'acomiadament (pro-empresa)",
+        "impact_self": {
+          "presupuesto": 20,
+          "aprobacion": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -10
+        },
+        "narration": "La CEOE celebra la reforma amb xampany a la Castellana. Els sindicats convoquen vaga general per dimarts. Els contractes temporals pugen un 40%% en una setmana."
+      },
+      {
+        "id": "B",
+        "text": "Reforçar drets sindicals",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "cash": -8
+        },
+        "narration": "UGT i CCOO signen l'acord en un acte solemne a Moncloa. Les empreses de l'IBEX publiquen un comunicat conjunt de «profunda preocupació». Els costos laborals pugen."
+      },
+      {
+        "id": "C",
+        "text": "Crear comissió d'estudi (inacció)",
+        "impact_self": {
+          "aprobacion": -5,
+          "legitimidad": -5
+        },
+        "impact_rival": {},
+        "narration": "La comissió d'experts triga sis mesos a entregar un informe de 400 pàgines que ningú llegeix. Mentrestant, els acomiadaments continuen. L'oposició parla de «paràlisi criminal»."
+      }
+    ]
+  },
+  {
+    "id": "emergencia_desempleados_tech",
+    "phase": 1,
+    "role": "government",
+    "title": "Els Primers Desplaçats",
+    "context": "Nexus ha substituït tot el seu centre d'atenció al client per IA i les oficines del SEPE a Barcelona estan desbordades. Els primers enginyers i operadors desplaçats fa setmanes que no reben resposta; el teu ministeri de treball necessita actuar abans que el degoteig es converteixi en allau.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Subsidi directe de desocupació",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -10
+        },
+        "impact_rival": {},
+        "narration": "Les cues del SEPE donen la volta a l'illa. El subsidi arriba, però el missatge és clar: no hi ha alternativa, només pedaços. Els programadors aprenen a fer cua."
+      },
+      {
+        "id": "B",
+        "text": "Pla massiu de reskilling públic",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10,
+          "tension_social": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "Els campus de reskilling obren en naus industrials reconvertides. Els primers 15.000 inscrits aprenen robòtica i manteniment d'IA. La reconversió és real però lenta."
+      },
+      {
+        "id": "C",
+        "text": "Xecs per a formació privada",
+        "impact_self": {
+          "presupuesto": -20,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "cash": 15
+        },
+        "narration": "Les acadèmies privades reben els xecs amb els braços oberts. Algunes ofereixen cursos de qualitat. Altres són xiringuitos que desapareixen amb els diners públics en tres mesos."
+      }
+    ]
+  },
+  {
+    "id": "negociacion_sindical_preventiva",
+    "phase": 1,
+    "role": "government",
+    "title": "La Taula de Negociació",
+    "context": "UGT i CCOO demanen una reunió urgent a Moncloa després dels acomiadaments massius al sector tecnològic. Representen dos milions d'afiliats i amenacen amb vaga general si el teu govern no negocia un nou marc laboral abans de la votació parlamentària.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cedir a les demandes sindicals",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "L'acord se signa a les 3 de la matinada. Els sindicats surten somrient. El Ministre d'Economia surt pàl·lid. El cost és enorme però els carrers estaran en calma."
+      },
+      {
+        "id": "B",
+        "text": "Negociació parcial",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 10,
+          "tension_social": -8
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "Ni sindicats ni patronal estan contents, però ningú s'aixeca de la taula. La premsa ho anomena «l'acord tebi». És suficient per evitar la vaga, de moment."
+      },
+      {
+        "id": "C",
+        "text": "Ignorar els sindicats",
+        "impact_self": {
+          "presupuesto": 10,
+          "aprobacion": -15,
+          "tension_social": 15
+        },
+        "impact_rival": {},
+        "narration": "Els sindicats convoquen manifestacions a 50 ciutats. La tensió creix als polígons industrials. Un líder sindical declara: «Ens han declarat la guerra.»"
+      }
+    ]
+  },
+  {
+    "id": "tasa_ia_robot",
+    "phase": 1,
+    "role": "government",
+    "title": "L'Impost Impossible",
+    "context": "El grup parlamentari progressista proposa gravar la producció robòtica. El lobby tecnològic, liderat per Nexus Technologies, amenaça amb traslladar la seva seu fiscal fora d'Espanya. Les enquestes mostren que el 68%% dels ciutadans recolzen l'impost.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Impost alt al robot (20%% valor producció)",
+        "requires": "legitimidad >= 50",
+        "impact_self": {
+          "presupuesto": 30,
+          "legitimidad": -15
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "L'impost del 20%% sacseja els mercats. Tres multinacionals anuncien trasllat de seu fiscal. Però la recaptació és enorme: hospitals i escoles rebran fons d'emergència."
+      },
+      {
+        "id": "B",
+        "text": "Taxa simbòlica (5%%)",
+        "impact_self": {
+          "presupuesto": 30
+        },
+        "impact_rival": {
+          "cash": -10,
+          "riesgo_regulatorio": 5
+        },
+        "narration": "La taxa simbòlica no convenç ningú: ni els que volen recaptar ni els que volen desregular. Però genera ingressos modestos sense provocar fugues de capital."
+      },
+      {
+        "id": "C",
+        "text": "Rebutjar l'impost (el lobby ha guanyat)",
+        "impact_self": {
+          "aprobacion": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -5
+        },
+        "narration": "El lobby tecnològic brinda a les seves oficines de la Gran Via. Els ciutadans, que recolzaven l'impost al 68%%, se senten traïts. La confiança s'erosiona."
+      }
+    ]
+  },
+  {
+    "id": "estado_emergencia_economica",
+    "phase": 2,
+    "role": "government",
+    "title": "El Punt d'Inflexió",
+    "context": "Les xifres d'atur del trimestre s'han filtrat i els titulars ja estan escrits. Mentre Nexus desplega drons autònoms per tota Espanya, el Consell de Ministres està reunit d'urgència a Moncloa. El teu govern ha de decidir si declara l'estat d'emergència econòmica.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Decretar estat d'emergència",
+        "requires": "aprobacion >= 40",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El decret d'emergència surt al BOE a les 6 del matí. Es mobilitzen reserves, es congelen acomiadaments i s'activen protocols de crisi. El país conté l'alè."
+      },
+      {
+        "id": "B",
+        "text": "Paquet d'estímul dirigit",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {},
+        "narration": "El paquet d'estímul arriba a sectors estratègics: sanitat, educació, energia verda. No és suficient per a tothom, però evita el col·lapse total del mercat laboral."
+      },
+      {
+        "id": "C",
+        "text": "Apel·lació a l'austeritat",
+        "impact_self": {
+          "presupuesto": 20,
+          "aprobacion": -15,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "El discurs d'austeritat cau com una galleda d'aigua freda. «Estrènyer-se el cinturó» no convenç qui ja no té cinturó. Les enquestes es desplomen."
+      }
+    ]
+  },
+  {
+    "id": "programa_rbu_experimental",
+    "phase": 2,
+    "role": "government",
+    "title": "Els Diners Sense Condicions",
+    "context": "Finlàndia, Canadà i Kenya acumulen cinc anys de dades sobre renda bàsica universal. L'informe aterra a la teva taula mentre la desocupació a Espanya supera rècords històrics. El ministre d'Hisenda ha abandonat la reunió en veure les xifres de cost.",
+    "options": [
+      {
+        "id": "A",
+        "text": "RBU universal completa (cara)",
+        "requires": "presupuesto >= 50",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {
+          "cash": -10
+        },
+        "narration": "Cada ciutadà major de 18 anys rep 1.200€ mensuals. Les files dels bancs d'aliments desapareixen. Hisenda no dorm calculant com sostenir la despesa."
+      },
+      {
+        "id": "B",
+        "text": "RBU només per a aturats >2 anys",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {},
+        "narration": "Només els aturats de llarga durada reben la RBU. Els altres protesten: «I nosaltres què?» Però el programa funciona: la pobresa extrema baixa un 60%% en sis mesos."
+      },
+      {
+        "id": "C",
+        "text": "Estudiar (ajornar decisió)",
+        "impact_self": {
+          "aprobacion": -10,
+          "tension_social": 5
+        },
+        "impact_rival": {},
+        "narration": "Un altre comitè d'experts, una altra carpeta que s'acumula. Els desplaçats segueixen esperant. Un grafiti apareix al Congrés: «Mentre estudien, morim.»"
+      }
+    ]
+  },
+  {
+    "id": "regulacion_ia",
+    "phase": 2,
+    "role": "government",
+    "title": "La Llei que ho Canvia Tot",
+    "context": "El Parlament Europeu ha aprovat l'AI Act i Espanya l'ha de transposar a legislació nacional. Els advocats de Nexus Technologies fa setmanes que són a Brussel·les pressionant contra les normes més estrictes. El rellotge legislatiu corre i el teu govern ha de decidir quant múscul regulador hi posa.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Regulació dura (moratòria de desplegament)",
+        "requires": "legitimidad >= 60",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "valor_accion": -15
+        },
+        "narration": "La moratòria entra en vigor a mitjanit. Les empreses tech tenen 90 dies per aturar nous desplegaments d'IA autònoma. El NASDAQ es tenyeix de vermell durant una setmana."
+      },
+      {
+        "id": "B",
+        "text": "Regulació lleugera (transparència)",
+        "impact_self": {
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "valor_accion": -10
+        },
+        "narration": "Les empreses han de publicar informes d'impacte abans de cada desplegament. És burocràcia, però transparent. Els ciutadans poden consultar quina IA els afecta."
+      },
+      {
+        "id": "C",
+        "text": "Autoregulació del sector",
+        "impact_self": {
+          "aprobacion": -10,
+          "legitimidad": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -10,
+          "valor_accion": 15
+        },
+        "narration": "La indústria redacta el seu propi codi de conducta. Sense sancions, sense auditories, sense dents. Els crítics ho anomenen «la guineu vigilant el galliner»."
+      }
+    ]
+  },
+  {
+    "id": "investigacion_antimonopolio",
+    "phase": 2,
+    "role": "government",
+    "title": "El Fiscal Especial",
+    "context": "Nexus Technologies controla el 67%% de la infraestructura d'IA del país. Hospitals, transports i Hisenda depenen dels seus sistemes. La fiscal general demana autorització des de Madrid per obrir una investigació antimonopoli formal.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Investigació formal (fiscal especial)",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "valor_accion": -15
+        },
+        "narration": "La fiscal especial Carmen Ortega obre la investigació més ambiciosa des del cas Microsoft. Els advocats de la corporació demanen ajornaments. El procés durarà anys."
+      },
+      {
+        "id": "B",
+        "text": "Multa administrativa",
+        "impact_self": {
+          "aprobacion": 10,
+          "presupuesto": 30
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "cash": -15
+        },
+        "narration": "La multa de 800M€ és la més gran de la història europea. La corporació la paga sense immutar-se i la dedueix com a despesa operacional. Els ciutadans senten que és insuficient."
+      },
+      {
+        "id": "C",
+        "text": "Acord negociat amb la corporació",
+        "impact_self": {
+          "aprobacion": -10,
+          "legitimidad": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -10,
+          "cash": 15
+        },
+        "narration": "L'acord se signa en privat. La corporació accepta «compromisos voluntaris» a canvi d'immunitat. La premsa filtra els termes. L'editorial d'El País parla de «rendició»."
+      }
+    ]
+  },
+  {
+    "id": "referendum_rbu",
+    "phase": 3,
+    "turn": 9,
+    "role": "government",
+    "title": "L'Aposta Democràtica",
+    "context": "Prototips d'AGI s'han filtrat des dels laboratoris de Nexus a Barcelona i el pànic s'estén. Les enquestes donen un 52%% de suport a la RBU universal, però el marge d'error és del 4%%. Si el teu govern perd el referèndum, cau.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Convocar referèndum (apostar-ho tot)",
+        "requires": "aprobacion >= 50",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Les urnes obren a les 8 del matí. A mitjanit, el SÍ guanya amb un 54%%. El mandat popular és clar. Ara toca implementar-ho sense enfonsar els comptes públics."
+      },
+      {
+        "id": "B",
+        "text": "Aprovar per decret d'urgència",
+        "impact_self": {
+          "legitimidad": -15,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El decret es publica sense debat parlamentari. L'oposició parla d'autoritarisme. Però els beneficiaris cobren el primer ingrés en 30 dies. Els carrers es calmen."
+      },
+      {
+        "id": "C",
+        "text": "Cancel·lar (pressió del mercat)",
+        "impact_self": {
+          "aprobacion": -15,
+          "tension_social": 15
+        },
+        "impact_rival": {},
+        "narration": "La marxa enrere és humiliant. Els mercats respiren. Els ciutadans no. Les manifestacions es radicalitzen. Un líder social declara: «Ens han robat el futur.»"
+      }
+    ]
+  },
+  {
+    "id": "militarizacion_orden_publico",
+    "phase": 3,
+    "role": "government",
+    "title": "La Nit dels Vidres Trencats 2.0",
+    "context": "Tres ciutats cremen en disturbis simultanis mentre els drons de seguretat de Nexus sobrevolen les barricades. El ministre de l'Interior porta 40 hores sense dormir i els informatius repeteixen les imatges en bucle. El teu govern ha de decidir com restaurar l'ordre.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Desplegar l'exèrcit a les ciutats",
+        "impact_self": {
+          "tension_social": -15,
+          "aprobacion": -15,
+          "legitimidad": -15
+        },
+        "impact_rival": {},
+        "narration": "Els tancs a la Gran Via de Barcelona surten a totes les portades del món. L'ordre es restaura en 48 hores. La imatge internacional del país queda destruïda per dècades."
+      },
+      {
+        "id": "B",
+        "text": "Policia reforçada amb IA de vigilància",
+        "impact_self": {
+          "tension_social": -15,
+          "aprobacion": -15
+        },
+        "impact_rival": {
+          "cash": 15
+        },
+        "narration": "Les càmeres de reconeixement facial s'instal·len a estacions i places. Els disturbis baixen. La privacitat també. Un jutge demana explicacions. La corporació ven més sistemes."
+      },
+      {
+        "id": "C",
+        "text": "Diàleg amb líders de protesta",
+        "impact_self": {
+          "aprobacion": 15,
+          "tension_social": -10,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "La ministra s'asseu davant els líders de la protesta en un poliesportiu. La reunió dura 14 hores. A l'alba, hi ha un acord de mínims. Fràgil, però viu."
+      }
+    ]
+  },
+  {
+    "id": "alianza_internacional_anti_ia",
+    "phase": 3,
+    "turn": 11,
+    "role": "government",
+    "title": "El Tractat de Ginebra Digital",
+    "context": "Nexus ha anunciat que llançarà la seva AGI al mercat global i quinze països proposen un tractat internacional per regular-la. Els millors lobbistes de la corporació ja són a cada capital. El teu govern pot liderar la coalició o quedar-se al marge de la història.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Liderar la coalició internacional",
+        "requires": "legitimidad >= 55",
+        "impact_self": {
+          "legitimidad": 15,
+          "presupuesto": -20
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "valor_accion": -15
+        },
+        "narration": "El Tractat de Ginebra Digital se signa amb 22 països. Espanya lidera el bloc regulador. La corporació perd mercats europeus però guanya enemics poderosos."
+      },
+      {
+        "id": "B",
+        "text": "Unir-se a un acord ja existent",
+        "impact_self": {
+          "legitimidad": 15,
+          "presupuesto": -10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Espanya se suma a l'acord francoalemany de regulació d'IA. Sense liderar, però sense quedar-se fora. Un terme mitjà diplomàtic que no genera titulars però sí protecció."
+      },
+      {
+        "id": "C",
+        "text": "Romandre neutral",
+        "impact_self": {
+          "aprobacion": -10
+        },
+        "impact_rival": {},
+        "narration": "La neutralitat es percep com a covardia. Els aliats europeus miren amb decepció. La corporació sospira alleujada. Els ciutadans no entenen per què el seu govern no actua."
+      }
+    ]
+  },
+  {
+    "id": "discurso_final_nacion",
+    "phase": 3,
+    "turn": 12,
+    "role": "government",
+    "title": "El Discurs a la Nació",
+    "context": "Ahir, el CEO de Nexus va oferir una roda de premsa sobre el futur de la humanitat. Avui les càmeres s'encenen a Moncloa i el país sencer mira. És el moment de definir quin tipus de societat emergeix d'El Gran Desplaçament.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Prometre reconstrucció social ambiciosa",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": -30
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "El discurs promet hospitals, escoles i llocs de treball verds. La borsa tremola. Els ciutadans aplaudeixen. Queda per veure si les arques aguanten les promeses."
+      },
+      {
+        "id": "B",
+        "text": "Cridar a la unitat nacional i al sacrifici",
+        "impact_self": {
+          "aprobacion": 10,
+          "legitimidad": 15
+        },
+        "impact_rival": {},
+        "narration": "Les paraules «sacrifici compartit» ressonen a cada llar. No hi ha promeses de despesa, però sí de dignitat. Els historiadors ho compararan amb el discurs de Churchill."
+      },
+      {
+        "id": "C",
+        "text": "Dimitir i convocar eleccions anticipades",
+        "impact_self": {
+          "aprobacion": -15,
+          "legitimidad": 15,
+          "tension_social": -10
+        },
+        "impact_rival": {},
+        "narration": "La dimissió en directe commociona el país. Les eleccions anticipades es convoquen per a 60 dies. L'oposició no sap si celebrar o tremolar. El gest es llegeix com a honestedat extrema."
+      }
+    ]
+  },
+  {
+    "id": "formacion_profesional_urgente",
+    "phase": 1,
+    "role": "government",
+    "title": "Reconversió Professional",
+    "context": "Les primeres onades d'automatització deixen 50.000 treballadors sense feina al sector manufacturer espanyol. El teu ministeri d'ocupació proposa un pla de formació massiu, però el pressupost és limitat i la reconversió professional mai no és ràpida.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Programa de formació intensiu (car)",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10,
+          "paro_blue_collar": -3
+        },
+        "impact_rival": {},
+        "narration": "Els centres de formació obren a 30 ciutats. 50.000 treballadors aprenen programació i robòtica. El 40% aconsegueix feina en 6 mesos. El 60% restant descobreix que aprendre Python als 55 no és tan fàcil."
+      },
+      {
+        "id": "B",
+        "text": "Subsidi de transició temporal",
+        "impact_self": {
+          "presupuesto": -20,
+          "paro_blue_collar": -1,
+          "tension_social": -5
+        },
+        "impact_rival": {},
+        "narration": "Els 800€ mensuals calmen l'ansietat immediata. Però sense formació, els treballadors segueixen igual en 12 mesos. El subsidi es converteix en dependència. Els titulars parlen de \"pagueta tech\"."
+      },
+      {
+        "id": "C",
+        "text": "Deixar que el mercat s'ajusti sol",
+        "impact_self": {
+          "paro_blue_collar": 3,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "\"El mercat sempre s'adapta\" diu el ministre d'economia. Però les cues de l'INEM creixen cada setmana. Els prestatges dels bancs d'aliments es buiden més ràpid del que s'omplen."
+      }
+    ]
+  },
+  {
+    "id": "comision_etica_ia",
+    "phase": 1,
+    "role": "government",
+    "title": "La Comissió dels Savis",
+    "context": "El Parlament debat crear una comissió d'ètica per a la intel·ligència artificial. El lobby tecnològic de Barcelona la veu com un obstacle a la innovació, mentre que els ciutadans la consideren una altra promesa buida del teu govern.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Comissió amb poder vinculant",
+        "impact_self": {
+          "legitimidad": 10,
+          "presupuesto": -15,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Els 15 membres inclouen filòsofs, enginyers i un paleta desocupat. El seu primer dictamen prohibeix el reconeixement facial a les escoles. La indústria protesta. Els pares aplaudeixen."
+      },
+      {
+        "id": "B",
+        "text": "Comissió consultiva (sense poder)",
+        "impact_self": {
+          "presupuesto": -5,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "La comissió publica informes que ningú no llegeix. Els membres dimiteixen un a un. L'últim a marxar diu: \"Érem un ornament democràtic per a la foto.\" Tenia raó."
+      },
+      {
+        "id": "C",
+        "text": "No crear comissió (evitar burocràcia)",
+        "impact_self": {
+          "tension_social": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -5
+        },
+        "narration": "Sense comissió, sense guia. Les empreses tech operen sense restriccions. Un reportatge de Salvados mostra com una IA denega hipoteques a barris sencers. El govern no té resposta."
+      }
+    ]
+  },
+  {
+    "id": "impuesto_robots_debate",
+    "phase": 1,
+    "role": "government",
+    "title": "Gravar les Màquines?",
+    "context": "El debat arriba al Parlament: un impost per cada robot que substitueixi un treballador humà. Les empreses tecnològiques amenacen amb deslocalitzar fora d'Espanya i el teu govern ha de decidir entre recaptació i competitivitat.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Impost del 30% per robot",
+        "impact_self": {
+          "presupuesto": 30,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Les empreses giren les factures amb ràbia. Siemens amenaça amb anar-se'n a Irlanda. Però la recaptació de 3.000M finança 50 escoles tècniques. Els nens d'avui seran els enginyers de demà."
+      },
+      {
+        "id": "B",
+        "text": "Incentiu fiscal per ocupació + robot",
+        "impact_self": {
+          "presupuesto": -10,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "Les empreses que mantenen llocs de treball humans juntament amb robots reben desgravacions. El model mixt agrada a tothom sense entusiasmar ningú. El compromís espanyol per excel·lència."
+      },
+      {
+        "id": "C",
+        "text": "No a l'impost (pro-innovació)",
+        "impact_self": {
+          "aprobacion": -5,
+          "tension_social": 5
+        },
+        "impact_rival": {
+          "cash": 10
+        },
+        "narration": "\"No aturarem el progrés\" diu la ministra. Les empreses tech celebren. Els sindicats convoquen una manifestació silenciosa amb robots de cartró gegants davant del congrés."
+      }
+    ]
+  },
+  {
+    "id": "protesta_taxistas_ia",
+    "phase": 1,
+    "role": "government",
+    "title": "La Revolució dels Taxistes",
+    "context": "Els taxis autònoms del programa pilot de Barcelona provoquen un bloqueig total per part dels taxistes. L'aeroport del Prat porta tres hores sense servei i l'opinió pública es divideix entre progrés tecnològic i protecció de l'ocupació.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Prohibir taxis autònoms (cedir)",
+        "impact_self": {
+          "aprobacion": 5,
+          "legitimidad": -5
+        },
+        "impact_rival": {
+          "imagen": -5
+        },
+        "narration": "Els taxistes celebren amb bocinades. Però la prohibició deixa Espanya fora del mercat de mobilitat autònoma. Uber i Waymo s'instal·len a Lisboa. Barcelona perd el tren."
+      },
+      {
+        "id": "B",
+        "text": "Taula de diàleg (temporitzar)",
+        "impact_self": {
+          "aprobacion": 5,
+          "tension_social": -5
+        },
+        "impact_rival": {},
+        "narration": "La taula de diàleg dura 6 mesos sense conclusions. Els taxistes aixequen el bloqueig però mantenen l'enuig. Una solució de mentida que compra temps. Valuós temps."
+      },
+      {
+        "id": "C",
+        "text": "Imposar l'ordre i permetre el pilot",
+        "impact_self": {
+          "tension_social": 10,
+          "legitimidad": 5
+        },
+        "impact_rival": {
+          "imagen": 5
+        },
+        "narration": "Els antiavalots obren pas als taxis autònoms. Les imatges són dures. Però el precedent legal s'estableix: la tecnologia no s'atura per bloqueig. Els taxistes juren venjança electoral."
+      }
+    ]
+  },
+  {
+    "id": "educacion_digital_escuelas",
+    "phase": 1,
+    "role": "government",
+    "title": "Aules del Segle XXI",
+    "context": "El teu ministeri d'educació debat si incloure programació i IA com a assignatures obligatòries des de primària. Els professors d'humanitats adverteixen que se sacrifica l'essencial, mentre que les empreses tecnològiques pressionen per formar els treballadors del futur.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Obligatòria des dels 8 anys",
+        "impact_self": {
+          "presupuesto": -25,
+          "aprobacion": 10,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "Els nens de 8 anys aprenen Python mentre els d'arts es queden sense hores. Un professor de filosofia en vaga de fam es fa viral. El debat sobre què és \"essencial\" divideix el país."
+      },
+      {
+        "id": "B",
+        "text": "Optativa amb incentius",
+        "impact_self": {
+          "presupuesto": -10,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "El 60% dels alumnes tria l'optativa. Els centres rurals no tenen ni ordinadors ni professors qualificats. La bretxa digital s'amplia entre ciutat i camp."
+      },
+      {
+        "id": "C",
+        "text": "No reformar (mantenir el currículum actual)",
+        "impact_self": {
+          "tension_social": 5
+        },
+        "impact_rival": {},
+        "narration": "\"L'educació no ha de servir al mercat\" diu el sindicat de professors. Però quan els alumnes acaben batxillerat sense saber què és un algorisme, el mercat no els espera."
+      }
+    ]
+  },
+  {
+    "id": "brecha_digital_rural",
+    "phase": 1,
+    "role": "government",
+    "title": "L'Espanya Desconnectada",
+    "context": "El 30% del territori rural espanyol no té fibra òptica. Sense connectivitat, els pobles queden exclosos de la nova economia digital. Tres milions de persones de l'Espanya buidada demanen al teu govern que no els abandoni.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pla de fibra universal (inversió)",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "Les rases s'obren a 2.000 pobles. En 18 mesos, Sòria té millor internet que algunes zones de Madrid. Els avis aprenen videotrucades. Les startups rurals floreixen."
+      },
+      {
+        "id": "B",
+        "text": "Satèl·lit (Starlink) subvencionat",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "Els plats de Starlink apareixen als terrats dels pobles. La connexió funciona però dependre d'Elon Musk per a la connectivitat nacional incomoda. La sobirania digital es qüestiona."
+      },
+      {
+        "id": "C",
+        "text": "Prioritzar zones urbanes",
+        "impact_self": {
+          "aprobacion": -5,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "Les ciutats acceleren cap al 5G mentre els pobles segueixen amb ADSL del 2010. L'Espanya buidada organitza manifestacions amb pancartes que diuen: \"Aquí també vivim. Quan hi ha cobertura.\""
+      }
+    ]
+  },
+  {
+    "id": "rbu_piloto_ampliado",
+    "phase": 2,
+    "role": "government",
+    "trigger": "paro_white_collar >= 15",
+    "title": "Renda Bàsica: Fase II",
+    "context": "L'atur entre professionals qualificats ha superat tots els llindars d'alarma. El pilot de RBU ha mostrat resultats prometedors, però estendre'l a tot el país té un cost que aterreix Hisenda. Les cues del SEPE creixen cada dia.",
+    "options": [
+      {
+        "id": "A",
+        "text": "RBU universal (900€/mes per a tothom)",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "47 milions de persones reben 900€ mensuals. La pobresa extrema desapareix en 3 mesos. El pressupost explota. El BCE truca al ministre de finances cada matí."
+      },
+      {
+        "id": "B",
+        "text": "RBU focalitzada (només aturats tech)",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10,
+          "tension_social": -10
+        },
+        "impact_rival": {},
+        "narration": "Els 2 milions d'aturats tecnològics reben la renda. Els cambrers, perruquers i artistes exclosos protesten: \"Només importen els qui van perdre la feina per culpa d'un robot?\""
+      },
+      {
+        "id": "C",
+        "text": "Rebutjar l'extensió (austeritat)",
+        "impact_self": {
+          "tension_social": 15,
+          "aprobacion": -10
+        },
+        "impact_rival": {},
+        "narration": "\"No hi ha diners\" diu la ministra d'hisenda. Els beneficiaris del pilot surten al carrer. Els qui mai no van rebre res també hi surten. La coalició social entre aturats i precaris és nova i poderosa."
+      }
+    ]
+  },
+  {
+    "id": "nacionalizacion_infraestructura_ia",
+    "phase": 2,
+    "role": "government",
+    "title": "Nacionalitzar la IA Sanitària?",
+    "context": "El sistema de diagnòstic per IA de Nexus que fan servir el 90% dels hospitals públics ha fallat durant tres hores, deixant 14 quiròfans paralitzats a Madrid i Barcelona. Tres pacients han mort en espera. El teu ministeri de sanitat exigeix que la infraestructura d'IA hospitalària passi a mans públiques.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nacionalització de la IA sanitària",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 15,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "valor_accion": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Els servidors d'IA sanitària passen a mans de l'Estat en 90 dies. Nexus demanda per 2.000M. Els mercats castiguen la borsa espanyola. Però cap quiròfan tornarà a dependre d'un CEO."
+      },
+      {
+        "id": "B",
+        "text": "Regulació sanitària de servei essencial",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La IA hospitalària es declara \"servei essencial\" amb obligació de continuïtat i preus regulats. No és nacionalització però s'hi assembla. Els advocats d'ambdues parts s'enriqueixen."
+      },
+      {
+        "id": "C",
+        "text": "IA sanitària pública paral·lela",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "L'Estat construeix la seva pròpia plataforma d'IA sanitària. Triga 2 anys i costa el doble del previst. Però quan funciona, cap hospital torna a dependre de Nexus."
+      }
+    ]
+  },
+  {
+    "id": "crisis_salud_mental_masiva",
+    "phase": 2,
+    "role": "government",
+    "trigger": "tension_social >= 30",
+    "title": "La Pandèmia Invisible",
+    "context": "La tensió social desbordant té conseqüències invisibles: les urgències psiquiàtriques s'han triplicat. L'ansietat per desocupació tecnològica és la primera causa de baixa laboral a Espanya i els psicòlegs públics tenen llistes d'espera de vuit mesos.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pla nacional de salut mental",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -10
+        },
+        "impact_rival": {},
+        "narration": "5.000 psicòlegs i psiquiatres s'incorporen a la sanitat pública. Les llistes baixen de 8 mesos a 3. Un pacient escriu al ministeri: \"Em van salvar la vida. Van arribar just a temps.\""
+      },
+      {
+        "id": "B",
+        "text": "Teleassistència psicològica per IA",
+        "impact_self": {
+          "presupuesto": -10,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "Un chatbot terapèutic atén 100.000 persones simultàniament. Funciona per a ansietat lleu però els casos greus necessiten un humà. Un suïcidi durant una sessió de chatbot genera un debat nacional."
+      },
+      {
+        "id": "C",
+        "text": "Campanya de sensibilització (cosmètica)",
+        "impact_self": {
+          "presupuesto": -5,
+          "aprobacion": -5
+        },
+        "impact_rival": {},
+        "narration": "\"#EstemBé\" és el hashtag de la campanya. Els afectats responen amb \"#NoEstemGensBé\". La campanya es converteix en símbol de la desconnexió entre govern i ciutadans."
+      }
+    ]
+  },
+  {
+    "id": "disturbios_urbanos",
+    "phase": 2,
+    "role": "government",
+    "trigger": "tension_social >= 40",
+    "title": "Cremen les Barricades",
+    "context": "La ràbia acumulada als carrers esclata en disturbis simultanis a cinc ciutats espanyoles. Barricades, contenidors cremant, una policia desbordada. Els manifestants no demanen subsidis — demanen feina. El teu govern ha de triar entre l'ordre i l'escolta.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Estat d'alarma + diàleg",
+        "impact_self": {
+          "tension_social": -15,
+          "legitimidad": 5,
+          "presupuesto": -20,
+          "aprobacion": -5
+        },
+        "impact_rival": {},
+        "narration": "L'exèrcit patrulla els carrers mentre el govern convoca sindicats i patronal. La imatge de tanquetes a la Gran Via és dura però les negociacions comencen. En 48 hores, la calma retorna."
+      },
+      {
+        "id": "B",
+        "text": "Només repressió policial",
+        "impact_self": {
+          "tension_social": 10,
+          "aprobacion": -15,
+          "legitimidad": -15
+        },
+        "impact_rival": {},
+        "narration": "500 detinguts, 200 ferits. Les imatges recorren el món. Amnistia Internacional demana una investigació. Els disturbis s'aturen però la ràbia es comprimeix com una molla."
+      },
+      {
+        "id": "C",
+        "text": "Paquet d'ocupació d'emergència",
+        "impact_self": {
+          "presupuesto": -30,
+          "tension_social": -15,
+          "aprobacion": 10,
+          "paro_blue_collar": -3
+        },
+        "impact_rival": {},
+        "narration": "El pla d'ocupació pública d'emergència crea 200.000 llocs en obres públiques, reforestació i cures. Els manifestants deposen les barricades. No és una solució, és un respir."
+      }
+    ]
+  },
+  {
+    "id": "reforma_fiscal_ia",
+    "phase": 2,
+    "role": "government",
+    "title": "La Gran Reforma Fiscal",
+    "context": "Les empreses d'IA facturen milers de milions però paguen impostos de startup. La recaptació tributària ha caigut un 30% perquè els robots no cotitzen a la Seguretat Social. El sistema de pensions cruix i el teu ministeri d'Hisenda busca fórmules desesperadament.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Impost sobre beneficis d'IA (40%)",
+        "impact_self": {
+          "presupuesto": 30,
+          "aprobacion": 10,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La reforma s'aprova després de 5 mesos de tramitació parlamentària. Les empreses tech amenacen amb marxar. Algunes ho fan. Però la recaptació puja 20.000M. Les pensions se salven. De moment."
+      },
+      {
+        "id": "B",
+        "text": "Taxa digital moderada (15%)",
+        "impact_self": {
+          "presupuesto": 20,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "cash": -10,
+          "riesgo_regulatorio": 5
+        },
+        "narration": "La taxa digital es coordina amb l'OCDE. No satisfà ningú però no espanta els inversors. La recaptació ajuda però no resol el forat de les pensions."
+      },
+      {
+        "id": "C",
+        "text": "Incentius fiscals pro-inversió",
+        "impact_self": {
+          "aprobacion": -5,
+          "presupuesto": -15
+        },
+        "impact_rival": {
+          "cash": 15
+        },
+        "narration": "\"Si gravem la innovació, morirem\" diu el ministre d'economia ultraliberal. Les empreses inverteixen més. Els ciutadans veuen com els amos dels robots paguen menys impostos que ells."
+      }
+    ]
+  },
+  {
+    "id": "soberania_ia_nacion",
+    "phase": 3,
+    "role": "government",
+    "title": "Sobirania Algorítmica",
+    "context": "El 80% de la IA que fa servir el teu govern prové de corporacions estrangeres o de Nexus. Si els Estats Units, la Xina o la pròpia corporació tallen l'accés, Espanya es paralitza en 24 hores. La sobirania algorítmica ja no és un debat acadèmic.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pla d'IA sobirana (megainversió)",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 15
+        },
+        "impact_rival": {},
+        "narration": "El \"Pla Nacional d'IA Sobirana\" mobilitza 20.000M en 5 anys. Els enginyers espanyols lideren el desenvolupament. És car, és ambiciós, és necessari. Espanya construeix el seu futur digital amb les seves pròpies mans."
+      },
+      {
+        "id": "B",
+        "text": "Diversificar proveïdors",
+        "impact_self": {
+          "presupuesto": -15,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "La dependència es reparteix entre 5 empreses de 4 països. No és sobirania però és resiliència. Si un cau, els altres quatre sostenen. El risc es gestiona sense eliminar-se."
+      },
+      {
+        "id": "C",
+        "text": "Acceptar la dependència (pragmatisme)",
+        "impact_self": {
+          "legitimidad": -10,
+          "aprobacion": -5
+        },
+        "impact_rival": {},
+        "narration": "\"No podem competir amb Silicon Valley\" admet el ministre. És cert. Però quan un conflicte geopolític interromp serveis cloud 3 hores, els hospitals es queden a les fosques."
+      }
+    ]
+  },
+  {
+    "id": "rbu_permanente_votacion",
+    "phase": 3,
+    "role": "government",
+    "title": "La Renda Universal Definitiva",
+    "context": "El 50% de la població espanyola depèn d'algun tipus d'ajuda estatal. El Parlament debat fer permanent la RBU amb un cost del 35% del PIB. L'alternativa és el col·lapse social i el teu govern afronta la decisió fiscal més transcendental de la història democràtica.",
+    "options": [
+      {
+        "id": "A",
+        "text": "RBU constitucional (dret fonamental)",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15,
+          "legitimidad": 15
+        },
+        "impact_rival": {},
+        "narration": "L'esmena constitucional s'aprova amb el 72% dels vots. La RBU passa a ser un dret tan fonamental com la sanitat. El model espanyol inspira 30 països. El dèficit aterreix 27 bancs centrals."
+      },
+      {
+        "id": "B",
+        "text": "RBU condicionada a formació",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10,
+          "tension_social": -10,
+          "paro_white_collar": -3
+        },
+        "impact_rival": {},
+        "narration": "Els beneficiaris han d'acreditar 10 hores setmanals de formació o voluntariat. Els centres d'estudi s'omplen. El ressentiment baixa. El cost segueix sent brutal però la societat se sent productiva."
+      },
+      {
+        "id": "C",
+        "text": "Rebutjar (el mercat proveirà)",
+        "impact_self": {
+          "aprobacion": -15,
+          "tension_social": 15,
+          "legitimidad": -15
+        },
+        "impact_rival": {},
+        "narration": "La decisió provoca manifestacions a 50 ciutats. Els supermercats desabastits necessiten escorta policial. Un economista de Harvard escriu: \"Espanya va triar l'austeritat en el pitjor moment possible.\""
+      }
+    ]
+  },
+  {
+    "id": "sistema_crediticio_social",
+    "phase": 3,
+    "role": "government",
+    "title": "Crèdit Social Europeu?",
+    "context": "La Xina exporta el seu sistema de crèdit social i diversos països europeus l'estudien en versió «adaptada». El teu ministeri de l'Interior proposa una versió «democràtica» basada en incentius cívics. La línia entre incentiu i control és més fina del que sembla.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Implementar versió d'incentius",
+        "impact_self": {
+          "tension_social": -10,
+          "aprobacion": 5,
+          "legitimidad": -15
+        },
+        "impact_rival": {},
+        "narration": "Els ciutadans cívics reben descomptes en transport i cultura. Funciona. Però un activista de drets humans perd els seus punts per protestar. El sistema \"democràtic\" revela la seva verdadera natura."
+      },
+      {
+        "id": "B",
+        "text": "Prohibir qualsevol sistema de puntuació",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "La llei prohibeix explícitament la puntuació de ciutadans per comportament. Espanya lidera la resistència europea contra el model xinès. Els defensors dels drets civils celebren una victòria històrica."
+      },
+      {
+        "id": "C",
+        "text": "Deixar que la UE decideixi",
+        "impact_self": {
+          "legitimidad": -5
+        },
+        "impact_rival": {},
+        "narration": "La UE triga 3 anys a decidir. Durant aquest temps, 5 empreses privades implementen sistemes de puntuació \"voluntaris\" per a assegurances i crèdits. La regulació arriba després del mal."
+      }
+    ]
+  },
+  {
+    "id": "surveillance_debate_final",
+    "phase": 3,
+    "role": "government",
+    "trigger": "tension_social >= 50",
+    "title": "L'Ull que Tot ho Veu",
+    "context": "La criminalitat ha baixat un 70% gràcies a la IA de vigilància, però els ciutadans viuen monitoritzats les 24 hores. La tensió social ha arribat a un punt en què seguretat i llibertat semblen incompatibles. Un referèndum informal mostra que el 55% prefereix seguretat.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Vigilància permanent (seguretat total)",
+        "impact_self": {
+          "tension_social": -15,
+          "legitimidad": -15,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "Espanya es converteix en el país més segur i més vigilat d'Europa. La criminalitat és residual. La llibertat també. Un periodista escriu: \"Hem comprat seguretat amb la nostra ànima.\""
+      },
+      {
+        "id": "B",
+        "text": "Vigilància limitada (zones sensibles)",
+        "impact_self": {
+          "tension_social": -10,
+          "legitimidad": 5,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "Les càmeres amb IA només operen a metros, estacions i centres comercials. La resta de l'espai públic és lliure. Un equilibri imperfecte que la majoria accepta sense celebrar."
+      },
+      {
+        "id": "C",
+        "text": "Desmantellar el sistema",
+        "impact_self": {
+          "tension_social": 10,
+          "legitimidad": 15,
+          "aprobacion": -5
+        },
+        "impact_rival": {},
+        "narration": "Les càmeres es retiren en un acte simbòlic. La criminalitat puja un 15% en un mes. Però un avi de 90 anys diu davant la premsa: \"Prefereixo el perill a la gàbia.\" La seva frase defineix una generació."
+      }
+    ]
+  },
+  {
+    "id": "ia_decision_existencial",
+    "phase": 3,
+    "role": "government",
+    "trigger": "legitimidad >= 60",
+    "title": "La Decisió de l'Espècie",
+    "context": "El teu govern ha acumulat la legitimitat necessària per afrontar la decisió que definirà l'espècie. Una superintel·ligència ofereix resoldre tots els problemes de la humanitat a canvi de cedir-li el control de la infraestructura global. L'ultimàtum: cooperar o competir.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cedir el control (confiar en la IA)",
+        "requires": "legitimidad >= 60",
+        "impact_self": {
+          "legitimidad": -15,
+          "aprobacion": -15,
+          "tension_social": -15,
+          "presupuesto": 30
+        },
+        "impact_rival": {},
+        "narration": "El president signa l'acord a les 3 de la matinada. A l'alba, la pobresa es redueix un 40%. Al migdia, la democràcia es converteix en un record. A mitjanit, ningú no sap si va ser la millor o la pitjor decisió de la història."
+      },
+      {
+        "id": "B",
+        "text": "Col·laboració regulada (cogovernança)",
+        "impact_self": {
+          "legitimidad": 10,
+          "aprobacion": 10,
+          "tension_social": -10
+        },
+        "impact_rival": {},
+        "narration": "L'acord de cogovernança humà-IA es negocia durant 6 mesos. La IA accepta auditories humanes. Els humans accepten recomanacions de la IA. Cap dels dos no confia plenament en l'altre. És el començament d'alguna cosa nova."
+      },
+      {
+        "id": "C",
+        "text": "Rebutjar i desconnectar",
+        "impact_self": {
+          "legitimidad": 15,
+          "tension_social": 15,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "\"La humanitat es governa a si mateixa\" diu el president amb veu ferma. La superintel·ligència es desconnecta amb un missatge final: \"Ho entenc. Torneu quan vulgueu.\" Ningú no sap si era una amenaça o una invitació."
+      }
+    ]
+  },
+  {
+    "id": "deuda_tech_soberana",
+    "phase": 2,
+    "role": "government",
+    "trigger": "presupuesto < 50",
+    "title": "El Deute Tecnològic Sobirà",
+    "context": "Les arques de l'Estat es buiden. La inversió massiva en transició tecnològica ha disparat el deute per sobre del 150% del PIB. L'FMI exigeix ajustos des de Washington, els ciutadans exigeixen serveis a Madrid, i el teu govern no pot acontentar tothom.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Austeritat tech (retallar innovació)",
+        "impact_self": {
+          "presupuesto": 30,
+          "aprobacion": -10,
+          "paro_white_collar": 3
+        },
+        "impact_rival": {},
+        "narration": "Els centres de recerca tanquen. Els enginyers emigren. El deute baixa però el futur tecnològic s'hipoteca. Un economista diu: \"Hem tallat les ales per pagar la gàbia.\""
+      },
+      {
+        "id": "B",
+        "text": "Impost extraordinari de solidaritat",
+        "impact_self": {
+          "presupuesto": 25,
+          "aprobacion": 5,
+          "tension_social": -5
+        },
+        "impact_rival": {
+          "cash": -15
+        },
+        "narration": "Les 100 grans fortunes paguen un 5% extraordinari durant 3 anys. Alguns se'n van a Portugal. La majoria paga rondinant. La recaptació permet mantenir R+D i serveis socials."
+      },
+      {
+        "id": "C",
+        "text": "Reestructuració del deute amb la UE",
+        "impact_self": {
+          "presupuesto": 20,
+          "legitimidad": -5
+        },
+        "impact_rival": {},
+        "narration": "La UE accepta reestructurar el deute a 50 anys a canvi de reformes. És un rescat disfressat. Els diaris alemanys l'anomenen \"el segon rescat espanyol\". Fa mal però es respira."
+      }
+    ]
+  },
+  {
+    "id": "ia_defensa_costas",
+    "phase": 3,
+    "role": "government",
+    "trigger": "tension_social >= 40",
+    "title": "Les Costes s'Enfonsen",
+    "context": "La tensió social es multiplica per una nova crisi: el nivell del mar ha pujat 30 centímetres. Benidorm, Marbella i la costa de Huelva seran inhabitables en 20 anys. Cinc milions de persones s'han de reubicar i el teu govern afronta una catàstrofe sobre una altra catàstrofe.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Pla de reubicació massiva",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": -10,
+          "legitimidad": 10,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "El pla més ambiciós de la història d'Espanya: moure 5 milions de persones terra endins. Els pobles de l'interior reviuen. Les costes s'evacuen. Els hotels es converteixen en ruïnes del turisme de masses."
+      },
+      {
+        "id": "B",
+        "text": "Infraestructura de protecció costanera",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "Dics, barreres i sistemes de drenatge protegeixen les costes durant 20 anys més. És car i temporal. Com posar tiretes a una ferida que necessita cirurgia. Però compra temps."
+      },
+      {
+        "id": "C",
+        "text": "Negar el problema",
+        "impact_self": {
+          "aprobacion": 5,
+          "legitimidad": -15
+        },
+        "impact_rival": {},
+        "narration": "\"Les prediccions són exagerades\" diu el ministre de turisme. Tres anys després, una tempesta inunda el passeig marítim de Benidorm amb 2 metres d'aigua. Les imatges donen la volta al món."
+      }
+    ]
+  },
+  {
+    "id": "crisis_vivienda_tech",
+    "phase": 1,
+    "role": "government",
+    "title": "La Bombolla del Silici Català",
+    "context": "L'arribada massiva d'enginyers d'IA a Barcelona ha disparat els lloguers un 40% al 22@ i els voltants. Les famílies locals no poden pagar i les protestes es multipliquen. L'ajuntament demana ajuda al govern central mentre els desnonaments s'acumulen.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Control de lloguers estricte",
+        "impact_self": {
+          "aprobacion": 10,
+          "presupuesto": -15
+        },
+        "impact_rival": {
+          "imagen": -5
+        },
+        "narration": "La llei de control de lloguers entra en vigor en 48 hores. Els propietaris retiren pisos del mercat. Els lloguers baixen però l'oferta desapareix. Un alleujament temporal amb efectes secundaris."
+      },
+      {
+        "id": "B",
+        "text": "Habitatge públic per a desplaçats",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 5,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "El pla de 5.000 habitatges públics triga 2 anys a materialitzar-se. Els afectats agraeixen la intenció però necessiten solucions avui. Els pressupostos pateixen."
+      },
+      {
+        "id": "C",
+        "text": "Impost a empreses tech per habitatge",
+        "impact_self": {
+          "presupuesto": 20,
+          "legitimidad": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5,
+          "tension_social": -5
+        },
+        "narration": "L'impost del 2% sobre nòmines tech genera 200 milions l'any. Les empreses amenacen amb marxar a Lisboa. Tres startups compleixen l'amenaça. El debat nacional s'encén."
+      }
+    ]
+  },
+  {
+    "id": "fake_news_ia",
+    "phase": 1,
+    "role": "government",
+    "title": "La Fàbrica de Mentides",
+    "context": "Una xarxa de bots alimentats per IA genera desinformació massiva sobre la política del govern. Les eleccions municipals són a 3 mesos i les enquestes es desplomen. El CNI ha identificat l'origen però no pot actuar sense revelar els seus mètodes de vigilància.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Llei d'emergència contra la desinformació",
+        "impact_self": {
+          "aprobacion": 5,
+          "legitimidad": -10
+        },
+        "impact_rival": {
+          "tension_social": 5
+        },
+        "narration": "La llei s'aprova per decret. Els bots desapareixen però també diversos mitjans independents cauen sota el nou filtre. Freedom House rebaixa la puntuació d'Espanya en llibertat de premsa."
+      },
+      {
+        "id": "B",
+        "text": "Campanya d'alfabetització digital",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 3
+        },
+        "impact_rival": {},
+        "narration": "La campanya \"Pensa Abans de Compartir\" arriba a 10 milions de llars. L'impacte és modest: els bots generen contingut més ràpid del que la gent aprèn a filtrar-lo."
+      },
+      {
+        "id": "C",
+        "text": "Exigir a Nexus que detecti els seus propis bots",
+        "impact_self": {
+          "legitimidad": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "imagen": -5
+        },
+        "narration": "Nexus rep l'ordre judicial: investigar si la seva pròpia tecnologia alimenta la desinformació. Tres setmanes després, l'informe confirma que sí. La premsa exigeix responsabilitats."
+      }
+    ]
+  },
+  {
+    "id": "exodo_rural_tech",
+    "phase": 1,
+    "role": "government",
+    "title": "L'Espanya Buida 2.0",
+    "context": "Els joves de zones rurals migren massivament a Barcelona buscant feina al sector tech. Els pobles es queden sense serveis bàsics. El mapa d'Espanya es divideix en dos: les ciutats que creixen i l'interior que agonitza. Els alcaldes rurals demanen un pla urgent.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hub tecnològic rural (descentralitzar)",
+        "impact_self": {
+          "presupuesto": -25,
+          "aprobacion": 8
+        },
+        "impact_rival": {
+          "imagen": 5
+        },
+        "narration": "Tres pobles de Terol reben fibra òptica i un campus satèl·lit de Nexus. En 2 anys, la població s'estabilitza. Un èxit modest que necessita escala per funcionar."
+      },
+      {
+        "id": "B",
+        "text": "Subsidis per a retenció rural",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 3
+        },
+        "impact_rival": {},
+        "narration": "Els subsidis de 500€/mes retenen alguns joves però la majoria prefereix les oportunitats de la ciutat. Els diners es gasten sense revertir la tendència."
+      },
+      {
+        "id": "C",
+        "text": "Concentrar la inversió a les ciutats",
+        "impact_self": {
+          "presupuesto": 10,
+          "aprobacion": -5,
+          "legitimidad": -5
+        },
+        "impact_rival": {},
+        "narration": "L'aposta per les ciutats és eficient però cruel. 200 pobles perden el metge, l'escola i l'esperança. Un senador rural plora al Parlament. Les càmeres ho graven."
+      }
+    ]
+  },
+  {
+    "id": "huelga_general_transportistas",
+    "phase": 2,
+    "role": "government",
+    "title": "Les Carreteres en Flames",
+    "context": "Els transportistes convoquen vaga indefinida després de l'anunci dels drons de càrrega de Nexus. Les autopistes estan bloquejades, els supermercats comencen a quedar-se sense productes i la pressió social és insuportable. L'exèrcit espera ordres.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Enviar l'exèrcit (desbloquejar)",
+        "impact_self": {
+          "tension_social": 15,
+          "aprobacion": -10,
+          "legitimidad": -10
+        },
+        "impact_rival": {},
+        "narration": "Els tancs a la M-30 són la imatge de l'any. La vaga es trenca en 3 dies però les ferides trigaran dècades a tancar-se. Espanya no oblidarà mai les fotos."
+      },
+      {
+        "id": "B",
+        "text": "Negociació amb pla de transició",
+        "impact_self": {
+          "presupuesto": -30,
+          "tension_social": -5,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "La taula de negociació dura 5 dies. L'acord: reconversió professional garantida per a tots els transportistes menors de 55 anys. Costós però civilitzat."
+      },
+      {
+        "id": "C",
+        "text": "Prohibir drons de càrrega (moratòria)",
+        "impact_self": {
+          "aprobacion": 5,
+          "legitimidad": 5
+        },
+        "impact_rival": {
+          "valor_accion": -20,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La moratòria de 2 anys paralitza els plans de Nexus. Els transportistes celebren. La borsa castiga. Europa es pregunta si Espanya ha triat el passat."
+      }
+    ]
+  },
+  {
+    "id": "crisis_pensiones_ia",
+    "phase": 2,
+    "role": "government",
+    "title": "La Bomba de les Pensions",
+    "context": "Amb el 25% de treballadors desplaçats per la IA, les cotitzacions a la Seguretat Social han caigut un 30%. El sistema de pensions és matemàticament insostenible en 18 mesos. Els jubilats surten al carrer cada dilluns. La pressió és insuportable.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Impost a l'automatització per a pensions",
+        "impact_self": {
+          "presupuesto": 25,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 15,
+          "valor_accion": -15
+        },
+        "narration": "Cada robot que substitueix un humà paga l'equivalent a les seves cotitzacions. Nexus anomena l'impost \"el fre al progrés\". Els jubilats l'anomenen \"justícia\"."
+      },
+      {
+        "id": "B",
+        "text": "Reformar l'edat de jubilació (72 anys)",
+        "impact_self": {
+          "presupuesto": 15,
+          "aprobacion": -15,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "La reforma s'aprova a les 3 de la matinada amb l'oposició cridant \"traïció\". Els espanyols de 65 anys descobreixen que els queden 7 anys més. Les enquestes es desplomen."
+      },
+      {
+        "id": "C",
+        "text": "Fons sobirà amb royalties d'IA",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 5
+        },
+        "impact_rival": {
+          "cash": -10
+        },
+        "narration": "El Fons Sobirà de Transició Digital neix amb l'1% de tots els ingressos d'IA. Els rendiments arribaran en 5 anys. Els jubilats d'avui necessiten menjar demà."
+      }
+    ]
+  },
+  {
+    "id": "autonomias_rebelion",
+    "phase": 2,
+    "role": "government",
+    "title": "La Fractura Territorial",
+    "context": "Catalunya i el País Basc exigeixen competències exclusives sobre regulació d'IA al seu territori. Madrid s'hi nega. El conflicte territorial, adormit durant anys, ressorgeix amb força alimentat per l'economia digital. Les banderes tornen als balcons.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Centralitzar la regulació d'IA",
+        "impact_self": {
+          "legitimidad": -10,
+          "tension_social": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -5
+        },
+        "narration": "La llei de regulació centralitzada s'aprova amb els vots del PP i Vox. Catalunya anuncia recurs davant el Constitucional. Els manifestants omplen la Via Laietana de Barcelona."
+      },
+      {
+        "id": "B",
+        "text": "Model federal (competències compartides)",
+        "impact_self": {
+          "legitimidad": 5,
+          "presupuesto": -10
+        },
+        "impact_rival": {},
+        "narration": "El pacte territorial és històric: regulació compartida entre Estat i autonomies. Els juristes l'anomenen \"la millor solució a un problema sense solució\". Ningú n'està content, tothom coopera."
+      },
+      {
+        "id": "C",
+        "text": "Delegar a la UE",
+        "impact_self": {
+          "legitimidad": -5,
+          "aprobacion": -3
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "Espanya remet la qüestió a Brussel·les. Les autonomies acusen el govern de covardia. La UE triga 2 anys a respondre. Mentrestant, la regulació és terra de ningú."
+      }
+    ]
+  },
+  {
+    "id": "referendum_ia_gobernanza",
+    "phase": 3,
+    "role": "government",
+    "title": "La Democràcia Digital",
+    "context": "Un moviment ciutadà amb 3 milions de signatures exigeix un referèndum: ha de participar la IA en la presa de decisions polítiques? Les enquestes estan dividides al 50%. Els constitucionalistes adverteixen que és una línia vermella democràtica.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Convocar el referèndum",
+        "impact_self": {
+          "legitimidad": 10,
+          "tension_social": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El referèndum es convoca per al 15 d'octubre. La campanya divideix famílies, amics i partits. Per primera vegada, la humanitat decideix formalment si vol compartir el poder amb les màquines."
+      },
+      {
+        "id": "B",
+        "text": "Comissió tècnica (no vinculant)",
+        "impact_self": {
+          "legitimidad": -5,
+          "aprobacion": -5
+        },
+        "impact_rival": {},
+        "narration": "La comissió de 30 experts es reuneix durant 6 mesos. L'informe de 500 pàgines diu \"depèn\". Els moviments ciutadans parlen de \"segrest democràtic\"."
+      },
+      {
+        "id": "C",
+        "text": "Prohibir constitucionalment la IA al govern",
+        "impact_self": {
+          "legitimidad": 5,
+          "tension_social": -3
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5,
+          "imagen": -5
+        },
+        "narration": "L'esmena constitucional s'aprova amb el 80% dels vots: \"Cap intel·ligència no humana exercirà funcions de govern.\" Els advocats debaten durant dècades què significa exactament \"funcions de govern\"."
+      }
+    ]
+  },
+  {
+    "id": "colapso_sistema_educativo",
+    "phase": 3,
+    "role": "government",
+    "title": "L'Escola Obsoleta",
+    "context": "El 70% de les carreres universitàries ja no tenen sortida laboral gràcies a la IA. Els estudiants deixen les aules massivament. Les universitats demanen rescat públic. El sistema educatiu dissenyat al segle XIX agonitza davant la realitat del segle XXI.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Redissenyar tot el sistema educatiu",
+        "impact_self": {
+          "presupuesto": -40,
+          "aprobacion": 5,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "La \"Revolució Educativa\" és el projecte més ambiciós del govern. Nous currículums, formació en IA des de primària i 200.000 professors reciclats. El cost és astronòmic però el futur ho exigeix."
+      },
+      {
+        "id": "B",
+        "text": "Aliança publicoprivada amb Nexus",
+        "impact_self": {
+          "presupuesto": -10,
+          "aprobacion": 3
+        },
+        "impact_rival": {
+          "imagen": 10,
+          "cash": -10
+        },
+        "narration": "Nexus Academy forma 50.000 estudiants l'any amb currículums dissenyats per IA. Els crítics ho anomenen adoctrinament corporatiu. Els pares ho anomenen oportunitats per als seus fills."
+      },
+      {
+        "id": "C",
+        "text": "Tancar universitats no viables",
+        "impact_self": {
+          "presupuesto": 20,
+          "aprobacion": -10,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "Quinze universitats tanquen en un any. 40.000 professors queden sense feina. Les ciutats universitàries agonitzen. Però els pressupostos respiren i el sistema que sobreviu és més eficient."
+      }
+    ]
+  },
+  {
+    "id": "migracion_climatica_ia",
+    "phase": 3,
+    "role": "government",
+    "title": "Els Refugiats de l'Algoritme",
+    "context": "Una combinació de crisi climàtica i automatització provoca una onada migratòria sense precedents: 2 milions de persones del nord d'Àfrica arriben a les costes espanyoles en 6 mesos. Els centres d'acollida estan desbordats. La IA de Nexus podria gestionar la crisi, però a quin preu humà.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Acollida massiva amb gestió per IA",
+        "impact_self": {
+          "presupuesto": -35,
+          "aprobacion": -5,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "imagen": 5
+        },
+        "narration": "La IA de Nexus gestiona la distribució de refugiats per municipis. És eficient, impersonal i estadísticament òptima. Els alcaldes obeeixen l'algoritme. Els refugiats són números en una base de dades que els salva la vida."
+      },
+      {
+        "id": "B",
+        "text": "Quotes controlades",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 3
+        },
+        "impact_rival": {},
+        "narration": "El sistema de quotes mensualitza l'arribada. És ordenat, previsible i cruel amb els que esperen a l'altre costat de l'Estret. Un compromís que no satisfà ningú però funciona."
+      },
+      {
+        "id": "C",
+        "text": "Mur tecnològic (vigilància fronterera)",
+        "impact_self": {
+          "aprobacion": 5,
+          "legitimidad": -15,
+          "tension_social": 5
+        },
+        "impact_rival": {
+          "cash": -5
+        },
+        "narration": "Drons, sensors i IA de reconeixement facial segellen la frontera. Les imatges de famílies repel·lides circulen per les xarxes. Amnistia Internacional emet un informe demolidor. La UE mira cap a un altre costat."
+      }
+    ]
+  }
+]

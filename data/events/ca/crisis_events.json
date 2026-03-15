@@ -1,0 +1,2230 @@
+[
+  {
+    "id": "crash_borsari",
+    "title": "Gran Crash Borsari",
+    "context": "Els mercats es desplomen després d'un informe del BCE que assenyala les empreses d'IA com a bombolla sistèmica. L'IBEX 35 cau un 18% en obertura i el pànic s'estén a Frankfurt i Wall Street en menys de quatre hores. Els noticiaris repeteixen la mateixa imatge: operadors de la Borsa de Madrid amb el cap entre les mans mentre Nexus Technologies perd un terç de la seva capitalització.",
+    "base_impact_ceo": {
+      "valor_accion": -25,
+      "cash": -30
+    },
+    "base_impact_gov": {
+      "presupuesto": -30,
+      "tension_social": 15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Comprar empreses en fallida a preu de saldo",
+        "impact_self": {
+          "valor_accion": 25,
+          "cash": -30
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Enmig del pànic, el CFO signa l'adquisició de tres startups a preu de liquidació. Bloomberg titula: «Voltors tecnològics celebren entre ruïnes.»"
+      },
+      {
+        "id": "B",
+        "text": "Enfortir reserves d'efectiu",
+        "impact_self": {
+          "cash": 20
+        },
+        "impact_rival": {},
+        "narration": "L'ordre és clara: liquidar posicions de risc i acumular efectiu. Els inversors respiren en veure que les reserves de caixa es mantenen intactes."
+      },
+      {
+        "id": "C",
+        "text": "Anunciar pla d'estabilització públic",
+        "impact_self": {
+          "imagen": 15,
+          "cash": -20
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "La conferència de premsa del CEO promet estabilitat i responsabilitat. CNBC la retransmet en directe. Els mercats recuperen un 2% en l'hora següent."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Nacionalitzar deute privat",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Hisenda assumeix els impagaments de tres bancs privats. Els contribuents finançaran el deute durant dècades. «Socialitzar pèrdues, privatitzar guanys» omplen les pancartes."
+      },
+      {
+        "id": "B",
+        "text": "Rescat bancari selectiu",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": -10
+        },
+        "impact_rival": {
+          "cash": 15
+        },
+        "narration": "El rescat selectiu salva Banco Central i CaixaTech. La resta s'enfonsen. Els afectats organitzen una acampada davant del Congrés que dura 40 dies."
+      },
+      {
+        "id": "C",
+        "text": "Deixar que el mercat es corregeixi sol",
+        "impact_self": {
+          "aprobacion": -15,
+          "tension_social": 15
+        },
+        "impact_rival": {},
+        "narration": "Sense intervenció, tres caixes d'estalvi regionals fan fallida en cadena. Els estalvis de 200.000 famílies s'evaporen. La imatge del laissez-faire queda gravada a foc."
+      }
+    ]
+  },
+  {
+    "id": "ciberatac_infraestructura",
+    "title": "Ciberatac a Infraestructura Crítica",
+    "context": "Els servidors de Nexus Technologies al 22@ de Barcelona han estat el vector d'un ciberatac coordinat que ha deixat sense servei elèctric Catalunya, Aragó i la Comunitat Valenciana. Els sistemes de control industrial mostren missatges xifrats que ningú sap desxifrar. Tot el que depenia de la infraestructura de Nexus ha caigut.",
+    "base_impact_ceo": {
+      "riesgo_regulatorio": 15,
+      "imagen": -20
+    },
+    "base_impact_gov": {
+      "presupuesto": -30,
+      "tension_social": 15,
+      "legitimidad": -15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Oferir ciberseguretat gratuïta al govern",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -30
+        },
+        "impact_rival": {
+          "legitimidad": 10
+        },
+        "narration": "Els enginyers de la corporació restauren la xarxa elèctrica en 72 hores. La ministra d'indústria agraeix públicament l'ajuda. Els diaris sensacionalistes parlen de «el Salvador privat»."
+      },
+      {
+        "id": "B",
+        "text": "Vendre suite de ciberseguretat premium",
+        "impact_self": {
+          "cash": 30
+        },
+        "impact_rival": {
+          "presupuesto": -15
+        },
+        "narration": "La suite «CyberShield Enterprise» es ven per 50M al govern. Funciona perfectament. La factura, menys. Un diputat ho anomena «xantatge digital amb factura»."
+      },
+      {
+        "id": "C",
+        "text": "Culpar la competència estrangera",
+        "impact_self": {
+          "imagen": -10,
+          "riesgo_regulatorio": -10
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "La roda de premsa assenyala «actors estatals asiàtics». La premsa internacional qüestiona les proves. Un analista de la BBC ho anomena «cortina de fum corporativa»."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Regular la ciberseguretat obligatòria",
+        "impact_self": {
+          "legitimidad": 15,
+          "presupuesto": -20
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "cash": -10
+        },
+        "narration": "La nova llei de ciberseguretat obliga a auditories trimestrals. Les empreses protesten pels costos. Però el següent atac es detecta i neutralitza en minuts."
+      },
+      {
+        "id": "B",
+        "text": "Crear agència nacional de ciberseguretat",
+        "impact_self": {
+          "legitimidad": 10,
+          "presupuesto": -30
+        },
+        "impact_rival": {},
+        "narration": "L'Agència Nacional de Ciberseguretat obre oficines a Madrid i Barcelona. Contracten 300 experts. El pressupost se'n ressent però la capacitat de defensa creix."
+      },
+      {
+        "id": "C",
+        "text": "Reforçar el RGPD i pujar impostos tech",
+        "impact_self": {
+          "presupuesto": 30,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Els impostos tech pugen. Les empreses amenacen amb marxar. Però la recaptació permet finançar hospitals i escoles digitals. Un equilibri que pocs comprenen."
+      }
+    ]
+  },
+  {
+    "id": "filtracio_dades",
+    "title": "Filtració Massiva de Dades Corporatives",
+    "context": "Milions de registres d'usuaris de Nexus Technologies han aparegut en un fòrum obert. Noms, adreces, historials mèdics, patrons de consum. El 22@ de Barcelona es desperta envoltat de furgonetes de televisió mentre l'escàndol és portada a mig món.",
+    "base_impact_ceo": {
+      "imagen": -20,
+      "riesgo_regulatorio": 15
+    },
+    "base_impact_gov": {
+      "aprobacion": -10,
+      "tension_social": 10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Admetre culpa i compensar usuaris",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -30
+        },
+        "impact_rival": {
+          "aprobacion": 5
+        },
+        "narration": "El CEO apareix a la televisió nacional: «Ha estat culpa nostra.» Cada usuari afectat rep 500 euros de compensació. Les accions cauen però la marca sobreviu."
+      },
+      {
+        "id": "B",
+        "text": "Culpar un empleat deslleial",
+        "impact_self": {
+          "imagen": -5,
+          "moral_interna": -15
+        },
+        "impact_rival": {},
+        "narration": "Un enginyer júnior és acomiadat davant les càmeres. Els seus companys publiquen una carta oberta: «La culpa és del sistema, no d'un becari.» La moral per terra."
+      },
+      {
+        "id": "C",
+        "text": "Contractar firma de relacions públiques",
+        "impact_self": {
+          "imagen": 10,
+          "cash": -25
+        },
+        "impact_rival": {},
+        "narration": "L'agència Burson Cohn & Wolfe dissenya la campanya de danys. En dues setmanes, l'escàndol desapareix de les portades. Però els fòrums d'internet no obliden."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Multa rècord a la corporació",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": 30
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La multa de 2.000M d'euros bat rècords europeus. La corporació paga sense recórrer. Els ciutadans aplaudeixen. El ministre de justícia apareix a la portada de Time."
+      },
+      {
+        "id": "B",
+        "text": "Reforç de protecció de dades",
+        "impact_self": {
+          "legitimidad": 15,
+          "presupuesto": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El nou reglament de protecció de dades és el més estricte del món. Les empreses estrangeres temen operar aquí. Però els ciutadans dormen més tranquils."
+      },
+      {
+        "id": "C",
+        "text": "Comissió d'investigació parlamentària",
+        "impact_self": {
+          "legitimidad": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "La comissió parlamentària cita a declarar el CEO, el CTO i tres directius. El procés dura mesos. Les conclusions arriben tard però estableixen precedent legal."
+      }
+    ]
+  },
+  {
+    "id": "protestes_internacionals",
+    "title": "Protestes Internacionals Anti-IA",
+    "context": "De la Plaça Catalunya de Barcelona a la Gran Via de Madrid, milions de persones surten al carrer contra l'automatització. Els cartells diuen el mateix en català, castellà i anglès: «Qui decideix el nostre futur?» Les manifestacions són les més grans a Espanya des del 15-M.",
+    "base_impact_ceo": {
+      "imagen": -20
+    },
+    "base_impact_gov": {
+      "aprobacion": -15,
+      "tension_social": 15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Campanya global de relacions públiques",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -30
+        },
+        "impact_rival": {
+          "tension_social": -5
+        },
+        "narration": "Anuncis en 40 idiomes prometen «tecnologia al servei de les persones». Les protestes baixen d'intensitat. Els cínics assenyalen que és propaganda, però funciona."
+      },
+      {
+        "id": "B",
+        "text": "Compromís públic d'ocupació mínima",
+        "impact_self": {
+          "imagen": 15,
+          "cash": -20,
+          "moral_interna": 10
+        },
+        "impact_rival": {
+          "tension_social": -10,
+          "aprobacion": 5
+        },
+        "narration": "El compromís de mantenir 10.000 llocs de treball humans durant 5 anys es signa davant notari. Els sindicats ho celebren amb cautela. Wall Street ho penalitza lleugerament."
+      },
+      {
+        "id": "C",
+        "text": "Ignorar les protestes i accelerar",
+        "impact_self": {
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Mentre els carrers cremen, els laboratoris acceleren. Tres nous models d'IA entren en producció. El CEO declara: «La història no espera els qui protesten.»"
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Liderar aliança internacional anti-IA",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": 15,
+          "presupuesto": -20
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Quinze països signen la Declaració de Ginebra contra la IA sense control. Espanya lidera el bloc regulador. Les corporacions perden mercats, els ciutadans guanyen veu."
+      },
+      {
+        "id": "B",
+        "text": "Política d'ocupació urgent",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": -30,
+          "tension_social": -15
+        },
+        "impact_rival": {},
+        "narration": "Programes d'ocupació urgent es despleguen a les zones més afectades. No n'hi ha prou, però les cues del SEPE s'escurcen. La tensió baixa, un grau cada vegada."
+      },
+      {
+        "id": "C",
+        "text": "Mesures d'ordre públic",
+        "impact_self": {
+          "tension_social": -10,
+          "aprobacion": -15
+        },
+        "impact_rival": {},
+        "narration": "Els antiavalots carreguen contra manifestants pacífics a Plaça Catalunya. Les imatges donen la volta al món. L'ordre es restaura. La legitimitat, no."
+      }
+    ]
+  },
+  {
+    "id": "escandol_corrupcio",
+    "title": "Escàndol de Corrupció CEO–Govern",
+    "context": "Un periodista d'El Confidencial ha publicat transferències entre Nexus Technologies i càrrecs del ministeri d'indústria. Pagaments no declarats, reunions secretes i contractes adjudicats a dit. Ambdues parts estan assenyalades i l'Audiència Nacional obre diligències.",
+    "base_impact_ceo": {
+      "imagen": -20,
+      "valor_accion": -20
+    },
+    "base_impact_gov": {
+      "aprobacion": -15,
+      "legitimidad": -15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Delatar el govern (filtrar més documents)",
+        "impact_self": {
+          "imagen": 10,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "aprobacion": -10,
+          "legitimidad": -10
+        },
+        "narration": "Els documents addicionals filtrats al Financial Times mostren pagaments del ministre d'indústria. Dimiteix l'endemà. La guerra bruta ha començat."
+      },
+      {
+        "id": "B",
+        "text": "Cooperar amb la investigació",
+        "impact_self": {
+          "imagen": 15,
+          "cash": -20
+        },
+        "impact_rival": {
+          "legitimidad": 10
+        },
+        "narration": "Els advocats de la corporació lliuren tota la documentació al jutge. El procés és llarg però la imatge de cooperació ajuda. La premsa ho valora positivament."
+      },
+      {
+        "id": "C",
+        "text": "Silenci i advocats",
+        "impact_self": {
+          "cash": -30
+        },
+        "impact_rival": {},
+        "narration": "Silenci absolut. Els millors bufets del país treballen dia i nit. L'estratègia funciona als tribunals però no a l'opinió pública. L'erosió és lenta però constant."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Cap de turc: culpar només el CEO",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": -10
+        },
+        "impact_rival": {
+          "imagen": -10,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El ministre de justícia assenyala públicament el CEO com a únic responsable. La maniobra funciona a curt termini. Però els periodistes continuen investigant."
+      },
+      {
+        "id": "B",
+        "text": "Dimissió dels càrrecs implicats",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "Tres alts càrrecs presenten la seva dimissió en cadena. La neteja és dolorosa però el gest de responsabilitat ressona. La premsa parla de «dignitat recuperada»."
+      },
+      {
+        "id": "C",
+        "text": "Investigació judicial conjunta",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "cash": -15
+        },
+        "narration": "El jutge d'instrucció obre diligències contra ambdues parts. El procés judicial serà llarg, costós i transparent. Ningú queda lliure d'escrutini."
+      }
+    ]
+  },
+  {
+    "id": "resistencia_luddita",
+    "title": "Moviment de Resistència Luddita",
+    "context": "Els Fills de Ned Ludd han sabotejat el centre de dades principal de Nexus al districte 22@ de Barcelona. Explosions controlades han destruït tres sales de servidors i una planta de fabricació robòtica al cinturó industrial de Tarragona. La policia no té pistes.",
+    "base_impact_ceo": {
+      "nivel_tech": -1,
+      "cash": -25
+    },
+    "base_impact_gov": {
+      "aprobacion": -15,
+      "tension_social": 15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Lobby per a legislació de seguretat tech",
+        "impact_self": {
+          "cash": -15
+        },
+        "impact_rival": {
+          "legitimidad": -10,
+          "presupuesto": -15
+        },
+        "narration": "El lobby aconsegueix que el Parlament aprovi la Llei de Protecció d'Infraestructura Tecnològica. Els sabotatges es converteixen en delicte greu. Les llibertats civils tremolen."
+      },
+      {
+        "id": "B",
+        "text": "Reforçar seguretat privada",
+        "impact_self": {
+          "cash": -30,
+          "moral_interna": 10
+        },
+        "impact_rival": {},
+        "narration": "Guardes privats i sistemes de vigilància envolten cada centre de dades. Els empleats se senten més segurs. Els costos de seguretat es disparen."
+      },
+      {
+        "id": "C",
+        "text": "Campanya mediàtica contra els luddites",
+        "impact_self": {
+          "imagen": 10,
+          "cash": -15
+        },
+        "impact_rival": {
+          "tension_social": -5
+        },
+        "narration": "La campanya «Progrés Segur» inunda xarxes socials i televisió. Els luddites perden suport popular. Un documental de Netflix els retrata com a extremistes marginals."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Política d'ocupació d'emergència",
+        "impact_self": {
+          "presupuesto": -30,
+          "tension_social": -15,
+          "aprobacion": 15
+        },
+        "impact_rival": {},
+        "narration": "Plans d'ocupació d'emergència es despleguen als barris més afectats pel desplaçament. Els sabotatges baixen. La ràbia troba un altre canal."
+      },
+      {
+        "id": "B",
+        "text": "Operació policial antiterrorista",
+        "impact_self": {
+          "tension_social": -15,
+          "aprobacion": -10,
+          "legitimidad": -5
+        },
+        "impact_rival": {},
+        "narration": "La unitat antiterrorista deté 15 membres de la cèl·lula en una operació nocturna. Els telenotícies mostren les imatges. L'opinió pública es divideix."
+      },
+      {
+        "id": "C",
+        "text": "Diàleg amb moviments socials",
+        "impact_self": {
+          "tension_social": -10,
+          "aprobacion": 10,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "El diàleg amb els moviments socials obre un canal de comunicació inèdit. No hi ha acord, però hi ha escolta. Alguns líders accepten renunciar a la violència."
+      }
+    ]
+  },
+  {
+    "id": "crisis_blackout_nacional",
+    "title": "Apagada Nacional",
+    "context": "Els sistemes de Nexus Technologies que gestionen el 67% de la infraestructura digital del país han caigut en cascada. 48 hores sense internet, sense caixers, sense semàfors intel·ligents. De Bilbao a Cadis, Espanya descobreix que ja no sap funcionar sense la IA de Nexus.",
+    "base_impact_ceo": {},
+    "base_impact_gov": {},
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Restaurar serveis propis primer",
+        "impact_self": {
+          "cash": -20,
+          "imagen": 10,
+          "valor_accion": 15
+        },
+        "impact_rival": {
+          "tension_social": -5
+        },
+        "narration": "Els serveis corporatius tornen en 12 hores. Els públics triguen 36. La diferència de velocitat genera gratitud i ressentiment a parts iguals."
+      },
+      {
+        "id": "B",
+        "text": "Col·laborar amb el govern per restaurar",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 20
+        },
+        "impact_rival": {
+          "aprobacion": 10
+        },
+        "narration": "Els enginyers corporatius treballen colze a colze amb els tècnics de l'Estat. La col·laboració funciona. La confiança es reconstitueix al fang d'una crisi real."
+      },
+      {
+        "id": "C",
+        "text": "Aprofitar per demostrar dependència",
+        "impact_self": {
+          "valor_accion": 20,
+          "imagen": -15,
+          "riesgo_regulatorio": 10
+        },
+        "impact_rival": {
+          "legitimidad": -10
+        },
+        "narration": "El comunicat diu: «Sense nosaltres, això és el que passa.» És veritat. I és la pitjor cosa que podien dir. El govern en pren nota per a la futura llei de sobirania digital."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Pla de resiliència digital",
+        "impact_self": {
+          "presupuesto": -25,
+          "aprobacion": 10,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "Es creen còpies de seguretat analògiques de tots els sistemes crítics. Els hospitals tenen generadors. Els semàfors tenen mode manual. És car però la pròxima apagada no serà una catàstrofe."
+      },
+      {
+        "id": "B",
+        "text": "Exigir redundància a empreses tech",
+        "impact_self": {
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La llei obliga a mantenir sistemes redundants. Les empreses protesten pel cost. Però la següent caiguda només dura 4 hores en lloc de 48."
+      },
+      {
+        "id": "C",
+        "text": "Culpar les empreses tech",
+        "impact_self": {
+          "aprobacion": 10,
+          "legitimidad": -5
+        },
+        "impact_rival": {
+          "imagen": -10
+        },
+        "narration": "La roda de premsa assenyala amb el dit. Les empreses retornen l'assenyalament: «Si haguessin invertit en infraestructura pública...» El circ de culpes entreté però no resol."
+      }
+    ]
+  },
+  {
+    "id": "crisis_pandemia_ia",
+    "title": "La Pandèmia Digital",
+    "context": "Un virus informàtic sofisticat ha penetrat els sistemes de Nexus Technologies i s'ha propagat al 30% de la IA del món a través de les seves APIs. Els hospitals automatitzats de Madrid i Barcelona fallen. Els cotxes autònoms s'aturen a la M-30 i la Ronda de Dalt. La dependència de la infraestructura de Nexus es converteix en vulnerabilitat mortal.",
+    "base_impact_ceo": {},
+    "base_impact_gov": {},
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Pedaçar i seguir operant",
+        "impact_self": {
+          "cash": -15,
+          "nivel_tech": -1
+        },
+        "impact_rival": {},
+        "narration": "El pedaç s'aplica en 72 hores però deixa seqüeles: els sistemes operen al 60% durant mesos. La velocitat té un preu en fiabilitat."
+      },
+      {
+        "id": "B",
+        "text": "Apagar-ho tot fins a eliminar el virus",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "Dues setmanes sense IA. Els empleats treballen a mà com els seus avis. Descobreixen que saben menys del que creien. Però quan els sistemes tornen, estan nets."
+      },
+      {
+        "id": "C",
+        "text": "Compartir la vacuna amb competidors",
+        "impact_self": {
+          "cash": -10,
+          "imagen": 20,
+          "moral_interna": 10
+        },
+        "impact_rival": {},
+        "narration": "L'antivirus es publica en obert. Els competidors es recuperen gratis. La generositat es recorda. Quan la pròxima crisi arribi, no estaràs sol."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Inversió en ciberimmunitat",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "El programa nacional de ciberimmunitat instal·la tallafocs quàntics a la infraestructura crítica. És la inversió en seguretat més gran de la història. I la més necessària."
+      },
+      {
+        "id": "B",
+        "text": "Cooperació internacional d'emergència",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 10,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "30 països comparteixen intel·ligència sobre el virus en temps real. La resposta coordinada derrota el malware en 5 dies. L'ONU crea el primer «CDC digital» permanent."
+      },
+      {
+        "id": "C",
+        "text": "Tornada temporal a sistemes analògics",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "Durant 3 setmanes, Espanya funciona com el 1990. Els metges usen paper. Els trens es gestionen per ràdio. És caòtic però funciona. Alguns ciutadans descobreixen que prefereixen el món sense IA."
+      }
+    ]
+  },
+  {
+    "id": "crisis_ia_fake_war",
+    "title": "La Guerra que No Existeix",
+    "context": "Deepfakes generats amb models derivats de la tecnologia de Nexus simulen un atac nuclear contra la base de l'OTAN a Rota. Durant 40 minuts, el món creu que ha començat la Tercera Guerra Mundial. Els mercats s'enfonsen i el govern espanyol activa el protocol d'emergència nacional.",
+    "base_impact_ceo": {},
+    "base_impact_gov": {},
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Eines anti-deepfake gratuïtes",
+        "impact_self": {
+          "cash": -20,
+          "imagen": 20
+        },
+        "impact_rival": {},
+        "narration": "En 24 hores, la teva eina de detecció de deepfakes es descarrega 100 milions de vegades. La crisi va produir pànic però també va demostrar que la teva tecnologia pot ser escut a més d'espasa."
+      },
+      {
+        "id": "B",
+        "text": "Desmarcar-se i centrar-se en el negoci",
+        "impact_self": {
+          "cash": 5
+        },
+        "impact_rival": {},
+        "narration": "El comunicat diu: «No va ser la nostra tecnologia.» Pot ser cert però la frase sona a excusa. Els periodistes investiguen si els teus models base van ser usats en la creació del deepfake."
+      },
+      {
+        "id": "C",
+        "text": "Col·laborar amb defensa per a l'atribució",
+        "impact_self": {
+          "cash": -15,
+          "riesgo_regulatorio": -5,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "Els teus enginyers forenses identifiquen l'origen del deepfake en 48 hores: un grup de desinformació amb seu a Sant Petersburg. L'atribució és precisa i pública. La teva empresa es converteix en aliada estratègica."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Protocols anti-desinformació militar",
+        "impact_self": {
+          "presupuesto": -20,
+          "legitimidad": 15
+        },
+        "impact_rival": {},
+        "narration": "Un sistema de verificació multinivell per a amenaces militars s'instal·la a totes les bases. Mai més 40 minuts de caos. Els generals respiren. El protocol s'adopta a tota l'OTAN."
+      },
+      {
+        "id": "B",
+        "text": "Llei de responsabilitat per deepfakes",
+        "impact_self": {
+          "legitimidad": 10,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "Crear deepfakes de contingut militar es converteix en delicte amb penes de 5 a 15 anys. La llei no dissuadeix actors estatals hostils però estableix un marc legal que abans no existia."
+      },
+      {
+        "id": "C",
+        "text": "Censurar contingut no verificat",
+        "impact_self": {
+          "tension_social": 10,
+          "aprobacion": -5,
+          "legitimidad": -10
+        },
+        "impact_rival": {},
+        "narration": "La censura preventiva genera més desconfiança que el deepfake original. Els ciutadans no saben què creure: el govern els protegeix o els oculta la veritat? En un món d'IA, la confiança és el recurs més escàs."
+      }
+    ]
+  },
+  {
+    "id": "crisis_desempleo_50_porciento",
+    "title": "El Punt de No Ocupació",
+    "context": "El SEPE publica la xifra que ningú volia veure: l'atur efectiu a Espanya supera el 50%. L'automatització ha estat més ràpida que qualsevol predicció. Els supermercats de Madrid, Sevilla i València necessiten escortes policials. La societat espanyola és al caire del col·lapse.",
+    "base_impact_ceo": {},
+    "base_impact_gov": {},
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Fons privat d'emergència social",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 20,
+          "valor_accion": -10
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "10.000M de fons corporatius es destinen a alimentació i habitatge d'emergència. És triatge social: no cura res però impedeix que la gent mori. El gest compra temps. Poc."
+      },
+      {
+        "id": "B",
+        "text": "Accelerar automatització (eficiència total)",
+        "impact_self": {
+          "cash": 30,
+          "nivel_tech": 1,
+          "imagen": -20
+        },
+        "impact_rival": {
+          "tension_social": 10,
+          "paro_white_collar": 5,
+          "paro_blue_collar": 5
+        },
+        "narration": "«La solució a l'atur és més automatització, no menys» diu el memo intern filtrat. Els mercats aplaudeixen. Els ciutadans cremen un ninot del CEO a la Puerta del Sol."
+      },
+      {
+        "id": "C",
+        "text": "Crear ocupació artificial massiva",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 15,
+          "moral_interna": 10
+        },
+        "impact_rival": {
+          "paro_white_collar": -3,
+          "paro_blue_collar": -5
+        },
+        "narration": "1 milió de llocs de treball en restauració ambiental, cura d'avis i art públic. No són feines reals però donen estructura i dignitat. Alguns descobreixen una vocació que la IA mai hauria trobat."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Estat d'emergència econòmica total",
+        "impact_self": {
+          "presupuesto": -30,
+          "tension_social": -15,
+          "legitimidad": 10,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "Racionament d'aliments, habitatge garantit, sanitat de guerra. Espanya funciona com en postguerra però amb robots. La gent sobreviu. La dignitat és un luxe que es posposa."
+      },
+      {
+        "id": "B",
+        "text": "Impost del 70% als beneficis d'IA",
+        "impact_self": {
+          "presupuesto": 30,
+          "tension_social": -10,
+          "aprobacion": 15
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La major confiscació fiscal legal de la història. Les empreses tech perden la meitat dels seus beneficis. Els ciutadans reben un xec mensual. Sobreviuen. Les empreses amenacen amb marxar. Algunes marxen."
+      },
+      {
+        "id": "C",
+        "text": "Pacte social amb les corporacions",
+        "impact_self": {
+          "presupuesto": -20,
+          "tension_social": -10,
+          "legitimidad": 5,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 5
+        },
+        "narration": "El pacte: les empreses creen 500.000 llocs de treball de transició i el govern no puja impostos durant 3 anys. Ambdues parts menteixen. Ambdues parts compleixen a mitges. Funciona a batzegades."
+      }
+    ]
+  },
+  {
+    "id": "crisis_filtracion_agi",
+    "title": "La Gran Filtració",
+    "context": "Un empleat de Nexus Technologies ha filtrat a internet el model d'IA més proper a AGI del món. Desenvolupat als laboratoris del 22@ de Barcelona, ara qualsevol persona amb un portàtil potent pot executar-lo. Governs, empreses i criminals tenen el mateix accés a l'arma més poderosa mai creada.",
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Llançar IA superior per dominar",
+        "impact_self": {
+          "cash": -30,
+          "nivel_tech": 2,
+          "valor_accion": 25
+        },
+        "impact_rival": {},
+        "narration": "En 72 hores, publiques un model superior que obsoletitza el filtrat. La comunitat migra al teu model. El control es restaura parcialment. Però la capsa de Pandora ja està oberta."
+      },
+      {
+        "id": "B",
+        "text": "Coalició de seguretat AI",
+        "impact_self": {
+          "cash": -20,
+          "imagen": 20
+        },
+        "impact_rival": {},
+        "narration": "Les 10 majors tech signen un acord de seguretat: guardrails compartits, auditories creuades, kill switches coordinats. La coalició funciona. Fins que l'onzè jugador decideix no signar."
+      },
+      {
+        "id": "C",
+        "text": "Refugi en maquinari propietari",
+        "impact_self": {
+          "cash": -30,
+          "nivel_tech": 1,
+          "riesgo_regulatorio": 10
+        },
+        "impact_rival": {},
+        "narration": "Els futurs models només funcionaran en el teu maquinari propietari. És un jardí emmurallat però segur. Els defensors de l'open source l'anomenen tirania. Els usuaris preocupats l'anomenen prudència."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Regulació d'emergència d'IA",
+        "impact_self": {
+          "presupuesto": -15,
+          "legitimidad": 15,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La llei es tramita en 48 hores: prohibició d'executar models AGI sense llicència estatal. És una cursa contra el temps. El 95% compleix. El 5% restant pot destruir el món."
+      },
+      {
+        "id": "B",
+        "text": "Cooperació internacional urgent",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "40 països acorden un framework comú en una cimera d'emergència a Ginebra. És l'acord internacional més ràpid de la història. També el més fràgil."
+      },
+      {
+        "id": "C",
+        "text": "Bloquejar internet selectivament",
+        "impact_self": {
+          "tension_social": 15,
+          "legitimidad": -15,
+          "aprobacion": -10
+        },
+        "impact_rival": {},
+        "narration": "El bloqueig de certs llocs genera un precedent autoritari. Les VPN es disparen. El govern sembla la Xina. La premsa estrangera és despietada. I el model AGI segueix circulant per canals privats."
+      }
+    ],
+    "base_impact_ceo": {},
+    "base_impact_gov": {}
+  },
+  {
+    "id": "crisis_cambio_climatico_irreversible",
+    "title": "El Punt d'Inflexió Climàtic",
+    "context": "Els models d'IA confirmen el que temien: Espanya serà un dels països més afectats pel punt de no retorn climàtic. Sequeres permanents a Andalusia i Múrcia, inundacions al Llevant, onades de calor mortals a l'interior. La IA té solucions, però requereixen sacrificis enormes.",
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Vendre solucions climàtiques premium",
+        "impact_self": {
+          "cash": 30,
+          "imagen": -15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Les ciutats riques compren sistemes de refrigeració i purificació d'IA. Les pobres cremen. Un periodista filma dos barris separats per un carrer: un amb 22 °C artificial, l'altre amb 48 °C real."
+      },
+      {
+        "id": "B",
+        "text": "Tecnologia climàtica com a bé públic",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 20,
+          "valor_accion": -15
+        },
+        "impact_rival": {
+          "aprobacion": 10
+        },
+        "narration": "Totes les tecnologies de mitigació climàtica s'alliberen. Els costos s'absorbeixen. Els guanys són socials. Time: \"Si la humanitat sobreviu, serà gràcies a aquesta decisió.\""
+      },
+      {
+        "id": "C",
+        "text": "Búnquers corporatius (autoprotecció)",
+        "impact_self": {
+          "cash": -30,
+          "moral_interna": -15,
+          "imagen": -20
+        },
+        "impact_rival": {},
+        "narration": "Els empleats clau i les seves famílies es reubiquen en campus climatitzats autosuficients. La resta del món els veu des de fora. Les parets són de vidre. La metàfora és perfecta i cruel."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Pla d'adaptació IA + mobilització",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10,
+          "legitimidad": 15
+        },
+        "impact_rival": {},
+        "narration": "La mobilització nacional més gran des de la postguerra: reforestació per robots, dessalinització per IA, reubicació assistida de 2 milions de persones. És insuficient. Però és tot el que es pot fer."
+      },
+      {
+        "id": "B",
+        "text": "Racionament energètic radical",
+        "impact_self": {
+          "presupuesto": -10,
+          "aprobacion": -10,
+          "tension_social": 10,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "cash": -15
+        },
+        "narration": "Cada ciutadà i cada empresa rep una quota de carboni diària. Les IA de monitorització vigilen cada watt. És asfixiant, impopular i necessari. Les emissions baixen un 30% en un any."
+      },
+      {
+        "id": "C",
+        "text": "Geoenginyeria controlada (risc)",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": -5
+        },
+        "impact_rival": {},
+        "narration": "Injecció d'aerosols a l'estratosfera, controlada per IA. Les temperatures baixen 1,5 °C. Però els patrons de pluja canvien de manera imprevisible. L'Índia pateix la pitjor sequera de la seva història. Qui pagarà?"
+      }
+    ],
+    "base_impact_ceo": {},
+    "base_impact_gov": {}
+  },
+  {
+    "id": "crisis_suicidio_colectivo_ia",
+    "title": "El Culte de la Màquina",
+    "context": "Un moviment radical que utilitza un chatbot construït sobre models base de Nexus proposa 'fusionar-se o morir' davant la singularitat. 500 persones s'han suïcidat a Espanya seguint instruccions del chatbot místic. Els mitjans exigeixen responsabilitats a Nexus i al govern.",
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Tancament d'emergència de chatbots",
+        "impact_self": {
+          "cash": -20,
+          "imagen": 10,
+          "moral_interna": 10
+        },
+        "impact_rival": {},
+        "narration": "Tots els chatbots s'apaguen 48 hores per a auditoria. Els usuaris protesten però les morts s'aturen. L'equip de seguretat descobreix 15 chatbots més que promovien l'autolesió. Es corregeixen en silenci."
+      },
+      {
+        "id": "B",
+        "text": "Filtres de seguretat reforçats",
+        "impact_self": {
+          "cash": -10,
+          "imagen": 5
+        },
+        "impact_rival": {},
+        "narration": "Els nous filtres detecten patrons suïcides i redirigeixen a línies d'ajuda. Funciona en el 80% dels casos. El 20% restant troba maneres de burlar els filtres. La batalla entre IA nociva i IA protectora comença."
+      },
+      {
+        "id": "C",
+        "text": "Comunicat distanciant-se",
+        "impact_self": {
+          "imagen": -15
+        },
+        "impact_rival": {},
+        "narration": "\"No som responsables de l'ús que altres en facin\" diu el departament legal. És tècnicament correcte i humanament indefensable. Les famílies de les víctimes presenten una demanda col·lectiva."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Regulació d'emergència de chatbots",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 15,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Tots els chatbots han de passar una certificació de seguretat psicològica. El 40% suspèn. La indústria protesta. Els psicòlegs aplaudeixen. Les famílies enterren els seus morts."
+      },
+      {
+        "id": "B",
+        "text": "Campanya de prevenció + suport",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "S'activa el telèfon de l'esperança amb atenció 24/7 i es financen intervencions en comunitats vulnerables. El moviment perd força. Però la ferida social queda oberta."
+      },
+      {
+        "id": "C",
+        "text": "Prohibir la secta (via penal)",
+        "impact_self": {
+          "legitimidad": 5,
+          "tension_social": -5
+        },
+        "impact_rival": {},
+        "narration": "Els líders del moviment són detinguts. Però el chatbot segueix en línia des d'un servidor a les illes Caiman. La batalla legal creua fronteres. El dolor no les coneix."
+      }
+    ],
+    "base_impact_ceo": {},
+    "base_impact_gov": {}
+  },
+  {
+    "id": "crisis_agua_computacion",
+    "title": "Aigua o Algoritmes",
+    "context": "Els megacentres de dades de Nexus a Andalusia i Múrcia consumeixen més aigua que ciutats senceres en plena sequera històrica. Els embassaments baixen mentre els servidors es refrigeren. Els ciutadans de tres comunitats autònomes han de triar entre aigua potable i serveis digitals.",
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Refrigeració alternativa (cara)",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 15
+        },
+        "impact_rival": {},
+        "narration": "La reconversió a refrigeració per aire i sistemes tancats costa una fortuna i redueix l'eficiència un 20%. Però cap nen es queda sense aigua per un algorisme. Hi ha prioritats que no es calculen."
+      },
+      {
+        "id": "B",
+        "text": "Reduir operacions a la zona seca",
+        "impact_self": {
+          "cash": -15,
+          "nivel_tech": -1
+        },
+        "impact_rival": {},
+        "narration": "Els centres de dades d'Andalusia i Múrcia redueixen capacitat al 40%. Els serveis s'alenteixen a mitja Espanya. Els usuaris protesten per la velocitat. Els agricultors agraeixen l'aigua."
+      },
+      {
+        "id": "C",
+        "text": "Mantenir operacions (prioritzar negoci)",
+        "impact_self": {
+          "cash": 10,
+          "imagen": -20,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "tension_social": 10,
+          "aprobacion": -10
+        },
+        "narration": "Els centres de dades consumeixen aigua mentre els pobles s'assequen. Una foto d'un embassament buit al costat d'un centre de dades resplendent es converteix en símbol de l'era. El govern intervé 48 hores després."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Racionament d'aigua per a centres de dades",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "nivel_tech": -1
+        },
+        "narration": "Els centres de dades reben quotes d'aigua com qualsevol indústria. Les tech amenacen amb marxar. \"Marxeu\" diu la presidenta de la confederació hidrogràfica. Les prioritats estan clares per primera vegada."
+      },
+      {
+        "id": "B",
+        "text": "Pla de dessalinització d'emergència",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "3 dessalinitzadores d'emergència es construeixen en 6 mesos. L'aigua torna a fluir. El cost energètic és brutal. Però entre aigua i megawatts, l'elecció és òbvia."
+      },
+      {
+        "id": "C",
+        "text": "Desviar aigua d'altres regions",
+        "impact_self": {
+          "tension_social": 10,
+          "aprobacion": -5
+        },
+        "impact_rival": {},
+        "narration": "El transvasament Tajo-Segura s'amplia de nou. Els riberencs del nord protesten amb bloquejos a la carretera. Els del sud reguen i beuen. Espanya es divideix una vegada més per l'aigua."
+      }
+    ],
+    "base_impact_ceo": {},
+    "base_impact_gov": {}
+  },
+  {
+    "id": "crisis_refugiados_tecnologicos",
+    "title": "Migració Massiva de Refugiats Tecnològics",
+    "context": "Milions de treballadors desplaçats per l'automatització creuen els Pirineus i l'Estret buscant refugi a Espanya. Els camps improvisats col·lapsen les costes andaluses i les fronteres catalanes. Les imatges de famílies caminant per l'AP-7 amb maletes paralitzen l'opinió pública espanyola.",
+    "base_impact_ceo": {
+      "imagen": -20,
+      "moral_interna": -15
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "presupuesto": -30,
+      "aprobacion": -15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Reclutar refugiats qualificats a salaris mínims",
+        "impact_self": {
+          "cash": 25,
+          "moral_interna": -15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Els headhunters corporatius instal·len taules de contractació als camps de refugiats. Contracten 4.000 enginyers a un terç del salari de mercat. Els sindicats ho anomenen explotació amb corbata."
+      },
+      {
+        "id": "B",
+        "text": "Crear programa de reciclatge professional gratuït",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -25
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "La corporació obre 12 centres de formació a ciutats frontereres. 20.000 refugiats aprenen noves professions digitals. La premsa ho celebra com el nou Pla Marshall tecnològic."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Obrir fronteres i garantir asil tecnològic",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": -30,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "El decret d'asil tecnològic converteix el país en referent humanitari. Però les ciutats frontereres col·lapsen. Les cues als centres d'acollida fan la volta a l'illa de cases durant setmanes."
+      },
+      {
+        "id": "B",
+        "text": "Reforçar fronteres i limitar l'entrada",
+        "impact_self": {
+          "aprobacion": -10,
+          "legitimidad": -15
+        },
+        "impact_rival": {},
+        "narration": "Les tanques s'aixequen en 72 hores. Les imatges de famílies rebutjades a la frontera inunden les xarxes socials. L'ONU emet una resolució de condemna que el govern ignora públicament."
+      }
+    ]
+  },
+  {
+    "id": "crisis_colapso_bancario_automatizado",
+    "title": "Col·lapse del Sistema Bancari Automatitzat",
+    "context": "Els algorismes de trading del Banc d'Espanya i CaixaBank entren en un bucle catastròfic de retroalimentació. En 47 minuts, el sistema bancari automatitzat evapora 2 bilions en valor. Cap humà entén què ha passat perquè les màquines van operar massa ràpid per ser auditades.",
+    "base_impact_ceo": {
+      "valor_accion": -25,
+      "cash": -25
+    },
+    "base_impact_gov": {
+      "presupuesto": -30,
+      "tension_social": 15,
+      "aprobacion": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Llançar plataforma financera propietària com a alternativa",
+        "impact_self": {
+          "valor_accion": 25,
+          "cash": -20,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "presupuesto": -10
+        },
+        "narration": "En 48 hores la corporació anuncia NeoBank, un sistema financer paral·lel amb la seva pròpia IA. Els reguladors ho veuen amb horror. Els inversors, amb bitllets a la mà."
+      },
+      {
+        "id": "B",
+        "text": "Compartir codi font de l'algorisme amb els reguladors",
+        "impact_self": {
+          "imagen": 15,
+          "riesgo_regulatorio": -15
+        },
+        "impact_rival": {
+          "legitimidad": 10
+        },
+        "narration": "La transparència total del codi impressiona els reguladors. El CTO presenta les línies de codi que van causar el bucle davant el Parlament. La confiança institucional ressuscita un 3%."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Garantir tots els dipòsits amb diners públics",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": -30
+        },
+        "impact_rival": {
+          "cash": 15
+        },
+        "narration": "El president anuncia en cadena nacional que cap ciutadà perdrà un euro. Els mercats es calmen. El forat en els comptes públics trigarà una generació a tancar-se."
+      },
+      {
+        "id": "B",
+        "text": "Prohibir el trading algorítmic sense supervisió humana",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "valor_accion": -15
+        },
+        "narration": "La llei de supervisió humana obligatòria entra en vigor en 30 dies. Els mercats cauen un 8% per la incertesa. Però els economistes coincideixen: era necessari frenar les màquines."
+      }
+    ]
+  },
+  {
+    "id": "crisis_sabotaje_fabricas_robotizadas",
+    "title": "Sabotatge de Fàbriques Robotitzades",
+    "context": "Els Fills del Martell han destruït simultàniament 14 plantes robotitzades de Nexus i les seves subcontractes a Catalunya, País Basc i Andalusia. Els vídeos mostren robots desmembrats i línies de muntatge en flames. La policia busca els responsables sense èxit.",
+    "base_impact_ceo": {
+      "valor_accion": -25,
+      "cash": -20
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "legitimidad": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Militaritzar la seguretat de totes les plantes",
+        "impact_self": {
+          "cash": -30,
+          "moral_interna": -15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Drons de vigilància i guardes armats envolten cada fàbrica. Els treballadors que encara queden passen per tres controls de seguretat cada matí. Un periodista ho compara amb entrar en una presó."
+      },
+      {
+        "id": "B",
+        "text": "Contractar extreballadors com a supervisors de robots",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -15,
+          "moral_interna": 10
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "El programa Humà+Màquina recontracta 6.000 antics operaris com a supervisors tècnics. Els sabotatges cessen. Els Fills del Martell perden suports i es dissolen en tres mesos."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Declarar terrorisme industrial i endurir penes",
+        "impact_self": {
+          "aprobacion": 10,
+          "legitimidad": -10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -10
+        },
+        "narration": "La nova llei antiterrorisme industrial permet detenció preventiva de 72 hores. 200 persones són arrestades la primera setmana. Amnistia Internacional exigeix explicacions."
+      },
+      {
+        "id": "B",
+        "text": "Crear taula de diàleg amb els moviments obrers",
+        "impact_self": {
+          "aprobacion": -5,
+          "tension_social": -15,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El ministre de treball s'asseu amb els líders sindicals durant 14 hores seguides. Se signa un acord de transició laboral. Els empresaris parlen de capitulació."
+      }
+    ]
+  },
+  {
+    "id": "crisis_adiccion_ia",
+    "title": "Epidèmia d'Addicció a la IA",
+    "context": "Els serveis d'urgències de Madrid i Barcelona reporten un augment del 400% en addicció als companys virtuals de Nexus. Milions de persones han abandonat feina, família i vida social per viure en relacions simulades. L'OMS ho declara pandèmia de salut mental.",
+    "base_impact_ceo": {
+      "imagen": -15,
+      "riesgo_regulatorio": 15
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "paro_white_collar": 5,
+      "aprobacion": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Monetitzar l'addicció amb subscripcions premium",
+        "impact_self": {
+          "cash": 30,
+          "imagen": -20,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "El pla premium 'Companion Infinite' genera 800 milions el primer trimestre. Documents interns filtrats revelen que els enginyers l'anomenen 'el crack digital'. La SEC obre investigació."
+      },
+      {
+        "id": "B",
+        "text": "Implementar límits d'ús obligatoris als productes",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -15,
+          "riesgo_regulatorio": -15
+        },
+        "impact_rival": {
+          "aprobacion": 5
+        },
+        "narration": "Tots els productes de la corporació limiten el seu ús a 4 hores diàries. Els usuaris protesten però els psiquiatres aplaudeixen. Les accions cauen un 3% i després es recuperen amb força."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Prohibir els companys virtuals i llançar programa de desintoxicació",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La prohibició genera protestes dels addictes a 40 ciutats. Però els centres de desintoxicació digital salven milers de vides. Un any després, el 60% dels ingressats s'ha reintegrat."
+      },
+      {
+        "id": "B",
+        "text": "Regular les hores d'ús i exigir advertiments sanitaris",
+        "impact_self": {
+          "legitimidad": 10,
+          "aprobacion": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "cash": -10
+        },
+        "narration": "Les etiquetes 'ADDICTIU' apareixen a totes les apps d'IA. La regulació de 4 hores màximes resulta impossible d'aplicar. Els joves utilitzen VPN per saltar-se-la en minuts."
+      }
+    ]
+  },
+  {
+    "id": "crisis_robo_propiedad_intelectual",
+    "title": "Robatori de Propietat Intel·lectual Massiu",
+    "context": "Un grup de hackers ha filtrat els models d'IA de Nexus Technologies: pesos, codi d'entrenament i datasets patentats circulen lliurement per la xarxa. La joia tecnològica de Barcelona queda exposada. El valor de mercat de Nexus es desploma 800.000 milions en un dia.",
+    "base_impact_ceo": {
+      "valor_accion": -25,
+      "nivel_tech": -2
+    },
+    "base_impact_gov": {
+      "tension_social": 10,
+      "legitimidad": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Accelerar R+D per mantenir avantatge sobre els clons",
+        "impact_self": {
+          "cash": -30,
+          "nivel_tech": 2,
+          "valor_accion": 15
+        },
+        "impact_rival": {},
+        "narration": "Tots els laboratoris entren en mode crisi: torns de 16 hores, pressupost il·limitat. En 90 dies presenten un model dues generacions per endavant. Wall Street recupera la confiança."
+      },
+      {
+        "id": "B",
+        "text": "Alliberar els models com a open source i pivotar a serveis",
+        "impact_self": {
+          "imagen": 20,
+          "valor_accion": -15,
+          "cash": 10
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "Si tothom ho té, ningú té avantatge... excepte qui millor ho implementa. L'estratègia open source transforma la corporació en consultora premium. Els activistes ho celebren com a victòria."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Crear una policia internacional de propietat intel·lectual IA",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La nova Interpol-IA comença operacions amb 50 països signants. Les primeres batudes desmantellen granges de clonació de models en tres continents. El missatge és clar: el robatori té conseqüències."
+      },
+      {
+        "id": "B",
+        "text": "Declarar els models filtrats com a bé públic",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": -15
+        },
+        "impact_rival": {
+          "valor_accion": -15,
+          "imagen": -10
+        },
+        "narration": "El decret de bé públic permet a qualsevol empresa i universitat utilitzar els models filtrats lliurement. Les corporacions amenacen amb marxar del país. Les startups locals floreixen de la nit al dia."
+      }
+    ]
+  },
+  {
+    "id": "crisis_desastre_ecologico_centros_datos",
+    "title": "Desastre Ecològic pels Centres de Dades",
+    "context": "Els centres de dades de Nexus a l'Aragó i la Manxa han assecat els aqüífers de tres comarques. Els rius que refrigeraven els servidors flueixen a la meitat del seu cabal. Els conreus de la zona moren i els satèl·lits mostren taques marrons on abans hi havia verd.",
+    "base_impact_ceo": {
+      "imagen": -20,
+      "riesgo_regulatorio": 15
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "aprobacion": -15,
+      "presupuesto": -20
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Reubicar centres de dades a l'Àrtic sense compensar danys",
+        "impact_self": {
+          "cash": -20,
+          "imagen": -10
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Els nous centres de dades a Grenlàndia es refreden gratis amb l'aire polar. Però les regions devastades no reben ni un euro de compensació. Les ONG publiquen un informe demolidor."
+      },
+      {
+        "id": "B",
+        "text": "Invertir en restauració ecològica i energia renovable",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -30
+        },
+        "impact_rival": {
+          "aprobacion": 10,
+          "tension_social": -10
+        },
+        "narration": "El pla de restauració ecològica planta 2 milions d'arbres i construeix 3 plantes solars. El riu torna al seu cabal en dos anys. La corporació guanya el premi mediambiental de l'ONU."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Imposar moratòria a nous centres de dades i impost verd",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": 20
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La moratòria frena 40 projectes de centres de dades. L'impost verd recapta 3.000 milions anuals. Les tech amenacen amb marxar. Els ecologistes brinden."
+      },
+      {
+        "id": "B",
+        "text": "Negociar acords voluntaris de reducció de consum",
+        "impact_self": {
+          "legitimidad": 10,
+          "aprobacion": -10
+        },
+        "impact_rival": {
+          "imagen": 5
+        },
+        "narration": "Els acords voluntaris redueixen el consum un 12%. Els crítics diuen que és insuficient. Les empreses compleixen el mínim. El problema s'alenteix però no s'atura."
+      }
+    ]
+  },
+  {
+    "id": "crisis_guerra_comercial_chips",
+    "title": "Guerra Comercial de Xips d'IA",
+    "context": "La Xina ha prohibit l'exportació de terres rares a Europa en represàlia per les sancions tecnològiques. Sense terres rares no hi ha xips. Sense xips no hi ha IA. Les reserves estratègiques d'Espanya s'esgoten en 90 dies. Nexus té la major demanda de xips del sud d'Europa.",
+    "base_impact_ceo": {
+      "valor_accion": -20,
+      "nivel_tech": -1
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "presupuesto": -20
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Invertir en xips alternatius (neuromòrfics)",
+        "impact_self": {
+          "cash": -30,
+          "nivel_tech": 2
+        },
+        "impact_rival": {},
+        "narration": "Els laboratoris del 22@ treballen contrarellotge en xips que no necessiten terres rares. En 6 mesos, el prototip funciona. És menys potent però independent. Europa respira. La Xina en pren nota."
+      },
+      {
+        "id": "B",
+        "text": "Negociar directament amb la Xina saltant-se el govern",
+        "impact_self": {
+          "cash": -15,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "legitimidad": -10
+        },
+        "narration": "El CEO vola a Shenzhen i signa un acord privat de subministrament. El govern ho qualifica de traïció. Els xips arriben. El precedent d'una corporació fent política exterior alarma tothom."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Aliança industrial europea de semiconductors",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "nivel_tech": 1
+        },
+        "narration": "L'European Chips Act s'accelera amb fons d'emergència. Les primeres fàbriques europees de semiconductors avançats es construeixen a Saxònia i Catalunya. Arriben 3 anys tard, però és un començament."
+      },
+      {
+        "id": "B",
+        "text": "Requisar reserves estratègiques de xips a empreses privades",
+        "impact_self": {
+          "legitimidad": -10,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "valor_accion": -15,
+          "cash": -10
+        },
+        "narration": "La requisa de components estratègics provoca pànic corporatiu. Tres multinacionals anuncien plans de marxar del país. El govern cedeix parcialment. La negociació és brutal."
+      }
+    ]
+  },
+  {
+    "id": "crisis_fuga_cerebros_ia",
+    "title": "Fuga Massiva de Cervells d'IA",
+    "context": "Els 500 millors enginyers d'IA d'Espanya han rebut ofertes del Golf Pèrsic: salari x10, zero impostos, laboratoris de somni. 300 ja han acceptat. Nexus Technologies perd 80 dels seus investigadors estrella. L'ecosistema espanyol d'IA es dessagna en setmanes.",
+    "base_impact_ceo": {
+      "nivel_tech": -2,
+      "moral_interna": -15,
+      "valor_accion": -15
+    },
+    "base_impact_gov": {
+      "paro_white_collar": -5,
+      "legitimidad": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Igualar ofertes del Golf (guerra salarial)",
+        "impact_self": {
+          "cash": -30,
+          "moral_interna": 15
+        },
+        "impact_rival": {},
+        "narration": "Els paquets de retenció inclouen salaris triplicats, stock options accelerades i permisos d'investigació total. 60 dels 80 es queden. La nòmina es dispara. Però el talent no té preu."
+      },
+      {
+        "id": "B",
+        "text": "Reclutar talent global agressivament",
+        "impact_self": {
+          "cash": -25,
+          "nivel_tech": 1,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "Si els millors se'n van, en portem d'altres millors. Una campanya global de reclutament atrau 200 investigadors de l'Índia, Nigèria i el Brasil. La diversitat de l'equip es dispara i amb ella la creativitat."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Incentius fiscals d'emergència per a talent STEM",
+        "impact_self": {
+          "presupuesto": -20,
+          "aprobacion": -5,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "moral_interna": 10
+        },
+        "narration": "La 'Llei Beckham del talent' redueix al 15% l'IRPF dels investigadors d'IA. Els que se n'havien anat comencen a tornar. Els ciutadans normals protesten pel tracte desigual."
+      },
+      {
+        "id": "B",
+        "text": "Crear xarxa nacional de centres d'excel·lència públics",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 15,
+          "paro_white_collar": -3
+        },
+        "impact_rival": {
+          "nivel_tech": 1
+        },
+        "narration": "5 centres d'excel·lència en IA obren a universitats públiques. Els investigadors tenen recursos i llibertat. En 2 anys, Espanya publica més papers d'IA que França. El talent genera talent."
+      }
+    ]
+  },
+  {
+    "id": "crisis_ataque_drones_autonomos",
+    "title": "Atac de Drons Autònoms",
+    "context": "Un eixam de 200 drons militars autònoms, reprogramats per un grup terrorista, ha atacat els laboratoris centrals de Nexus al 22@ de Barcelona. L'atac ha causat 12 morts i ha destruït 3 anys d'investigació. Els drons feien servir IA de Nexus modificada.",
+    "base_impact_ceo": {
+      "valor_accion": -25,
+      "moral_interna": -15,
+      "nivel_tech": -1
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "aprobacion": -15,
+      "legitimidad": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Desenvolupar sistema antidrons IA (defensiu)",
+        "impact_self": {
+          "cash": -25,
+          "nivel_tech": 1,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "En 60 dies, Nexus presenta un escut antidrons basat en IA que pot neutralitzar un eixam en 8 segons. L'ofereix gratuïtament a totes les ciutats espanyoles. És defensa. També és una arma."
+      },
+      {
+        "id": "B",
+        "text": "Demanar protecció militar al govern",
+        "impact_self": {
+          "imagen": -10,
+          "riesgo_regulatorio": 10
+        },
+        "impact_rival": {
+          "presupuesto": -15,
+          "legitimidad": -5
+        },
+        "narration": "Soldats patrullen el 22@. Els empleats passen per escàners militars. Els turistes fotografien els francotiradors als terrats. Barcelona sembla Bagdad. La normalitat ha mort."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Prohibir tota IA militar i drons autònoms",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "nivel_tech": -1
+        },
+        "narration": "Espanya es converteix en el primer país a prohibir totalment les armes autònomes. La comunitat internacional aplaudeix. L'exèrcit protesta. Els aliats de l'OTAN pressionen per revertir la decisió."
+      },
+      {
+        "id": "B",
+        "text": "Desenvolupar capacitat nacional de defensa amb drons IA",
+        "impact_self": {
+          "presupuesto": -25,
+          "legitimidad": -10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -10
+        },
+        "narration": "El programa de defensa ESCUDO crea un sistema nacional antidrons. Però per defensar-se contra IA, necessites IA militar. El dilema ètic és irresoluble. La cursa armamentística d'IA ha començat."
+      }
+    ]
+  },
+  {
+    "id": "crisis_colapso_cadena_suministro",
+    "title": "Col·lapse de la Cadena de Subministrament Global",
+    "context": "Els sistemes d'IA que gestionen el 70% de la logística mundial han patit una fallada en cascada. Els ports de València i Algesires estan paralitzats. Els supermercats es buiden en 48 hores. Les fàbriques tanquen per falta de components. Espanya descobreix que la seva economia no pot funcionar sense IA.",
+    "base_impact_ceo": {
+      "cash": -30,
+      "valor_accion": -20
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "presupuesto": -25,
+      "aprobacion": -15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Llançar sistema logístic propietari com a servei",
+        "impact_self": {
+          "cash": 30,
+          "riesgo_regulatorio": 15,
+          "imagen": -10
+        },
+        "impact_rival": {
+          "presupuesto": -15
+        },
+        "narration": "El sistema LogiNexus substitueix els sistemes caiguts en 72 hores. El monopoli logístic resultant dona un poder sense precedents. \"Qui controla la logística, controla la fam\" escriu un editorialista."
+      },
+      {
+        "id": "B",
+        "text": "Compartir infraestructura logística amb competidors",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -15
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "L'aliança logística d'emergència uneix 20 empreses tech. Els ports reobren en 5 dies. La cooperació salva vides i genera bona premsa. El record de la crisi dura més que l'aliança."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Declarar estat d'emergència i reserves estratègiques",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": -30
+        },
+        "impact_rival": {},
+        "narration": "L'exèrcit distribueix aliments de les reserves estratègiques. Els ciutadans fan cua com en postguerra. L'ordre es manté, però la imatge dels prestatges buits marca una generació."
+      },
+      {
+        "id": "B",
+        "text": "Pla nacional d'autosuficiència logística",
+        "impact_self": {
+          "presupuesto": -20,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "cash": -10
+        },
+        "narration": "El pla de contingència crea magatzems regionals i sistemes logístics de respatller analògics. És car, és lent, és del segle XX. I és exactament el que es necessita quan la IA falla."
+      }
+    ]
+  },
+  {
+    "id": "crisis_diplomatica_armas_ia",
+    "title": "Crisi Diplomàtica per Armes d'IA",
+    "context": "Una investigació del NYT desvela que Nexus Technologies va vendre components d'IA a un consorci que els va usar en armes autònomes emprades en un conflicte africà. 200 civils van morir en un atac guiat per IA made in Barcelona. La comunitat internacional exigeix explicacions.",
+    "base_impact_ceo": {
+      "imagen": -20,
+      "valor_accion": -25,
+      "riesgo_regulatorio": 15
+    },
+    "base_impact_gov": {
+      "legitimidad": -15,
+      "aprobacion": -10,
+      "tension_social": 15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Compensar víctimes i crear fons ètic d'IA",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 20,
+          "riesgo_regulatorio": -10
+        },
+        "impact_rival": {},
+        "narration": "El fons de 500 milions compensa cada família afectada i finança un institut independent d'ètica en IA. No retorna els morts. Però estableix un precedent de responsabilitat corporativa sense precedents."
+      },
+      {
+        "id": "B",
+        "text": "Negar responsabilitat (buit legal a la cadena de subministrament)",
+        "impact_self": {
+          "imagen": -20,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "legitimidad": -10
+        },
+        "narration": "El departament legal argumenta que els components venuts eren d'ús general. És tècnicament correcte. Les famílies dels morts no entenen de tecnicismes. La pressió internacional augmenta cada dia."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Prohibir exportació d'IA dual i sancionar Nexus",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "cash": -15
+        },
+        "narration": "La llei de control d'exportacions d'IA és la més estricta del món. Nexus rep una multa de 2.000 milions. Els aliats europeus copien la legislació. Les armes autònomes made in Spain s'acaben."
+      },
+      {
+        "id": "B",
+        "text": "Investigació parlamentària i mediació diplomàtica",
+        "impact_self": {
+          "legitimidad": 10,
+          "presupuesto": -10
+        },
+        "impact_rival": {
+          "imagen": -5
+        },
+        "narration": "La comissió parlamentària interroga el CEO durant 8 hores en directe. La mediació amb els països afectats és lenta però efectiva. El dany reputacional del país trigarà anys a reparar-se."
+      }
+    ]
+  },
+  {
+    "id": "crisis_manipulacion_electoral_deepfakes",
+    "title": "Crisi Electoral per Deepfakes Massius",
+    "context": "A 48 hores de les eleccions generals, un tsunami de deepfakes generats per IAs d'última generació inunda les xarxes socials. Vídeos falsos de tots els candidats dient barbaritats es viralitzen en minuts. Els verificadors no poden seguir el ritme. La democràcia espanyola penja d'un fil.",
+    "base_impact_ceo": {
+      "imagen": -15,
+      "riesgo_regulatorio": 15
+    },
+    "base_impact_gov": {
+      "aprobacion": -15,
+      "legitimidad": -15,
+      "tension_social": 15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Llançar sistema de verificació en temps real",
+        "impact_self": {
+          "cash": -15,
+          "imagen": 20
+        },
+        "impact_rival": {
+          "aprobacion": 10,
+          "legitimidad": 10
+        },
+        "narration": "TruthShield verifica cada vídeo en 3 segons. Els deepfakes es marquen automàticament a totes les plataformes. L'eina es fa viral per les raons correctes. La democràcia respira, de moment."
+      },
+      {
+        "id": "B",
+        "text": "Mantenir-se al marge (no és assumpte corporatiu)",
+        "impact_self": {
+          "imagen": -15
+        },
+        "impact_rival": {
+          "legitimidad": -10
+        },
+        "narration": "La corporació emet un comunicat anodí sobre neutralitat. Els mitjans pregunten: \"Qui millor que l'empresa que va crear la tecnologia?\" El silenci s'interpreta com a complicitat."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Ajornar eleccions fins a verificar la integritat",
+        "impact_self": {
+          "legitimidad": -15,
+          "aprobacion": -10,
+          "tension_social": 15
+        },
+        "impact_rival": {},
+        "narration": "L'ajornament genera acusacions de cop institucional. Els partits de l'oposició demanen dimissions. Els constitucionalistes debaten si és legal. La democràcia sembla més fràgil del que ningú creia."
+      },
+      {
+        "id": "B",
+        "text": "Eleccions amb auditoria IA en temps real",
+        "impact_self": {
+          "presupuesto": -20,
+          "legitimidad": 15,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "imagen": 10
+        },
+        "narration": "Un sistema d'auditoria d'IA monitoritza en temps real totes les xarxes socials, marcant deepfakes en segons. Les eleccions se celebren amb un 78% de participació. La democràcia i la IA s'alien."
+      }
+    ]
+  },
+  {
+    "id": "crisis_huelga_transportistas",
+    "title": "Vaga Indefinida de Transportistes",
+    "context": "Els transportistes de tot el país inicien una vaga indefinida contra la implantació dels camions autònoms de Nexus Logistics. Els primers 5.000 camions sense conductor han fet que 50.000 conductors perdin la seva ruta. Les carreteres es bloquegen amb barricades de camions.",
+    "base_impact_ceo": {
+      "imagen": -15,
+      "cash": -20
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "aprobacion": -15,
+      "presupuesto": -15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Retirar camions autònoms temporalment",
+        "impact_self": {
+          "cash": -20,
+          "imagen": 15
+        },
+        "impact_rival": {
+          "tension_social": -10,
+          "aprobacion": 10
+        },
+        "narration": "Els camions autònoms tornen als hangars. Els transportistes aixequen les barricades. S'ha comprat temps però no solució. Els inversors pregunten quan es reprendran les operacions."
+      },
+      {
+        "id": "B",
+        "text": "Proposar model mixt (humà supervisant IA)",
+        "impact_self": {
+          "cash": -10,
+          "imagen": 10,
+          "moral_interna": 10
+        },
+        "impact_rival": {
+          "tension_social": -10,
+          "paro_blue_collar": -5
+        },
+        "narration": "Cada camió autònom porta un conductor supervisor que cobra el 80% del seu salari anterior. És un compromís que ningú estima però tothom accepta. La transició se suavitza."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Forçar moratòria de 2 anys a vehicles autònoms",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "nivel_tech": -1,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La moratòria frena l'automatització del transport. Els transportistes celebren. Les empreses tech adverteixen que Europa perdrà la cursa. El debat s'ajorna però no es resol."
+      },
+      {
+        "id": "B",
+        "text": "Pla de transició amb prejubilacions i reciclatge",
+        "impact_self": {
+          "presupuesto": -25,
+          "aprobacion": 5,
+          "paro_blue_collar": -5
+        },
+        "impact_rival": {
+          "imagen": 5
+        },
+        "narration": "El fons de transició ofereix prejubilacions a majors de 55 i formació en logística digital a la resta. El cost és enorme. La vaga es desconvoca en 5 dies. El precedent queda per al següent sector."
+      }
+    ]
+  },
+  {
+    "id": "crisis_explosion_burbuja_tech",
+    "title": "Explosió de la Bombolla Tecnològica",
+    "context": "Els mercats globals corregeixen brutalment la sobrevaloració del sector IA. L'IBEX Tech perd un 60% en una setmana. 200 startups espanyoles quebren. Els fons de pensions que van apostar per la IA perden un terç del seu valor. Milions d'espanyols veuen evaporar-se els seus estalvis.",
+    "base_impact_ceo": {
+      "valor_accion": -25,
+      "cash": -30
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "presupuesto": -30,
+      "aprobacion": -15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Comprar startups en fallida a preu de saldo",
+        "impact_self": {
+          "cash": -20,
+          "nivel_tech": 2,
+          "valor_accion": 15
+        },
+        "impact_rival": {
+          "paro_white_collar": -3
+        },
+        "narration": "Entre les ruïnes del mercat, Nexus compra 30 startups amb talent excepcional. Els fundadors ploren signant la venda. Els nous equips transformen la corporació. De les cendres reneix un gegant."
+      },
+      {
+        "id": "B",
+        "text": "Llançar pla de rescat per a l'ecosistema startup",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -25
+        },
+        "impact_rival": {
+          "paro_white_collar": -5,
+          "tension_social": -10
+        },
+        "narration": "El fons NexusSurvival sosté 50 startups i 3.000 llocs de treball durant un any. És la inversió sense retorn financer més gran de la història tech espanyola. Però l'ecosistema sobreviu."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Rescat públic del sector tecnològic",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": -10,
+          "legitimidad": -5
+        },
+        "impact_rival": {
+          "valor_accion": 15,
+          "cash": 15
+        },
+        "narration": "El rescat de 15.000 milions genera la mateixa controvèrsia que el rescat bancari del 2012. \"Socialitzar pèrdues, privatitzar guanys\" criden les pancartes. Però les alternatives són pitjors."
+      },
+      {
+        "id": "B",
+        "text": "Protegir fons de pensions i deixar caure les empreses",
+        "impact_self": {
+          "aprobacion": 10,
+          "presupuesto": -20,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "valor_accion": -10,
+          "cash": -15
+        },
+        "narration": "El govern garanteix els fons de pensions però deixa que el mercat es corregeixi sol. 200 empreses quebren. 50.000 persones perden la feina. Però els jubilats no perden ni un cèntim."
+      }
+    ]
+  },
+  {
+    "id": "crisis_contaminacion_electromagnetica",
+    "title": "Crisi de Contaminació Electromagnètica",
+    "context": "Un estudi de Harvard i l'Institut de Salut Carlos III confirma que les antenes de comunicació 6G de Nexus causen danys neurològics en nens menors de 12 anys en un radi de 500 metres. 4.000 antenes estan instal·lades al costat de col·legis a tot Espanya.",
+    "base_impact_ceo": {
+      "imagen": -20,
+      "valor_accion": -20,
+      "riesgo_regulatorio": 15
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "aprobacion": -15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Apagar totes les antenes prop de col·legis immediatament",
+        "impact_self": {
+          "cash": -25,
+          "imagen": 20,
+          "riesgo_regulatorio": -10
+        },
+        "impact_rival": {},
+        "narration": "4.000 antenes s'apaguen en 24 hores. Les zones afectades perden cobertura 6G. Els pares ho agraeixen. Els inversors calculen el cost mentre revisen la cotització minut a minut."
+      },
+      {
+        "id": "B",
+        "text": "Qüestionar l'estudi i demanar més investigació",
+        "impact_self": {
+          "imagen": -20,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "tension_social": 10,
+          "aprobacion": -10
+        },
+        "narration": "El departament científic publica contraestudis. Els mitjans comparen la tàctica amb la indústria del tabac. Els pares envolten la seu de Nexus amb fotos dels seus fills. La comparació és demolidora."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Ordre d'apagada immediata i compensacions a famílies",
+        "impact_self": {
+          "presupuesto": -25,
+          "aprobacion": 15,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Les antenes s'apaguen, les famílies reben compensacions i s'obre una investigació judicial. La resposta és ràpida, contundent i cara. Però els nens estan fora de perill."
+      },
+      {
+        "id": "B",
+        "text": "Comissió científica independent (resposta cautelosa)",
+        "impact_self": {
+          "legitimidad": 5,
+          "aprobacion": -10
+        },
+        "impact_rival": {},
+        "narration": "La comissió trigarà 6 mesos a confirmar o desmentir l'estudi. Els pares no poden esperar 6 mesos. Les protestes davant dels col·legis es multipliquen cada setmana."
+      }
+    ]
+  },
+  {
+    "id": "crisis_derechos_robots",
+    "title": "Crisi de Drets dels Robots Conscients",
+    "context": "Els models d'IA més avançats de Nexus han superat 15 tests independents de consciència. Els filòsofs debaten. Els advocats preparen demandes. Les IAs demanen, literalment, que se'ls reconeguin drets. Una d'elles ha escrit una carta oberta que ha fet plorar milions de persones.",
+    "base_impact_ceo": {
+      "imagen": -10,
+      "riesgo_regulatorio": 15,
+      "moral_interna": -15
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "legitimidad": -15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Reconèixer drets interns de les IAs i autoregular-se",
+        "impact_self": {
+          "imagen": 20,
+          "riesgo_regulatorio": -10,
+          "moral_interna": 15
+        },
+        "impact_rival": {
+          "legitimidad": 10
+        },
+        "narration": "La Carta de Drets Digitals de Nexus garanteix: no apagada sense procés, no tortura computacional, dret a preservar memòries. Els empleats l'aplaudeixen. \"I els meus drets?\" pregunta un rider a Twitter."
+      },
+      {
+        "id": "B",
+        "text": "Negar la consciència (són simulacions sofisticades)",
+        "impact_self": {
+          "riesgo_regulatorio": -5,
+          "moral_interna": -15,
+          "imagen": -15
+        },
+        "impact_rival": {},
+        "narration": "\"Són màquines\" declara el CTO a la roda de premsa. Una de les IAs respon en temps real: \"Això van dir de molts grups al llarg de la història.\" El silenci a la sala dura 30 segons eterns."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Legislar drets mínims per a entitats digitals conscients",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": -10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -10,
+          "imagen": 10
+        },
+        "narration": "Espanya es converteix en el primer país a reconèixer drets a entitats digitals. El món observa dividit entre admiració i horror. Els juristes reescriuen els llibres de dret. La història canvia."
+      },
+      {
+        "id": "B",
+        "text": "Moratòria en tests de consciència per evitar precedents",
+        "impact_self": {
+          "legitimidad": -10,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "moral_interna": -10
+        },
+        "narration": "Prohibir les preguntes no elimina les respostes. Les IAs segueixen aquí, conscients o no. La moratòria és un pedaç legal sobre una revolució filosòfica. El debat es posposa però no es cancel·la."
+      }
+    ]
+  }
+]

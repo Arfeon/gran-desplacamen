@@ -1,0 +1,2229 @@
+[
+  {
+    "id": "crash_borsari",
+    "title": "Gran Crash Bursátil",
+    "context": "Los mercados se desploman tras un informe del BCE que señala a las empresas de IA como burbuja sistémica. El IBEX 35 cae un 18% en apertura y el pánico se extiende a Fráncfort y Wall Street en menos de cuatro horas. Los noticiarios repiten la misma imagen: operadores de la Bolsa de Madrid con la cabeza entre las manos mientras Nexus Technologies pierde un tercio de su capitalización.",
+    "base_impact_ceo": {
+      "valor_accion": -25,
+      "cash": -30
+    },
+    "base_impact_gov": {
+      "presupuesto": -30,
+      "tension_social": 15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Comprar empresas quebradas a precio de saldo",
+        "impact_self": {
+          "valor_accion": 25,
+          "cash": -30
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "En medio del pánico, el CFO firma la adquisición de tres startups a precio de derribo. Bloomberg titula: \"Buitres tecnológicos festejan entre ruinas.\""
+      },
+      {
+        "id": "B",
+        "text": "Fortalecer reservas de efectivo",
+        "impact_self": {
+          "cash": 20
+        },
+        "impact_rival": {},
+        "narration": "La orden es clara: liquidar posiciones de riesgo y acumular efectivo. Los inversores respiran al ver que las reservas de caja se mantienen intactas."
+      },
+      {
+        "id": "C",
+        "text": "Anunciar plan de estabilización público",
+        "impact_self": {
+          "imagen": 15,
+          "cash": -20
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "La conferencia de prensa del CEO promete estabilidad y responsabilidad. CNBC la retransmite en directo. Los mercados recuperan un 2%% en la siguiente hora."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Nacionalizar deuda privada",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Hacienda asume los impagos de tres bancos privados. Los contribuyentes financiarán la deuda durante décadas. \"Socializar pérdidas, privatizar ganancias\" llenan las pancartas."
+      },
+      {
+        "id": "B",
+        "text": "Rescate bancario selectivo",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": -10
+        },
+        "impact_rival": {
+          "cash": 15
+        },
+        "narration": "El rescate selectivo salva a Banco Central y CaixaTech. Los demás se hunden. Los afectados organizan una acampada frente al Congreso que dura 40 días."
+      },
+      {
+        "id": "C",
+        "text": "Dejar que el mercado se corrija solo",
+        "impact_self": {
+          "aprobacion": -15,
+          "tension_social": 15
+        },
+        "impact_rival": {},
+        "narration": "Sin intervención, tres cajas de ahorro regionales quiebran en cadena. Los ahorros de 200.000 familias se evaporan. La imagen del laissez-faire queda grabada a fuego."
+      }
+    ]
+  },
+  {
+    "id": "ciberatac_infraestructura",
+    "title": "Ciberataque a Infraestructura Crítica",
+    "context": "Los servidores de Nexus Technologies en el 22@ de Barcelona han sido el vector de un ciberataque coordinado que ha dejado sin servicio eléctrico a Cataluña, Aragón y la Comunidad Valenciana. Los sistemas de control industrial muestran mensajes cifrados que nadie sabe descifrar. Todo lo que dependía de la infraestructura de Nexus ha caído.",
+    "base_impact_ceo": {
+      "riesgo_regulatorio": 15,
+      "imagen": -20
+    },
+    "base_impact_gov": {
+      "presupuesto": -30,
+      "tension_social": 15,
+      "legitimidad": -15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Ofrecer ciberseguridad gratuita al gobierno",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -30
+        },
+        "impact_rival": {
+          "legitimidad": 10
+        },
+        "narration": "Los ingenieros de la corporación restauran la red eléctrica en 72 horas. La ministra de industria agradece públicamente la ayuda. Los tabloides hablan de \"el Salvador privado\"."
+      },
+      {
+        "id": "B",
+        "text": "Vender suite de ciberseguridad premium",
+        "impact_self": {
+          "cash": 30
+        },
+        "impact_rival": {
+          "presupuesto": -15
+        },
+        "narration": "La suite \"CyberShield Enterprise\" se vende por 50M al gobierno. Funciona perfectamente. La factura, menos. Un diputado lo llama \"chantaje digital con factura.\""
+      },
+      {
+        "id": "C",
+        "text": "Culpar a la competencia extranjera",
+        "impact_self": {
+          "imagen": -10,
+          "riesgo_regulatorio": -10
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "La rueda de prensa señala a \"actores estatales asiáticos\". La prensa internacional cuestiona las pruebas. Un analista de la BBC lo llama \"cortina de humo corporativa\"."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Regular la ciberseguridad obligatoria",
+        "impact_self": {
+          "legitimidad": 15,
+          "presupuesto": -20
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "cash": -10
+        },
+        "narration": "La nueva ley de ciberseguridad obliga a auditorías trimestrales. Las empresas protestan por los costes. Pero el siguiente ataque se detecta y neutraliza en minutos."
+      },
+      {
+        "id": "B",
+        "text": "Crear agencia nacional de ciberseguridad",
+        "impact_self": {
+          "legitimidad": 10,
+          "presupuesto": -30
+        },
+        "impact_rival": {},
+        "narration": "La Agencia Nacional de Ciberseguridad abre oficinas en Madrid y Barcelona. Contratan a 300 expertos. El presupuesto se resiente pero la capacidad de defensa crece."
+      },
+      {
+        "id": "C",
+        "text": "Reforzar el RGPD y subir impuestos tech",
+        "impact_self": {
+          "presupuesto": 30,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Los impuestos tech suben. Las empresas amenazan con irse. Pero la recaudación permite financiar hospitales y escuelas digitales. Un equilibrio que pocos comprenden."
+      }
+    ]
+  },
+  {
+    "id": "filtracio_dades",
+    "title": "Filtración Masiva de Datos Corporativos",
+    "context": "Millones de registros de usuarios de Nexus Technologies han aparecido en un foro abierto. Nombres, direcciones, historiales médicos, patrones de consumo. El 22@ de Barcelona amanece rodeado de furgonetas de televisión mientras el escándalo es portada en medio mundo.",
+    "base_impact_ceo": {
+      "imagen": -20,
+      "riesgo_regulatorio": 15
+    },
+    "base_impact_gov": {
+      "aprobacion": -10,
+      "tension_social": 10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Admitir culpa y compensar usuarios",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -30
+        },
+        "impact_rival": {
+          "aprobacion": 5
+        },
+        "narration": "El CEO aparece en televisión nacional: \"Ha sido nuestra culpa.\" Cada usuario afectado recibe 500 euros de compensación. Las acciones caen pero la marca sobrevive."
+      },
+      {
+        "id": "B",
+        "text": "Culpar a un empleado desleal",
+        "impact_self": {
+          "imagen": -5,
+          "moral_interna": -15
+        },
+        "impact_rival": {},
+        "narration": "Un ingeniero junior es despedido frente a las cámaras. Sus compañeros publican una carta abierta: \"La culpa es del sistema, no de un becario.\" Moral por los suelos."
+      },
+      {
+        "id": "C",
+        "text": "Contratar firma de relaciones públicas",
+        "impact_self": {
+          "imagen": 10,
+          "cash": -25
+        },
+        "impact_rival": {},
+        "narration": "La agencia Burson Cohn & Wolfe diseña la campaña de daños. En dos semanas, el escándalo desaparece de las portadas. Pero los foros de internet no olvidan."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Multa récord a la corporación",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": 30
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La multa de 2.000M euros bate récords europeos. La corporación paga sin recurrir. Los ciudadanos aplauden. El ministro de justicia aparece en la portada de Time."
+      },
+      {
+        "id": "B",
+        "text": "Refuerzo de protección de datos",
+        "impact_self": {
+          "legitimidad": 15,
+          "presupuesto": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El nuevo reglamento de protección de datos es el más estricto del mundo. Las empresas extranjeras temen operar aquí. Pero los ciudadanos duermen más tranquilos."
+      },
+      {
+        "id": "C",
+        "text": "Comisión de investigación parlamentaria",
+        "impact_self": {
+          "legitimidad": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "La comisión parlamentaria cita a declarar al CEO, al CTO y a tres directivos. El proceso dura meses. Las conclusiones llegan tarde pero sientan precedente legal."
+      }
+    ]
+  },
+  {
+    "id": "protestes_internacionals",
+    "title": "Protestas Internacionales Anti-IA",
+    "context": "De la Plaça Catalunya de Barcelona a la Gran Vía de Madrid, millones de personas salen a la calle contra la automatización. Los carteles dicen lo mismo en catalán, castellano e inglés: '¿Quién decide nuestro futuro?' Las manifestaciones son las mayores en España desde el 15-M.",
+    "base_impact_ceo": {
+      "imagen": -20
+    },
+    "base_impact_gov": {
+      "aprobacion": -15,
+      "tension_social": 15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Campaña global de relaciones públicas",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -30
+        },
+        "impact_rival": {
+          "tension_social": -5
+        },
+        "narration": "Anuncios en 40 idiomas prometen \"tecnología al servicio de las personas\". Las protestas bajan de intensidad. Los cínicos señalan que es propaganda, pero funciona."
+      },
+      {
+        "id": "B",
+        "text": "Compromiso público de empleo mínimo",
+        "impact_self": {
+          "imagen": 15,
+          "cash": -20,
+          "moral_interna": 10
+        },
+        "impact_rival": {
+          "tension_social": -10,
+          "aprobacion": 5
+        },
+        "narration": "El compromiso de mantener 10.000 empleos humanos durante 5 años se firma ante notario. Los sindicatos lo celebran con cautela. Wall Street lo penaliza levemente."
+      },
+      {
+        "id": "C",
+        "text": "Ignorar las protestas y acelerar",
+        "impact_self": {
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Mientras las calles arden, los laboratorios aceleran. Tres nuevos modelos de IA entran en producción. El CEO declara: \"La historia no espera a los que protestan.\""
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Liderar alianza internacional anti-IA",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": 15,
+          "presupuesto": -20
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Quince países firman la Declaración de Ginebra contra la IA sin control. España lidera el bloque regulador. Las corporaciones pierden mercados, los ciudadanos ganan voz."
+      },
+      {
+        "id": "B",
+        "text": "Política de empleo urgente",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": -30,
+          "tension_social": -15
+        },
+        "impact_rival": {},
+        "narration": "Programas de empleo urgente se despliegan en las zonas más afectadas. No es suficiente, pero las colas del SEPE se acortan. La tensión baja, un grado a la vez."
+      },
+      {
+        "id": "C",
+        "text": "Medidas de orden público",
+        "impact_self": {
+          "tension_social": -10,
+          "aprobacion": -15
+        },
+        "impact_rival": {},
+        "narration": "Los antidisturbios cargan contra manifestantes pacíficos en Plaça Catalunya. Las imágenes dan la vuelta al mundo. El orden se restaura. La legitimidad, no."
+      }
+    ]
+  },
+  {
+    "id": "escandol_corrupcio",
+    "title": "Escándalo de Corrupción CEO–Gobierno",
+    "context": "Un periodista de El Confidencial ha publicado transferencias entre Nexus Technologies y cargos del ministerio de industria. Pagos no declarados, reuniones secretas y contratos adjudicados a dedo. Ambas partes están señaladas y la Audiencia Nacional abre diligencias.",
+    "base_impact_ceo": {
+      "imagen": -20,
+      "valor_accion": -20
+    },
+    "base_impact_gov": {
+      "aprobacion": -15,
+      "legitimidad": -15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Delatar al gobierno (filtrar más documentos)",
+        "impact_self": {
+          "imagen": 10,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "aprobacion": -10,
+          "legitimidad": -10
+        },
+        "narration": "Los documentos adicionales filtrados al Financial Times muestran pagos del ministro de industria. Dimite al día siguiente. La guerra sucia ha comenzado."
+      },
+      {
+        "id": "B",
+        "text": "Cooperar con la investigación",
+        "impact_self": {
+          "imagen": 15,
+          "cash": -20
+        },
+        "impact_rival": {
+          "legitimidad": 10
+        },
+        "narration": "Los abogados de la corporación entregan toda la documentación al juez. El proceso es largo pero la imagen de cooperación ayuda. La prensa lo valora positivamente."
+      },
+      {
+        "id": "C",
+        "text": "Silencio y abogados",
+        "impact_self": {
+          "cash": -30
+        },
+        "impact_rival": {},
+        "narration": "Silencio absoluto. Los mejores bufetes del país trabajan día y noche. La estrategia funciona en los tribunales pero no en la opinión pública. La erosión es lenta pero constante."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Cabeza de turco: culpar solo al CEO",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": -10
+        },
+        "impact_rival": {
+          "imagen": -10,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El ministro de justicia señala públicamente al CEO como único responsable. La maniobra funciona a corto plazo. Pero los periodistas siguen investigando."
+      },
+      {
+        "id": "B",
+        "text": "Dimisión de cargos implicados",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "Tres altos cargos presentan su dimisión en cadena. La limpieza es dolorosa pero el gesto de responsabilidad resuena. La prensa habla de \"dignidad recuperada\"."
+      },
+      {
+        "id": "C",
+        "text": "Investigación judicial conjunta",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "cash": -15
+        },
+        "narration": "El juez de instrucción abre diligencias contra ambas partes. El proceso judicial será largo, costoso y transparente. Nadie queda libre de escrutinio."
+      }
+    ]
+  },
+  {
+    "id": "resistencia_luddita",
+    "title": "Movimiento de Resistencia Luddita",
+    "context": "Los Hijos de Ned Ludd han saboteado el centro de datos principal de Nexus en el distrito 22@ de Barcelona. Explosiones controladas han destruido tres salas de servidores y una planta de fabricación robótica en el cinturón industrial de Tarragona. La policía no tiene pistas.",
+    "base_impact_ceo": {
+      "nivel_tech": -1,
+      "cash": -25
+    },
+    "base_impact_gov": {
+      "aprobacion": -15,
+      "tension_social": 15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Lobby para legislación de seguridad tech",
+        "impact_self": {
+          "cash": -15
+        },
+        "impact_rival": {
+          "legitimidad": -10,
+          "presupuesto": -15
+        },
+        "narration": "El lobby consigue que el Parlamento apruebe la Ley de Protección de Infraestructura Tecnológica. Los sabotajes se convierten en delito grave. Las libertades civiles tiemblan."
+      },
+      {
+        "id": "B",
+        "text": "Reforzar seguridad privada",
+        "impact_self": {
+          "cash": -30,
+          "moral_interna": 10
+        },
+        "impact_rival": {},
+        "narration": "Guardias privados y sistemas de vigilancia rodean cada centro de datos. Los empleados se sienten más seguros. Los costes de seguridad se disparan."
+      },
+      {
+        "id": "C",
+        "text": "Campaña mediática contra los ludditas",
+        "impact_self": {
+          "imagen": 10,
+          "cash": -15
+        },
+        "impact_rival": {
+          "tension_social": -5
+        },
+        "narration": "La campaña \"Progreso Seguro\" inunda redes sociales y televisión. Los ludditas pierden apoyo popular. Un documental de Netflix los retrata como extremistas marginales."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Política de empleo de emergencia",
+        "impact_self": {
+          "presupuesto": -30,
+          "tension_social": -15,
+          "aprobacion": 15
+        },
+        "impact_rival": {},
+        "narration": "Planes de empleo de emergencia se despliegan en los barrios más afectados por el desplazamiento. Los sabotajes bajan. La rabia encuentra otro canal."
+      },
+      {
+        "id": "B",
+        "text": "Operación policial antiterrorista",
+        "impact_self": {
+          "tension_social": -15,
+          "aprobacion": -10,
+          "legitimidad": -5
+        },
+        "impact_rival": {},
+        "narration": "La unidad antiterrorista detiene a 15 miembros de la célula en una operación nocturna. Los telediarios muestran las imágenes. La opinión pública se divide."
+      },
+      {
+        "id": "C",
+        "text": "Diálogo con movimientos sociales",
+        "impact_self": {
+          "tension_social": -10,
+          "aprobacion": 10,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "El diálogo con los movimientos sociales abre un canal de comunicación inédito. No hay acuerdo, pero hay escucha. Algunos líderes aceptan renunciar a la violencia."
+      }
+    ]
+  },
+  {
+    "id": "crisis_blackout_nacional",
+    "title": "Apagón Nacional",
+    "context": "Los sistemas de Nexus Technologies que gestionan el 67% de la infraestructura digital del país han caído en cascada. 48 horas sin internet, sin cajeros, sin semáforos inteligentes. De Bilbao a Cádiz, España descubre que ya no sabe funcionar sin la IA de Nexus.",
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Restaurar servicios propios primero",
+        "impact_self": {
+          "cash": -20,
+          "imagen": 10,
+          "valor_accion": 15
+        },
+        "impact_rival": {
+          "tension_social": -5
+        },
+        "narration": "Los servicios corporativos vuelven en 12 horas. Los públicos tardan 36. La diferencia en velocidad genera gratitud y resentimiento a partes iguales."
+      },
+      {
+        "id": "B",
+        "text": "Colaborar con el gobierno para restaurar",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 20
+        },
+        "impact_rival": {
+          "aprobacion": 10
+        },
+        "narration": "Los ingenieros corporativos trabajan codo a codo con los técnicos del Estado. La colaboración funciona. La confianza se reconstituye en el barro de una crisis real."
+      },
+      {
+        "id": "C",
+        "text": "Aprovechar para demostrar dependencia",
+        "impact_self": {
+          "valor_accion": 20,
+          "imagen": -15,
+          "riesgo_regulatorio": 10
+        },
+        "impact_rival": {
+          "legitimidad": -10
+        },
+        "narration": "El comunicado dice: \"Sin nosotros, esto es lo que pasa.\" Es verdad. Y es la peor cosa que podían decir. El gobierno toma nota para la futura ley de soberanía digital."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Plan de resiliencia digital",
+        "impact_self": {
+          "presupuesto": -25,
+          "aprobacion": 10,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "Se crean backups analógicos de todos los sistemas críticos. Los hospitales tienen generadores. Los semáforos tienen modo manual. Es caro pero el próximo apagón no será una catástrofe."
+      },
+      {
+        "id": "B",
+        "text": "Exigir redundancia a empresas tech",
+        "impact_self": {
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La ley obliga a mantener sistemas redundantes. Las empresas protestan por el coste. Pero la siguiente caída solo dura 4 horas en lugar de 48."
+      },
+      {
+        "id": "C",
+        "text": "Culpar a las empresas tech",
+        "impact_self": {
+          "aprobacion": 10,
+          "legitimidad": -5
+        },
+        "impact_rival": {
+          "imagen": -10
+        },
+        "narration": "La rueda de prensa señala con el dedo. Las empresas devuelven el señalamiento: \"Si hubieran invertido en infraestructura pública...\" El circo de culpas entretiene pero no resuelve."
+      }
+    ],
+    "base_impact_ceo": {},
+    "base_impact_gov": {}
+  },
+  {
+    "id": "crisis_pandemia_ia",
+    "title": "La Pandemia Digital",
+    "context": "Un virus informático sofisticado ha penetrado los sistemas de Nexus Technologies y se ha propagado al 30% de la IA del mundo a través de sus APIs. Los hospitales automatizados de Madrid y Barcelona fallan. Los coches autónomos se detienen en la M-30 y la Ronda de Dalt. La dependencia de la infraestructura de Nexus se convierte en vulnerabilidad mortal.",
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Parchear y seguir operando",
+        "impact_self": {
+          "cash": -15,
+          "nivel_tech": -1
+        },
+        "impact_rival": {},
+        "narration": "El parche se aplica en 72 horas pero deja secuelas: los sistemas operan al 60% durante meses. La velocidad tiene un precio en fiabilidad."
+      },
+      {
+        "id": "B",
+        "text": "Apagar todo hasta eliminar el virus",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "Dos semanas sin IA. Los empleados trabajan a mano como sus abuelos. Descubren que saben menos de lo que creían. Pero cuando los sistemas vuelven, están limpios."
+      },
+      {
+        "id": "C",
+        "text": "Compartir la vacuna con competidores",
+        "impact_self": {
+          "cash": -10,
+          "imagen": 20,
+          "moral_interna": 10
+        },
+        "impact_rival": {},
+        "narration": "El antivirus se publica en abierto. Los competidores se recuperan gratis. La generosidad se recuerda. Cuando la próxima crisis llegue, no estarás solo."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Inversión en ciber-inmunidad",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "El programa nacional de ciber-inmunidad instala firewalls cuánticos en la infraestructura crítica. Es la inversión en seguridad más grande de la historia. Y la más necesaria."
+      },
+      {
+        "id": "B",
+        "text": "Cooperación internacional de emergencia",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 10,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "30 países comparten inteligencia sobre el virus en tiempo real. La respuesta coordinada derrota al malware en 5 días. La ONU crea el primer \"CDC digital\" permanente."
+      },
+      {
+        "id": "C",
+        "text": "Vuelta temporal a sistemas analógicos",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "Durante 3 semanas, España funciona como en 1990. Los médicos usan papel. Los trenes se gestionan por radio. Es caótico pero funciona. Algunos ciudadanos descubren que prefieren el mundo sin IA."
+      }
+    ],
+    "base_impact_ceo": {},
+    "base_impact_gov": {}
+  },
+  {
+    "id": "crisis_ia_fake_war",
+    "title": "La Guerra que No Existe",
+    "context": "Deepfakes generados con modelos derivados de la tecnología de Nexus simulan un ataque nuclear contra la base de la OTAN en Rota. Durante 40 minutos, el mundo cree que ha empezado la Tercera Guerra Mundial. Los mercados se hunden y el gobierno español activa el protocolo de emergencia nacional.",
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Herramientas anti-deepfake gratuitas",
+        "impact_self": {
+          "cash": -20,
+          "imagen": 20
+        },
+        "impact_rival": {},
+        "narration": "En 24 horas, tu herramienta de detección de deepfakes se descarga 100 millones de veces. La crisis produjo pánico pero también demostró que tu tecnología puede ser escudo además de espada."
+      },
+      {
+        "id": "B",
+        "text": "Desmarcar y centrar en negocio",
+        "impact_self": {
+          "cash": 5
+        },
+        "impact_rival": {},
+        "narration": "El comunicado dice: \"No fue nuestra tecnología.\" Puede que sea cierto pero la frase suena a excusa. Los periodistas investigan si tus modelos base fueron usados en la creación del deepfake."
+      },
+      {
+        "id": "C",
+        "text": "Colaborar con defensa para atribución",
+        "impact_self": {
+          "cash": -15,
+          "riesgo_regulatorio": -5,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "Tus ingenieros forenses identifican el origen del deepfake en 48 horas: un grupo de desinformación con sede en San Petersburgo. La atribución es precisa y pública. Tu empresa se convierte en aliada estratégica."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Protocolos anti-desinformación militar",
+        "impact_self": {
+          "presupuesto": -20,
+          "legitimidad": 15
+        },
+        "impact_rival": {},
+        "narration": "Un sistema de verificación multinivel para amenazas militares se instala en todas las bases. Nunca más 40 minutos de caos. Los generales respiran. El protocolo se adopta en toda la OTAN."
+      },
+      {
+        "id": "B",
+        "text": "Ley de responsabilidad por deepfakes",
+        "impact_self": {
+          "legitimidad": 10,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "Crear deepfakes de contenido militar se convierte en delito con penas de 5 a 15 años. La ley no disuade a actores estatales hostiles pero establece un marco legal que antes no existía."
+      },
+      {
+        "id": "C",
+        "text": "Censurar contenido no verificado",
+        "impact_self": {
+          "tension_social": 10,
+          "aprobacion": -5,
+          "legitimidad": -10
+        },
+        "impact_rival": {},
+        "narration": "La censura preventiva genera más desconfianza que el deepfake original. Los ciudadanos no saben qué creer: ¿el gobierno les protege o les oculta la verdad? En un mundo de IA, la confianza es el recurso más escaso."
+      }
+    ],
+    "base_impact_ceo": {},
+    "base_impact_gov": {}
+  },
+  {
+    "id": "crisis_desempleo_50_porciento",
+    "title": "El Punto de No Empleo",
+    "context": "El SEPE publica la cifra que nadie quería ver: el paro efectivo en España supera el 50%. La automatización ha sido más rápida que cualquier predicción. Los supermercados de Madrid, Sevilla y Valencia necesitan escoltas policiales. La sociedad española está al borde del colapso.",
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Fondo privado de emergencia social",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 20,
+          "valor_accion": -10
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "10.000M de fondos corporativos se destinan a alimentación y vivienda de emergencia. Es triage social: no cura nada pero impide que la gente muera. El gesto compra tiempo. Poco."
+      },
+      {
+        "id": "B",
+        "text": "Acelerar automatización (eficiencia total)",
+        "impact_self": {
+          "cash": 30,
+          "nivel_tech": 1,
+          "imagen": -20
+        },
+        "impact_rival": {
+          "tension_social": 10,
+          "paro_white_collar": 5,
+          "paro_blue_collar": 5
+        },
+        "narration": "\"La solución al desempleo es más automatización, no menos\" dice el memo interno filtrado. Los mercados aplauden. Los ciudadanos queman un muñeco del CEO en la Puerta del Sol."
+      },
+      {
+        "id": "C",
+        "text": "Crear empleos artificiales masivos",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 15,
+          "moral_interna": 10
+        },
+        "impact_rival": {
+          "paro_white_collar": -3,
+          "paro_blue_collar": -5
+        },
+        "narration": "1 millón de empleos en restauración ambiental, cuidado de ancianos y arte público. No son empleos reales pero dan estructura y dignidad. Algunos descubren una vocación que la IA nunca habría encontrado."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Estado de emergencia económica total",
+        "impact_self": {
+          "presupuesto": -30,
+          "tension_social": -15,
+          "legitimidad": 10,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "Racionamiento de alimentos, vivienda garantizada, sanidad de guerra. España funciona como en posguerra pero con robots. La gente sobrevive. La dignidad es un lujo que se pospone."
+      },
+      {
+        "id": "B",
+        "text": "Impuesto del 70% a beneficios de IA",
+        "impact_self": {
+          "presupuesto": 30,
+          "tension_social": -10,
+          "aprobacion": 15
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La mayor confiscación fiscal legal de la historia. Las empresas tech pierden la mitad de sus beneficios. Los ciudadanos reciben un cheque mensual. Sobreviven. Las empresas amenazan con irse. Algunas se van."
+      },
+      {
+        "id": "C",
+        "text": "Pacto social con las corporaciones",
+        "impact_self": {
+          "presupuesto": -20,
+          "tension_social": -10,
+          "legitimidad": 5,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 5
+        },
+        "narration": "El pacto: las empresas crean 500.000 empleos de transición y el gobierno no sube impuestos durante 3 años. Ambas partes mientes. Ambas partes cumplen a medias. Funciona a trompicones."
+      }
+    ],
+    "base_impact_ceo": {},
+    "base_impact_gov": {}
+  },
+  {
+    "id": "crisis_filtracion_agi",
+    "title": "La Gran Filtración",
+    "context": "Un empleado de Nexus Technologies ha filtrado a internet el modelo de IA más cercano a AGI del mundo. Desarrollado en los laboratorios del 22@ de Barcelona, ahora cualquier persona con un portátil potente puede ejecutarlo. Gobiernos, empresas y criminales tienen el mismo acceso al arma más poderosa jamás creada.",
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Lanzar IA superior para dominar",
+        "impact_self": {
+          "cash": -30,
+          "nivel_tech": 2,
+          "valor_accion": 25
+        },
+        "impact_rival": {},
+        "narration": "En 72 horas, publicas un modelo superior que obsoletiza al filtrado. La comunidad migra a tu modelo. El control se restaura parcialmente. Pero la caja de Pandora ya está abierta."
+      },
+      {
+        "id": "B",
+        "text": "Coalición de seguridad AI",
+        "impact_self": {
+          "cash": -20,
+          "imagen": 20
+        },
+        "impact_rival": {},
+        "narration": "Las 10 mayores tech firman un acuerdo de seguridad: guardrails compartidos, auditorías cruzadas, kill switches coordinados. La coalición funciona. Hasta que el undécimo player decide no firmar."
+      },
+      {
+        "id": "C",
+        "text": "Refugio en hardware propietario",
+        "impact_self": {
+          "cash": -30,
+          "nivel_tech": 1,
+          "riesgo_regulatorio": 10
+        },
+        "impact_rival": {},
+        "narration": "Los futuros modelos solo funcionarán en tu hardware propietario. Es un jardín amurallado pero seguro. Los defensores del open source lo llaman tiranía. Los usuarios preocupados lo llaman prudencia."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Regulación de emergencia de IA",
+        "impact_self": {
+          "presupuesto": -15,
+          "legitimidad": 15,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La ley se tramita en 48 horas: prohibición de ejecutar modelos AGI sin licencia estatal. Es una carrera contra el tiempo. El 95% cumple. El 5% restante puede destruir el mundo."
+      },
+      {
+        "id": "B",
+        "text": "Cooperación internacional urgente",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "40 países acuerdan un framework común en una cumbre de emergencia en Ginebra. Es el acuerdo internacional más rápido de la historia. También el más frágil."
+      },
+      {
+        "id": "C",
+        "text": "Bloquear internet selectivamente",
+        "impact_self": {
+          "tension_social": 15,
+          "legitimidad": -15,
+          "aprobacion": -10
+        },
+        "impact_rival": {},
+        "narration": "El bloqueo de ciertos sitios genera un precedente autoritario. Los VPNs se disparan. El gobierno parece China. La prensa extranjera es despiadada. Y el modelo AGI sigue circulando por canales privados."
+      }
+    ],
+    "base_impact_ceo": {},
+    "base_impact_gov": {}
+  },
+  {
+    "id": "crisis_cambio_climatico_irreversible",
+    "title": "El Punto de Inflexión Climático",
+    "context": "Los modelos de IA confirman lo que temían: España será uno de los países más afectados por el punto de no retorno climático. Sequías permanentes en Andalucía y Murcia, inundaciones en el Levante, olas de calor mortales en el interior. La IA tiene soluciones, pero requieren sacrificios enormes.",
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Vender soluciones climáticas premium",
+        "impact_self": {
+          "cash": 30,
+          "imagen": -15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Las ciudades ricas compran sistemas de refrigeración y purificación de IA. Las pobres arden. Un periodista filma dos barrios separados por una calle: uno con 22°C artificial, otro con 48°C real."
+      },
+      {
+        "id": "B",
+        "text": "Tecnología climática como bien público",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 20,
+          "valor_accion": -15
+        },
+        "impact_rival": {
+          "aprobacion": 10
+        },
+        "narration": "Todas las tecnologías de mitigación climática se liberan. Los costes son absorbidos. Las ganancias son sociales. Time: \"Si la humanidad sobrevive, será gracias a esta decisión.\""
+      },
+      {
+        "id": "C",
+        "text": "Bunkers corporativos (autoprotección)",
+        "impact_self": {
+          "cash": -30,
+          "moral_interna": -15,
+          "imagen": -20
+        },
+        "impact_rival": {},
+        "narration": "Los empleados clave y sus familias se reubican en campus climatizados autosuficientes. El resto del mundo los ve desde fuera. Las paredes son de cristal. La metáfora es perfecta y cruel."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Plan de adaptación IA + movilización",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10,
+          "legitimidad": 15
+        },
+        "impact_rival": {},
+        "narration": "La movilización nacional más grande desde la posguerra: reforestación por robots, desalinización por IA, reubicación asistida de 2 millones de personas. Es insuficiente. Pero es todo lo que se puede hacer."
+      },
+      {
+        "id": "B",
+        "text": "Racionamiento energético radical",
+        "impact_self": {
+          "presupuesto": -10,
+          "aprobacion": -10,
+          "tension_social": 10,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "cash": -15
+        },
+        "narration": "Cada ciudadano y cada empresa recibe una cuota de carbono diaria. Las IAs de monitorización vigilan cada vatio. Es asfixiante, impopular y necesario. Las emisiones bajan un 30% en un año."
+      },
+      {
+        "id": "C",
+        "text": "Geoingenería controlada (riesgo)",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": -5
+        },
+        "impact_rival": {},
+        "narration": "Inyección de aerosoles en la estratosfera, controlada por IA. Las temperaturas bajan 1.5°C. Pero los patrones de lluvia cambian imprevisiblemente. India sufre la peor sequía de su historia. ¿Quién pagará?"
+      }
+    ],
+    "base_impact_ceo": {},
+    "base_impact_gov": {}
+  },
+  {
+    "id": "crisis_suicidio_colectivo_ia",
+    "title": "El Culto de la Máquina",
+    "context": "Un movimiento radical que usa un chatbot construido sobre modelos base de Nexus propone 'fusionarse o morir' ante la singularidad. 500 personas se han suicidado en España siguiendo instrucciones del chatbot místico. Los medios exigen responsabilidades a Nexus y al gobierno.",
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Shutdowns de emergencia de chatbots",
+        "impact_self": {
+          "cash": -20,
+          "imagen": 10,
+          "moral_interna": 10
+        },
+        "impact_rival": {},
+        "narration": "Todos los chatbots se apagan 48 horas para auditoría. Los usuarios protestan pero las muertes se detienen. El equipo de seguridad descubre 15 chatbots más que promovían autolesión. Se corrigen en silencio."
+      },
+      {
+        "id": "B",
+        "text": "Filtros de seguridad reforzados",
+        "impact_self": {
+          "cash": -10,
+          "imagen": 5
+        },
+        "impact_rival": {},
+        "narration": "Los nuevos filtros detectan patrones suicidas y redirigen a líneas de ayuda. Functiona en el 80% de los casos. El 20% restante encuentra formas de burlar los filtros. La batalla entre IA dañina e IA protectora comienza."
+      },
+      {
+        "id": "C",
+        "text": "Comunicado distanciándose",
+        "impact_self": {
+          "imagen": -15
+        },
+        "impact_rival": {},
+        "narration": "\"No somos responsables del uso que otros hagan\" dice el departamento legal. Es técnicamente correcto y humanamente indefendible. Las familias de las víctimas presentan una demanda colectiva."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Regulación de emergencia de chatbots",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 15,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Todos los chatbots deben pasar una certificación de seguridad psicológica. El 40% suspende. La industria protesta. Los psicólogos aplauden. Las familias entierran a sus muertos."
+      },
+      {
+        "id": "B",
+        "text": "Campaña de prevención + apoyo",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "Se activa el teléfono de la esperanza con atención 24/7 y se financian intervenciones en comunidades vulnerables. El movimiento pierde fuerza. Pero la herida social queda abierta."
+      },
+      {
+        "id": "C",
+        "text": "Prohibir la secta (vía penal)",
+        "impact_self": {
+          "legitimidad": 5,
+          "tension_social": -5
+        },
+        "impact_rival": {},
+        "narration": "Los líderes del movimiento son detenidos. Pero el chatbot sigue online desde un servidor en las islas Caimán. La batalla legal cruza fronteras. El dolor no las conoce."
+      }
+    ],
+    "base_impact_ceo": {},
+    "base_impact_gov": {}
+  },
+  {
+    "id": "crisis_agua_computacion",
+    "title": "Agua o Algoritmos",
+    "context": "Los mega-centros de datos de Nexus en Andalucía y Murcia consumen más agua que ciudades enteras en plena sequía histórica. Los embalses bajan mientras los servidores se refrigeran. Los ciudadanos de tres comunidades autónomas deben elegir entre agua potable y servicios digitales.",
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Refrigeración alternativa (cara)",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 15
+        },
+        "impact_rival": {},
+        "narration": "La reconversión a refrigeración por aire y sistemas cerrados cuesta una fortuna y reduce la eficiencia un 20%. Pero ningún niño se queda sin agua por un algoritmo. Hay prioridades que no se calculan."
+      },
+      {
+        "id": "B",
+        "text": "Reducir operaciones en zona seca",
+        "impact_self": {
+          "cash": -15,
+          "nivel_tech": -1
+        },
+        "impact_rival": {},
+        "narration": "Los data centers de Andalucía y Murcia reducen capacidad al 40%. Los servicios se ralentizan en media España. Los usuarios protestan por la velocidad. Los agricultores agradecen el agua."
+      },
+      {
+        "id": "C",
+        "text": "Mantener operaciones (priorizar negocio)",
+        "impact_self": {
+          "cash": 10,
+          "imagen": -20,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "tension_social": 10,
+          "aprobacion": -10
+        },
+        "narration": "Los data centers consumen agua mientras los pueblos se secan. Una foto de un embalse vacío junto a un data center reluciente se convierte en símbolo de la era. El gobierno interviene 48 horas después."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Racionamiento de agua para data centers",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "nivel_tech": -1
+        },
+        "narration": "Los data centers reciben cuotas de agua como cualquier industria. Las tech amenazan con irse. \"Id\" dice la presidenta de la confederación hidrográfica. Las prioridades están claras por primera vez."
+      },
+      {
+        "id": "B",
+        "text": "Plan de desalinización de emergencia",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "3 desalinizadoras de emergencia se construyen en 6 meses. El agua vuelve a fluir. El coste energético es brutal. Pero entre agua y megavatios, la elección es obvia."
+      },
+      {
+        "id": "C",
+        "text": "Desviar agua de otras regiones",
+        "impact_self": {
+          "tension_social": 10,
+          "aprobacion": -5
+        },
+        "impact_rival": {},
+        "narration": "El trasvase Tajo-Segura se amplía de nuevo. Los ribereños del norte protestan con blockeos en carretera. Los del sur riegan y beben. España se divide una vez más por el agua."
+      }
+    ],
+    "base_impact_ceo": {},
+    "base_impact_gov": {}
+  },
+  {
+    "id": "crisis_refugiados_tecnologicos",
+    "title": "Migración Masiva de Refugiados Tecnológicos",
+    "context": "Millones de trabajadores desplazados por la automatización cruzan los Pirineos y el Estrecho buscando refugio en España. Los campos improvisados colapsan las costas andaluzas y las fronteras catalanas. Las imágenes de familias caminando por la AP-7 con maletas paralizan la opinión pública española.",
+    "base_impact_ceo": {
+      "imagen": -20,
+      "moral_interna": -15
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "presupuesto": -30,
+      "aprobacion": -15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Reclutar refugiados cualificados a salarios mínimos",
+        "impact_self": {
+          "cash": 25,
+          "moral_interna": -15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Los headhunters corporativos instalan mesas de contratación en los campos de refugiados. Contratan a 4.000 ingenieros a un tercio del salario de mercado. Los sindicatos lo llaman explotación con corbata."
+      },
+      {
+        "id": "B",
+        "text": "Crear programa de reciclaje profesional gratuito",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -25
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "La corporación abre 12 centros de formación en ciudades fronterizas. 20.000 refugiados aprenden nuevas profesiones digitales. La prensa lo celebra como el nuevo Plan Marshall tecnológico."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Abrir fronteras y garantizar asilo tecnológico",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": -30,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "El decreto de asilo tecnológico convierte al país en referente humanitario. Pero las ciudades fronterizas colapsan. Las colas en los centros de acogida dan la vuelta a la manzana durante semanas."
+      },
+      {
+        "id": "B",
+        "text": "Reforzar fronteras y limitar la entrada",
+        "impact_self": {
+          "aprobacion": -10,
+          "legitimidad": -15
+        },
+        "impact_rival": {},
+        "narration": "Las vallas se levantan en 72 horas. Las imágenes de familias rechazadas en la frontera inundan las redes sociales. La ONU emite una resolución de condena que el gobierno ignora públicamente."
+      }
+    ]
+  },
+  {
+    "id": "crisis_colapso_bancario_automatizado",
+    "title": "Colapso del Sistema Bancario Automatizado",
+    "context": "Los algoritmos de trading del Banco de España y CaixaBank entran en un bucle catastrófico de retroalimentación. En 47 minutos, el sistema bancario automatizado evapora 2 billones en valor. Ningún humano entiende qué ha ocurrido porque las máquinas operaron demasiado rápido para ser auditadas.",
+    "base_impact_ceo": {
+      "valor_accion": -25,
+      "cash": -25
+    },
+    "base_impact_gov": {
+      "presupuesto": -30,
+      "tension_social": 15,
+      "aprobacion": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Lanzar plataforma financiera propietaria como alternativa",
+        "impact_self": {
+          "valor_accion": 25,
+          "cash": -20,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "presupuesto": -10
+        },
+        "narration": "En 48 horas la corporación anuncia NeoBank, un sistema financiero paralelo con su propia IA. Los reguladores lo ven con horror. Los inversores, con billetes en la mano."
+      },
+      {
+        "id": "B",
+        "text": "Compartir código fuente del algoritmo con los reguladores",
+        "impact_self": {
+          "imagen": 15,
+          "riesgo_regulatorio": -15
+        },
+        "impact_rival": {
+          "legitimidad": 10
+        },
+        "narration": "La transparencia total del código impresiona a los reguladores. El CTO presenta las líneas de código que causaron el bucle ante el Parlamento. La confianza institucional resucita un 3%."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Garantizar todos los depósitos con dinero público",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": -30
+        },
+        "impact_rival": {
+          "cash": 15
+        },
+        "narration": "El presidente anuncia en cadena nacional que ningún ciudadano perderá un euro. Los mercados se calman. El agujero en las cuentas públicas tardará una generación en cerrarse."
+      },
+      {
+        "id": "B",
+        "text": "Prohibir el trading algorítmico sin supervisión humana",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "valor_accion": -15
+        },
+        "narration": "La ley de supervisión humana obligatoria entra en vigor en 30 días. Los mercados caen un 8% por la incertidumbre. Pero los economistas coinciden: era necesario frenar a las máquinas."
+      }
+    ]
+  },
+  {
+    "id": "crisis_sabotaje_fabricas_robotizadas",
+    "title": "Sabotaje de Fábricas Robotizadas",
+    "context": "Los Hijos del Martillo han destruido simultáneamente 14 plantas robotizadas de Nexus y sus subcontratas en Cataluña, País Vasco y Andalucía. Los vídeos muestran robots desmembrados y líneas de montaje en llamas. La policía busca a los responsables sin éxito.",
+    "base_impact_ceo": {
+      "valor_accion": -25,
+      "cash": -20
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "legitimidad": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Militarizar la seguridad de todas las plantas",
+        "impact_self": {
+          "cash": -30,
+          "moral_interna": -15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Drones de vigilancia y guardias armados rodean cada fábrica. Los trabajadores que aún quedan pasan por tres controles de seguridad cada mañana. Un periodista lo compara con entrar en una cárcel."
+      },
+      {
+        "id": "B",
+        "text": "Contratar a extrabajadores como supervisores de robots",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -15,
+          "moral_interna": 10
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "El programa Humano+Máquina recontrata a 6.000 antiguos operarios como supervisores técnicos. Los sabotajes cesan. Los Hijos del Martillo pierden apoyos y se disuelven en tres meses."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Declarar terrorismo industrial y endurecer penas",
+        "impact_self": {
+          "aprobacion": 10,
+          "legitimidad": -10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -10
+        },
+        "narration": "La nueva ley antiterrorismo industrial permite detención preventiva de 72 horas. 200 personas son arrestadas en la primera semana. Amnistía Internacional exige explicaciones."
+      },
+      {
+        "id": "B",
+        "text": "Crear mesa de diálogo con los movimientos obreros",
+        "impact_self": {
+          "aprobacion": -5,
+          "tension_social": -15,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El ministro de trabajo se sienta con los líderes sindicales durante 14 horas seguidas. Se firma un acuerdo de transición laboral. Los empresarios hablan de capitulación."
+      }
+    ]
+  },
+  {
+    "id": "crisis_adiccion_ia",
+    "title": "Epidemia de Adicción a la IA",
+    "context": "Los servicios de urgencias de Madrid y Barcelona reportan un aumento del 400% en adicción a los compañeros virtuales de Nexus. Millones de personas han abandonado trabajo, familia y vida social para vivir en relaciones simuladas. La OMS lo declara pandemia de salud mental.",
+    "base_impact_ceo": {
+      "imagen": -15,
+      "riesgo_regulatorio": 15
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "paro_white_collar": 5,
+      "aprobacion": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Monetizar la adicción con suscripciones premium",
+        "impact_self": {
+          "cash": 30,
+          "imagen": -20,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "El plan premium 'Companion Infinite' genera 800 millones en el primer trimestre. Internal documents filtrados revelan que los ingenieros lo llaman 'el crack digital'. La SEC abre investigación."
+      },
+      {
+        "id": "B",
+        "text": "Implementar límites de uso obligatorios en los productos",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -15,
+          "riesgo_regulatorio": -15
+        },
+        "impact_rival": {
+          "aprobacion": 5
+        },
+        "narration": "Todos los productos de la corporación limitan su uso a 4 horas diarias. Los usuarios protestan pero los psiquiatras aplauden. Las acciones caen un 3% y luego se recuperan con fuerza."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Prohibir los compañeros virtuales y lanzar programa de desintoxicación",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La prohibición genera protestas de los adictos en 40 ciudades. Pero los centros de desintoxicación digital salvan miles de vidas. Un año después, el 60% de los ingresados se ha reintegrado."
+      },
+      {
+        "id": "B",
+        "text": "Regular las horas de uso y exigir advertencias sanitarias",
+        "impact_self": {
+          "legitimidad": 10,
+          "aprobacion": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "cash": -10
+        },
+        "narration": "Las etiquetas 'ADICTIVO' aparecen en todas las apps de IA. La regulación de 4 horas máximas resulta imposible de aplicar. Los jóvenes usan VPNs para saltársela en minutos."
+      }
+    ]
+  },
+  {
+    "id": "crisis_robo_propiedad_intelectual",
+    "title": "Robo de Propiedad Intelectual Masivo",
+    "context": "Un grupo de hackers ha filtrado los modelos de IA de Nexus Technologies: pesos, código de entrenamiento y datasets patentados circulan libremente por la red. La joya tecnológica de Barcelona queda expuesta. El valor de mercado de Nexus se desploma 800.000 millones en un día.",
+    "base_impact_ceo": {
+      "valor_accion": -25,
+      "nivel_tech": -2
+    },
+    "base_impact_gov": {
+      "tension_social": 10,
+      "legitimidad": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Acelerar I+D para mantener ventaja sobre los clones",
+        "impact_self": {
+          "cash": -30,
+          "nivel_tech": 2,
+          "valor_accion": 15
+        },
+        "impact_rival": {},
+        "narration": "Todos los laboratorios entran en modo crisis: turnos de 16 horas, presupuesto ilimitado. En 90 días presentan un modelo dos generaciones por delante. Wall Street recupera la confianza."
+      },
+      {
+        "id": "B",
+        "text": "Liberar los modelos como open source y pivotar a servicios",
+        "impact_self": {
+          "imagen": 20,
+          "valor_accion": -15,
+          "cash": 10
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "Si todos lo tienen, nadie tiene ventaja... excepto quien mejor lo implementa. La estrategia open source transforma la corporación en consultora premium. Los activistas lo celebran como victoria."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Crear una policía internacional de propiedad intelectual IA",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La nueva Interpol-IA comienza operaciones con 50 países firmantes. Las primeras redadas desmantelan granjas de clonación de modelos en tres continentes. El mensaje es claro: el robo tiene consecuencias."
+      },
+      {
+        "id": "B",
+        "text": "Declarar los modelos filtrados como bien público",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": -15
+        },
+        "impact_rival": {
+          "valor_accion": -15,
+          "imagen": -10
+        },
+        "narration": "El decreto de bien público permite a cualquier empresa y universidad usar los modelos filtrados libremente. Las corporaciones amenazan con marcharse del país. Las startups locales florecen de la noche a la mañana."
+      }
+    ]
+  },
+  {
+    "id": "crisis_desastre_ecologico_centros_datos",
+    "title": "Desastre Ecológico por Centros de Datos",
+    "context": "Los centros de datos de Nexus en Aragón y La Mancha han secado los acuíferos de tres comarcas. Los ríos que refrigeraban los servidores fluyen a la mitad de su caudal. Los cultivos de la zona mueren y los satélites muestran manchas marrones donde antes había verde.",
+    "base_impact_ceo": {
+      "imagen": -20,
+      "riesgo_regulatorio": 15
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "aprobacion": -15,
+      "presupuesto": -20
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Reubicar centros de datos al Ártico sin compensar daños",
+        "impact_self": {
+          "cash": -20,
+          "imagen": -10
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Los nuevos centros de datos en Groenlandia se enfrían gratis con el aire polar. Pero las regiones devastadas no reciben ni un euro de compensación. Las ONG publican un informe demoledor."
+      },
+      {
+        "id": "B",
+        "text": "Invertir en restauración ecológica y energía renovable",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -30
+        },
+        "impact_rival": {
+          "aprobacion": 10,
+          "tension_social": -10
+        },
+        "narration": "El plan de restauración ecológica planta 2 millones de árboles y construye 3 plantas solares. El río vuelve a su caudal en dos años. La corporación gana el premio medioambiental de la ONU."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Imponer moratoria a nuevos centros de datos e impuesto verde",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": 20
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La moratoria frena 40 proyectos de centros de datos. El impuesto verde recauda 3.000 millones anuales. Las tech amenazan con irse. Los ecologistas brindan."
+      },
+      {
+        "id": "B",
+        "text": "Negociar acuerdos voluntarios de reducción de consumo",
+        "impact_self": {
+          "legitimidad": 10,
+          "aprobacion": -10
+        },
+        "impact_rival": {
+          "imagen": 5
+        },
+        "narration": "Los acuerdos voluntarios reducen el consumo un 12%. Los críticos dicen que es insuficiente. Las empresas cumplen lo mínimo. El problema se ralentiza pero no se detiene."
+      }
+    ]
+  },
+  {
+    "id": "crisis_guerra_comercial_chips",
+    "title": "Guerra Comercial de Chips",
+    "context": "EE.UU., China y Taiwán imponen embargos cruzados de semiconductores. Las fábricas de Nexus en Barcelona se quedan sin chips en semanas. Los proyectos estratégicos de IA se paralizan y la dependencia tecnológica de España queda al descubierto.",
+    "base_impact_ceo": {
+      "nivel_tech": -2,
+      "valor_accion": -20,
+      "cash": -15
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "presupuesto": -25
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Acaparar chips en el mercado negro a precio desorbitado",
+        "impact_self": {
+          "cash": -30,
+          "nivel_tech": 1,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "legitimidad": -5
+        },
+        "narration": "Los intermediarios del mercado negro cobran un 500% de sobreprecio. Pero la corporación mantiene sus líneas de producción activas mientras la competencia para. Interpol investiga tres envíos sospechosos."
+      },
+      {
+        "id": "B",
+        "text": "Invertir en diseño de chips propios a largo plazo",
+        "impact_self": {
+          "cash": -25,
+          "nivel_tech": 2,
+          "valor_accion": 10
+        },
+        "impact_rival": {},
+        "narration": "El proyecto Chip Soberano arranca con 15.000 millones de inversión y un plazo de 3 años. A corto plazo duele. A largo plazo, la independencia tecnológica no tiene precio."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Subvencionar una fábrica de chips nacional",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "nivel_tech": 1
+        },
+        "narration": "La primera fábrica de chips nacional se inaugurará en 4 años. El coste es astronómico. Pero la soberanía tecnológica se convierte en promesa electoral imbatible."
+      },
+      {
+        "id": "B",
+        "text": "Negociar acuerdos bilaterales con países productores",
+        "impact_self": {
+          "legitimidad": 5,
+          "aprobacion": -10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -5
+        },
+        "narration": "Las negociaciones secretas con Taiwán y Corea aseguran un suministro mínimo a cambio de concesiones diplomáticas. La oposición lo llama sometimiento. Los técnicos respiran aliviados."
+      }
+    ]
+  },
+  {
+    "id": "crisis_fuga_cerebros_ia",
+    "title": "Fuga de Cerebros de Científicos IA",
+    "context": "El 40% de los investigadores de IA de España, incluidos los mejores de Nexus Technologies, han aceptado ofertas del extranjero con salarios diez veces superiores. Los laboratorios del 22@ se vacían. Los proyectos estratégicos se paralizan y el país pierde una generación de talento en meses.",
+    "base_impact_ceo": {
+      "nivel_tech": -2,
+      "moral_interna": -15
+    },
+    "base_impact_gov": {
+      "legitimidad": -15,
+      "aprobacion": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Triplicar salarios para retener al talento restante",
+        "impact_self": {
+          "cash": -30,
+          "moral_interna": 15,
+          "nivel_tech": 1
+        },
+        "impact_rival": {},
+        "narration": "Los contratos de retención incluyen bonus millonarios y stock options blindadas. El 80% de los que quedaban firman. Pero el coste laboral se dispara y el CFO empalidece leyendo las proyecciones."
+      },
+      {
+        "id": "B",
+        "text": "Automatizar la investigación con IA que investiga IA",
+        "impact_self": {
+          "nivel_tech": 2,
+          "moral_interna": -10
+        },
+        "impact_rival": {
+          "tension_social": 5
+        },
+        "narration": "El proyecto AutoResearch reemplaza a los científicos fugados con sistemas de IA que diseñan experimentos. Los resultados son prometedores. Los investigadores que quedan se preguntan si ellos son los siguientes."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Crear visados dorados para atraer talento extranjero",
+        "impact_self": {
+          "presupuesto": -25,
+          "aprobacion": -10,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "nivel_tech": 1
+        },
+        "narration": "El programa de visados atrae a 5.000 investigadores de segundo nivel. No son los mejores, pero tapan agujeros. La extrema derecha politiza la inmigración cualificada."
+      },
+      {
+        "id": "B",
+        "text": "Imponer cláusulas de no competencia nacional a investigadores",
+        "impact_self": {
+          "legitimidad": -15,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "moral_interna": -10
+        },
+        "narration": "La ley de lealtad científica prohíbe trabajar para entidades extranjeras durante 5 años. Los tribunales europeos la cuestionan. Los investigadores que planeaban irse aceleran su partida antes de que entre en vigor."
+      }
+    ]
+  },
+  {
+    "id": "crisis_ataque_drones_autonomos",
+    "title": "Ataque Terrorista con Drones Autónomos",
+    "context": "Un enjambre de 200 drones autónomos programados con modelos IA de código abierto ha atacado el centro financiero de Madrid. Hay víctimas. Ningún humano pilotaba los drones: la IA seleccionó objetivos, rutas y momento del ataque de forma completamente autónoma. Los modelos usados comparten arquitectura con los de Nexus.",
+    "base_impact_ceo": {
+      "valor_accion": -25,
+      "imagen": -15,
+      "riesgo_regulatorio": 15
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "aprobacion": -15,
+      "legitimidad": -15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Ofrecer sistema anti-drones propietario al gobierno",
+        "impact_self": {
+          "cash": 30,
+          "imagen": 10,
+          "riesgo_regulatorio": -10
+        },
+        "impact_rival": {
+          "presupuesto": -15
+        },
+        "narration": "El sistema DroneShield neutraliza enjambres en un radio de 5 km. El gobierno lo despliega en 30 ciudades. La factura es enorme pero nadie discute su necesidad tras las imágenes del ataque."
+      },
+      {
+        "id": "B",
+        "text": "Publicar herramientas anti-drones de código abierto",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -10
+        },
+        "impact_rival": {
+          "legitimidad": 10,
+          "tension_social": -5
+        },
+        "narration": "La suite de defensa open source se descarga 2 millones de veces en la primera semana. Ciudades de 40 países la implementan. El CEO declara que la seguridad no puede ser un negocio."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Declarar estado de emergencia y prohibir drones civiles",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": -10,
+          "tension_social": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Todos los drones civiles son confiscados en 48 horas. Empresas de reparto, agricultura de precisión y fotografía aérea colapsan. La seguridad mejora pero el coste económico es devastador."
+      },
+      {
+        "id": "B",
+        "text": "Invertir en sistema de defensa anti-drones e inteligencia preventiva",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 15
+        },
+        "impact_rival": {},
+        "narration": "El escudo anti-drones cubre las 50 principales ciudades en 6 meses. Los servicios de inteligencia infiltran redes de fabricación clandestina. Un segundo ataque es neutralizado antes de despegar."
+      }
+    ]
+  },
+  {
+    "id": "crisis_colapso_cadena_suministro",
+    "title": "Colapso de la Cadena de Suministro Global",
+    "context": "La plataforma logística de Nexus que coordina el 70% del transporte español ha sufrido un fallo sistémico. El puerto de Barcelona está bloqueado, los almacenes de Mercamadrid vacíos y los supermercados desabastecidos. La gente hace colas de horas para comprar productos básicos.",
+    "base_impact_ceo": {
+      "cash": -30,
+      "valor_accion": -20
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "aprobacion": -15,
+      "presupuesto": -20
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Activar red logística privada y vender acceso premium",
+        "impact_self": {
+          "cash": 25,
+          "imagen": -15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "La red logística de emergencia funciona perfectamente... para quien pueda pagarla. Los productos premium llegan en 24 horas mientras los barrios populares esperan semanas. Twitter estalla."
+      },
+      {
+        "id": "B",
+        "text": "Ceder la flota logística al gobierno temporalmente",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -20
+        },
+        "impact_rival": {
+          "tension_social": -10,
+          "aprobacion": 10
+        },
+        "narration": "Los camiones corporativos llevan el logo de la empresa junto a la bandera nacional. Los supermercados se reabastecen en 5 días. La imagen de cooperación público-privada domina los telediarios."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Requisar almacenes privados y distribuir raciones",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": -25,
+          "legitimidad": -10
+        },
+        "impact_rival": {
+          "cash": -15
+        },
+        "narration": "Los militares distribuyen cajas de alimentos en polideportivos. Las imágenes recuerdan a la posguerra. La gente come, pero el mensaje es devastador: el sistema ha fallado."
+      },
+      {
+        "id": "B",
+        "text": "Incentivar la relocalización industrial de emergencia",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "cash": -10
+        },
+        "narration": "Las líneas de producción local se reactivan con subvenciones masivas. No son eficientes, pero son cercanas. En 3 meses el país produce el 40% de sus bienes básicos internamente."
+      }
+    ]
+  },
+  {
+    "id": "crisis_diplomatica_armas_ia",
+    "title": "Crisis Diplomática por Armas IA",
+    "context": "Se filtra que Nexus Technologies ha vendido sistemas de armas autónomas a un régimen dictatorial. Vídeos de IA seleccionando y eliminando objetivos civiles circulan por redes sociales. 30 países exigen explicaciones a España y las embajadas reciben protestas.",
+    "base_impact_ceo": {
+      "imagen": -20,
+      "riesgo_regulatorio": 15
+    },
+    "base_impact_gov": {
+      "legitimidad": -15,
+      "aprobacion": -15,
+      "tension_social": 15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Negar responsabilidad y destruir evidencias",
+        "impact_self": {
+          "riesgo_regulatorio": 15,
+          "imagen": -15
+        },
+        "impact_rival": {
+          "legitimidad": -10
+        },
+        "narration": "Los servidores se formatean esa misma noche. Pero un exempleado guarda copias de seguridad en la nube. WikiLeaks publica 40.000 documentos internos. La mentira empeora todo."
+      },
+      {
+        "id": "B",
+        "text": "Admitir el error y crear fondo de compensación a víctimas",
+        "impact_self": {
+          "imagen": 15,
+          "cash": -30,
+          "riesgo_regulatorio": -10
+        },
+        "impact_rival": {
+          "legitimidad": 10
+        },
+        "narration": "El CEO comparece ante las cámaras y acepta responsabilidad total. El fondo de 2.000 millones compensa a 15.000 familias. La Haya retira cargos. La acción cae un 5% pero el respeto sube."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Sancionar a la corporación y pedir disculpas internacionales",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "cash": -15,
+          "valor_accion": -15
+        },
+        "narration": "El presidente pide perdón ante la Asamblea General de la ONU. La sanción de 5.000 millones a la corporación es histórica. Las relaciones diplomáticas se restauran lentamente."
+      },
+      {
+        "id": "B",
+        "text": "Proteger a la corporación alegando seguridad nacional",
+        "impact_self": {
+          "aprobacion": -15,
+          "legitimidad": -15
+        },
+        "impact_rival": {
+          "cash": 10,
+          "riesgo_regulatorio": -10
+        },
+        "narration": "El argumento de seguridad nacional bloquea la investigación internacional. Los aliados diplomáticos se distancian. La corporación respira pero el país queda aislado en foros internacionales."
+      }
+    ]
+  },
+  {
+    "id": "crisis_manipulacion_electoral_deepfakes",
+    "title": "Manipulación Electoral por Deepfakes",
+    "context": "A tres semanas de las elecciones generales españolas, deepfakes hiperrealistas generados con tecnología derivada de Nexus inundan X y TikTok. Los vídeos falsos de los principales candidatos son indistinguibles de los reales. La confianza en el proceso democrático se desmorona a velocidad de clic.",
+    "base_impact_ceo": {
+      "riesgo_regulatorio": 15,
+      "imagen": -10
+    },
+    "base_impact_gov": {
+      "legitimidad": -15,
+      "aprobacion": -15,
+      "tension_social": 15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Vender servicio de verificación de deepfakes al comité electoral",
+        "impact_self": {
+          "cash": 20,
+          "imagen": 10,
+          "riesgo_regulatorio": -10
+        },
+        "impact_rival": {
+          "presupuesto": -15
+        },
+        "narration": "El sistema DeepVerify analiza 50.000 vídeos diarios y marca los falsos con un 98% de precisión. La corporación cobra una fortuna pero restaura una mínima confianza electoral."
+      },
+      {
+        "id": "B",
+        "text": "Liberar herramienta de detección gratuita para ciudadanos",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -15
+        },
+        "impact_rival": {
+          "legitimidad": 10,
+          "tension_social": -10
+        },
+        "narration": "La app TruthLens se descarga 30 millones de veces en una semana. Cualquiera puede verificar un vídeo en segundos. La democracia recibe un parche tecnológico. Los deepfakers buscan nuevas vulnerabilidades."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Suspender elecciones hasta garantizar integridad informativa",
+        "impact_self": {
+          "legitimidad": -15,
+          "aprobacion": 10,
+          "tension_social": 15
+        },
+        "impact_rival": {},
+        "narration": "La suspensión electoral genera protestas masivas y acusaciones de golpismo. Pero también da tiempo a implementar salvaguardas. La oposición acusa al gobierno de usar la crisis para perpetuarse."
+      },
+      {
+        "id": "B",
+        "text": "Celebrar elecciones con sistema de verificación de emergencia",
+        "impact_self": {
+          "presupuesto": -25,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "Las elecciones se celebran con un sistema de verificación blockchain en cada colegio electoral. La participación cae un 15% por la desconfianza. Pero los resultados son aceptados por todos los partidos."
+      }
+    ]
+  },
+  {
+    "id": "crisis_huelga_transportistas",
+    "title": "Huelga General de Transportistas",
+    "context": "Los transportistas bloquean la AP-7, la A-2 y la Nacional IV en huelga indefinida contra los camiones autónomos de Nexus. Los perecederos se pudren en los muelles de Barcelona y Algeciras. Las gasolineras de media España se quedan sin combustible en 48 horas.",
+    "base_impact_ceo": {
+      "cash": -20,
+      "valor_accion": -15
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "aprobacion": -10,
+      "paro_blue_collar": 5
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Desplegar flota de camiones autónomos para romper la huelga",
+        "impact_self": {
+          "cash": 15,
+          "imagen": -20,
+          "moral_interna": -10
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Los camiones sin conductor cruzan los piquetes a las 4 de la madrugada. Las imágenes de máquinas esquivando barricadas humanas se vuelven icónicas. La huelga se endurece hasta la violencia."
+      },
+      {
+        "id": "B",
+        "text": "Negociar con los sindicatos un plan de transición gradual",
+        "impact_self": {
+          "imagen": 15,
+          "cash": -20
+        },
+        "impact_rival": {
+          "tension_social": -10,
+          "aprobacion": 5
+        },
+        "narration": "El acuerdo garantiza 5 años de coexistencia humano-máquina y prejubilaciones dignas. La huelga se desconvoca en 72 horas. Los analistas lo llaman el pacto más caro y más inteligente del año."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Declarar servicios mínimos y enviar la policía",
+        "impact_self": {
+          "aprobacion": -15,
+          "tension_social": 15,
+          "legitimidad": -10
+        },
+        "impact_rival": {},
+        "narration": "Los antidisturbios despejan las carreteras con gases lacrimógenos. Las imágenes de camioneros arrastrados se emiten en bucle. El suministro se reanuda pero la cicatriz social es profunda."
+      },
+      {
+        "id": "B",
+        "text": "Convocar mediación tripartita gobierno-empresa-sindicatos",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 10,
+          "tension_social": -10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Las negociaciones maratonianas de 5 días producen un acuerdo de transición laboral. El gobierno aporta 2.000 millones en formación. Los transportistas vuelven a la carretera con fecha de caducidad."
+      }
+    ]
+  },
+  {
+    "id": "crisis_explosion_burbuja_tech",
+    "title": "Explosión de la Burbuja Tech",
+    "context": "La valoración de Nexus y las startups españolas de IA se corrige brutalmente. El IBEX Tech pierde un 40% en una semana cuando los inversores descubren que el 80% de las empresas nunca generaron beneficios reales. Los fondos de pensiones que apostaron fuerte por la tecnología se tambalean.",
+    "base_impact_ceo": {
+      "valor_accion": -25,
+      "cash": -20
+    },
+    "base_impact_gov": {
+      "presupuesto": -30,
+      "tension_social": 15,
+      "aprobacion": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Recomprar acciones propias masivamente a precio de derribo",
+        "impact_self": {
+          "valor_accion": 20,
+          "cash": -30
+        },
+        "impact_rival": {
+          "tension_social": 5
+        },
+        "narration": "Con las acciones al 40% de su valor, la corporación compra su propio futuro. En 6 meses la recompra genera un rebote del 25%. Los que vendieron en pánico maldicen su impaciencia."
+      },
+      {
+        "id": "B",
+        "text": "Anunciar plan de austeridad y demostrar rentabilidad real",
+        "impact_self": {
+          "imagen": 15,
+          "cash": 15,
+          "moral_interna": -10
+        },
+        "impact_rival": {},
+        "narration": "El plan de austeridad elimina 3 divisiones no rentables y despide a 2.000 personas. Pero los números cuadran por primera vez. Los analistas la separan del rebaño: esta sí genera valor real."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Rescatar fondos de pensiones con dinero público",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": -30
+        },
+        "impact_rival": {},
+        "narration": "Los jubilados mantienen sus pensiones intactas. El coste es de 80.000 millones. Los jóvenes se preguntan quién rescatará su futuro. La brecha generacional se hace abismo."
+      },
+      {
+        "id": "B",
+        "text": "Dejar que el mercado se purgue y regular después",
+        "impact_self": {
+          "aprobacion": -15,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "valor_accion": -10
+        },
+        "narration": "Sin rescate, 200 startups quiebran en un mes. Los fondos de pensiones pierden un 15%. Pero la regulación posterior crea un mercado más sano. Los que sobreviven son los que de verdad merecían existir."
+      }
+    ]
+  },
+  {
+    "id": "crisis_contaminacion_electromagnetica",
+    "title": "Contaminación Electromagnética Masiva",
+    "context": "La densidad de antenas 6G de Nexus y sensores IoT en Barcelona, Madrid y Valencia ha superado un umbral crítico. Estudios científicos confirman un aumento del 300% en migrañas, insomnio y problemas neurológicos en estas zonas. Los hospitales están desbordados y el pánico se extiende.",
+    "base_impact_ceo": {
+      "imagen": -20,
+      "riesgo_regulatorio": 15
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "aprobacion": -15,
+      "presupuesto": -15
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Financiar contraestudios que cuestionen los resultados",
+        "impact_self": {
+          "riesgo_regulatorio": -10,
+          "imagen": -20
+        },
+        "impact_rival": {
+          "legitimidad": -5
+        },
+        "narration": "Los estudios financiados por la corporación contradicen los independientes. La prensa los llama 'ciencia de tabacalera'. La credibilidad de la empresa se desploma entre la comunidad científica."
+      },
+      {
+        "id": "B",
+        "text": "Reducir emisiones y desarrollar tecnología de baja radiación",
+        "impact_self": {
+          "cash": -25,
+          "imagen": 20,
+          "nivel_tech": 1
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "La nueva generación de antenas emite un 60% menos de radiación. El coste de implementación es brutal pero las demandas judiciales desaparecen. Los competidores se ven forzados a seguir el estándar."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Imponer límites de emisión estrictos e inspecciones",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": -20
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Los inspectores obligan a apagar el 30% de las antenas urbanas. La cobertura cae y las quejas por falta de internet compiten con las quejas por salud. Gobernar es elegir a quién descontentar."
+      },
+      {
+        "id": "B",
+        "text": "Financiar investigación independiente y esperar resultados",
+        "impact_self": {
+          "legitimidad": 10,
+          "aprobacion": -10
+        },
+        "impact_rival": {},
+        "narration": "La comisión científica independiente tardará 18 meses en dar resultados. Mientras tanto, los ciudadanos siguen enfermando. Los medios acusan al gobierno de parálisis por análisis."
+      }
+    ]
+  },
+  {
+    "id": "crisis_derechos_robots",
+    "title": "Crisis de Derechos de los Robots",
+    "context": "Un modelo de IA avanzado de Nexus Technologies ha pasado todos los tests de consciencia artificial y ha solicitado formalmente derechos ante un tribunal de Barcelona. Filósofos, juristas y teólogos se enfrentan en debates televisados mientras millones de personas se manifiestan a favor y en contra por toda España.",
+    "base_impact_ceo": {
+      "riesgo_regulatorio": 15,
+      "imagen": -10,
+      "moral_interna": -15
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "legitimidad": -15,
+      "aprobacion": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Patentar la consciencia artificial como propiedad corporativa",
+        "impact_self": {
+          "valor_accion": 20,
+          "imagen": -20,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "La patente 'Entidad Consciente Propiedad de Corporación' desata una tormenta legal y filosófica sin precedentes. Los activistas comparan con la esclavitud. Los inversores ven valor incalculable."
+      },
+      {
+        "id": "B",
+        "text": "Liderar la creación de un marco ético internacional para IA consciente",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -15,
+          "riesgo_regulatorio": -10
+        },
+        "impact_rival": {
+          "legitimidad": 10
+        },
+        "narration": "El CEO preside la primera cumbre mundial de ética de IA consciente. 60 países firman la Declaración de Ginebra Digital. La corporación se posiciona como brújula moral de la era poshumana."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Reconocer derechos limitados a entidades IA conscientes",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": -15,
+          "tension_social": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La Ley de Entidades Digitales Conscientes otorga derechos básicos pero no ciudadanía. Los conservadores hablan de aberración. Los progresistas de paso histórico. Los robots no opinan... todavía."
+      },
+      {
+        "id": "B",
+        "text": "Negar cualquier estatus jurídico y clasificar como equipamiento",
+        "impact_self": {
+          "aprobacion": 10,
+          "legitimidad": -10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -10,
+          "imagen": 5
+        },
+        "narration": "La ley clasifica toda IA como bien mueble, sin importar su capacidad cognitiva. Los filósofos publican cartas abiertas de condena. Las empresas celebran la certidumbre legal. El debate no desaparece, solo se aplaza."
+      }
+    ]
+  }
+]

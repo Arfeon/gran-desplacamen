@@ -1,0 +1,550 @@
+[
+  {
+    "id": "crisis_atur_massiu",
+    "trigger": "paro_white_collar >= 25 and paro_blue_collar >= 30",
+    "min_turn": 4,
+    "title": "Crisis de Desempleo Masivo",
+    "context": "Las cifras de paro se han filtrado al Financial Times antes de que el INE pudiera maquillarlas. España supera el 30% de desempleo estructural en los sectores afectados por la automatización. Las oficinas del SEPE están desbordadas, los comedores sociales de Barcelona triplican sus colas y las universidades reportan un 70% de caída en matrículas de ingenierías. La clase media se desvanece ante las cámaras de televisión.",
+    "base_impact_ceo": {
+      "imagen": -15,
+      "valor_accion": -20
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "aprobacion": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Crear fondo de reconversión laboral (500M)",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 20
+        },
+        "impact_rival": {
+          "paro_white_collar": -5,
+          "tension_social": -10
+        },
+        "narration": "El fondo de reconversión arranca con 50.000 plazas de formación. Los sindicatos lo llaman \"insuficiente pero necesario\". La prensa internacional elogia el gesto mientras los despedidos hacen cola."
+      },
+      {
+        "id": "B",
+        "text": "Anunciar programa de recolocación interna",
+        "impact_self": {
+          "cash": -15,
+          "moral_interna": -10
+        },
+        "impact_rival": {
+          "paro_white_collar": -3
+        },
+        "narration": "El programa de recolocación interna reubica al 15% de los afectados en tareas de mantenimiento de IA. El 85% restante recibe un email genérico titulado \"Oportunidades de futuro\". Nadie lo abre."
+      },
+      {
+        "id": "C",
+        "text": "Ignorar y acelerar automatización",
+        "impact_self": {
+          "nivel_tech": 1,
+          "cash": 15
+        },
+        "impact_rival": {
+          "paro_white_collar": 5,
+          "tension_social": 10
+        },
+        "narration": "El comunicado corporativo habla de \"optimización necesaria\". La respuesta pública es una avalancha de memes sobre el CEO cenando mientras los trabajadores hacen cola en el SEPE."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Renta básica de emergencia",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -10
+        },
+        "impact_rival": {},
+        "narration": "La renta de emergencia llega en 72 horas a 2 millones de hogares. Las colas del SEPE se reducen pero el déficit público se dispara. Los economistas debaten si es sostenible."
+      },
+      {
+        "id": "B",
+        "text": "Pacto social con sindicatos y patronal",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 5,
+          "legitimidad": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "La foto de Moncloa muestra al Presidente flanqueado por CEOE y UGT. El pacto compromete a las empresas a frenar despidos durante 6 meses a cambio de incentivos fiscales. Nadie cree que dure."
+      },
+      {
+        "id": "C",
+        "text": "Culpar a la corporación públicamente",
+        "impact_self": {
+          "aprobacion": 10,
+          "legitimidad": -10
+        },
+        "impact_rival": {
+          "imagen": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La rueda de prensa del Presidente señala directamente a Nexus Technologies. \"Son ellos o nosotros\" se convierte en eslogan. La polarización se dispara."
+      }
+    ]
+  },
+  {
+    "id": "crisis_financiera_corp",
+    "trigger": "cash <= 30",
+    "min_turn": 3,
+    "title": "Crisis de Liquidez Corporativa",
+    "context": "El informe trimestral de Nexus Technologies muestra las reservas de caja en mínimos históricos. Moody's rebaja la calificación crediticia a BBB- y los proveedores empiezan a exigir pagos anticipados. El CFO ha convocado una reunión de emergencia a las 6 AM mientras los mercados asiáticos ya castigan las acciones.",
+    "base_impact_ceo": {
+      "valor_accion": -20,
+      "riesgo_regulatorio": 10
+    },
+    "base_impact_gov": {
+      "tension_social": 5
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Despido masivo para reducir costes",
+        "impact_self": {
+          "cash": 30,
+          "moral_interna": -15
+        },
+        "impact_rival": {
+          "paro_white_collar": 5,
+          "paro_blue_collar": 8,
+          "tension_social": 10
+        },
+        "narration": "Los ERE se firman en cadena. 12.000 empleados reciben la carta antes del viernes. Los mercados celebran con un rebote del 8%. Los pasillos del 22@ están vacíos el lunes."
+      },
+      {
+        "id": "B",
+        "text": "Venta de activos no estratégicos",
+        "impact_self": {
+          "cash": 20,
+          "valor_accion": -10
+        },
+        "impact_rival": {},
+        "narration": "La división de robótica doméstica se vende a Samsung por 200M. Es rentable pero no estratégica. Los accionistas minoritarios demandan por \"malventa de patrimonio\"."
+      },
+      {
+        "id": "C",
+        "text": "Pedir rescate al gobierno",
+        "impact_self": {
+          "cash": 25,
+          "imagen": -20
+        },
+        "impact_rival": {
+          "presupuesto": -20,
+          "aprobacion": -10
+        },
+        "narration": "El CEO llama al Presidente a medianoche. A las 8 AM el rescate está firmado. La prensa titula: \"Socialismo para ricos, capitalismo para pobres.\" El IBEX suspira aliviado."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Rescate condicionado (con auditoría)",
+        "impact_self": {
+          "presupuesto": -20,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "cash": 20,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El rescate viene con 47 condiciones. Auditorías trimestrales, límite salarial a directivos, transparencia total. Nexus acepta a regañadientes. La opinión pública se divide."
+      },
+      {
+        "id": "B",
+        "text": "Crédito blando del ICO",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": -5
+        },
+        "impact_rival": {
+          "cash": 15
+        },
+        "narration": "El ICO aprueba una línea de crédito preferente. Sin auditoría, sin condiciones visibles. El dinero público fluye en silencio. Un periodista de investigación toma nota."
+      },
+      {
+        "id": "C",
+        "text": "Dejar caer a la corporación",
+        "impact_self": {
+          "aprobacion": -10,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "valor_accion": -20
+        },
+        "narration": "\"No rescataremos a quien destruye empleo\" declara el Presidente. Las acciones caen un 30%. Los empleados de Nexus empiezan a actualizar LinkedIn. La calle aplaude, los mercados tiemblan."
+      }
+    ]
+  },
+  {
+    "id": "crisis_tension_social",
+    "trigger": "tension_social >= 70",
+    "min_turn": 4,
+    "title": "Estallido Social",
+    "context": "Las manifestaciones que empezaron en Barcelona se han extendido a 40 ciudades españolas. Los sindicatos han convocado huelga general indefinida. Los disturbios en el 22@ han dejado 12 heridos y un Smart de empresa incendiado frente a la sede de Nexus. Las redes sociales hierven con el hashtag #ElGranDesplaçament.",
+    "base_impact_ceo": {
+      "imagen": -15,
+      "cash": -10
+    },
+    "base_impact_gov": {
+      "aprobacion": -10,
+      "legitimidad": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Moratoria de despidos de 6 meses",
+        "impact_self": {
+          "cash": -20,
+          "moral_interna": 15
+        },
+        "impact_rival": {
+          "tension_social": -15,
+          "aprobacion": 5
+        },
+        "narration": "El anuncio de la moratoria sale en prime time. Los manifestantes bajan las pancartas. Los inversores fruncen el ceño. El CEO tiene seis meses para demostrar que puede ser humano."
+      },
+      {
+        "id": "B",
+        "text": "Reforzar seguridad y continuar operaciones",
+        "impact_self": {
+          "cash": -10,
+          "imagen": -10
+        },
+        "impact_rival": {
+          "tension_social": 5
+        },
+        "narration": "Los guardias de seguridad privada rodean la sede con vallas de tres metros. La imagen recuerda a un búnker corporativo. Un grafitero pinta \"Aquí trabaja el enemigo\" en la fachada."
+      },
+      {
+        "id": "C",
+        "text": "Ofrecer participación accionarial a empleados",
+        "impact_self": {
+          "valor_accion": -15,
+          "imagen": 15,
+          "moral_interna": 10
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "El plan de participación accionarial convierte a 30.000 empleados en accionistas. El Financial Times lo llama \"capitalismo popular\". Los sindicatos desconfían pero bajan el tono."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Negociar con manifestantes",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {},
+        "narration": "El Presidente baja de su coche blindado y camina hacia la multitud. La foto da la vuelta al mundo. Las negociaciones duran 72 horas y acaban con 5 compromisos firmados."
+      },
+      {
+        "id": "B",
+        "text": "Desplegar antidisturbios y ley mordaza",
+        "impact_self": {
+          "aprobacion": -15,
+          "legitimidad": -10,
+          "tension_social": -5
+        },
+        "impact_rival": {},
+        "narration": "Las pelotas de goma y los porrazos llenan los telediarios europeos. La tensión baja a corto plazo pero el rencor se acumula. Amnistía Internacional pide explicaciones."
+      },
+      {
+        "id": "C",
+        "text": "Convocar referéndum sobre regulación tech",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 15
+        },
+        "narration": "El anuncio del referéndum sorprende a todos. Las manifestaciones se convierten en campaña. La democracia directa despierta ilusiones y miedos a partes iguales."
+      }
+    ]
+  },
+  {
+    "id": "crisis_legitimidad",
+    "trigger": "aprobacion <= 30 and legitimidad <= 40",
+    "min_turn": 5,
+    "title": "Crisis Institucional",
+    "context": "Una encuesta del CIS muestra que el 72% de los españoles no confía en el Gobierno para gestionar la transición tecnológica. Tres ministros han dimitido en la última semana. La oposición presenta una moción de censura mientras las portadas hablan de \"Estado fallido\". El Presidente se queda solo en Moncloa.",
+    "base_impact_ceo": {
+      "riesgo_regulatorio": -10
+    },
+    "base_impact_gov": {
+      "aprobacion": -10,
+      "legitimidad": -15,
+      "tension_social": 10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Ofrecer pacto de estabilidad público-privada",
+        "impact_self": {
+          "imagen": 15,
+          "cash": -15
+        },
+        "impact_rival": {
+          "legitimidad": 10,
+          "aprobacion": 5
+        },
+        "narration": "La foto del CEO y el Presidente firmando el pacto es portada mundial. \"La corporación salva al Estado\" titula The Economist. Los críticos lo llaman \"el gobierno de Nexus\"."
+      },
+      {
+        "id": "B",
+        "text": "Mantenerse neutral públicamente",
+        "impact_self": {},
+        "impact_rival": {
+          "tension_social": 5
+        },
+        "narration": "El portavoz corporativo declara que \"respetamos las instituciones democráticas\". Nadie le cree. La inacción se interpreta como complicidad. Un analista escribe: \"El silencio de Nexus es ensordecedor.\""
+      },
+      {
+        "id": "C",
+        "text": "Lobby para elecciones anticipadas",
+        "impact_self": {
+          "riesgo_regulatorio": -10,
+          "imagen": -10
+        },
+        "impact_rival": {
+          "aprobacion": -10,
+          "legitimidad": -10
+        },
+        "narration": "Los rumores de que Nexus financia a la oposición llegan a los periódicos. El CEO niega todo. Tres meses después, las elecciones anticipadas se convocan. Coincidencia o no, el nuevo candidato cena cada jueves con el CFO."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Discurso a la nación + plan de choque",
+        "impact_self": {
+          "presupuesto": -20,
+          "aprobacion": 15,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "El discurso del Presidente a las 21:00 abre todos los informativos. Lágrimas contenidas, promesas concretas, plazos reales. Por primera vez en meses, la gente escucha."
+      },
+      {
+        "id": "B",
+        "text": "Remodelación de gabinete",
+        "impact_self": {
+          "aprobacion": 5,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "Caras nuevas, mismas oficinas. Los nuevos ministros prometen \"escuchar\". Los periodistas cuentan que es la tercera remodelación en dos años. El ciclo continúa."
+      },
+      {
+        "id": "C",
+        "text": "Declarar estado de excepción",
+        "impact_self": {
+          "legitimidad": -15,
+          "tension_social": -10,
+          "aprobacion": -10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 15
+        },
+        "narration": "El estado de excepción cierra medios, restringe manifestaciones y congela cuentas bancarias sospechosas. Europa condena la medida. El orden se restaura a un coste democrático incalculable."
+      }
+    ]
+  },
+  {
+    "id": "crisis_riesgo_regulatorio",
+    "trigger": "riesgo_regulatorio >= 70",
+    "min_turn": 4,
+    "title": "Investigación Antimonopolio",
+    "context": "La Comisión Europea ha abierto expediente formal contra Nexus Technologies por prácticas monopolísticas. Simultáneamente, el Congreso español aprueba una comisión de investigación sobre la influencia corporativa en política tecnológica. Los abogados de Nexus llevan 48 horas sin dormir y el CEO recibe citación judicial.",
+    "base_impact_ceo": {
+      "riesgo_regulatorio": 10,
+      "valor_accion": -15
+    },
+    "base_impact_gov": {
+      "presupuesto": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Colaborar plenamente con la investigación",
+        "impact_self": {
+          "riesgo_regulatorio": -15,
+          "imagen": 15,
+          "cash": -20
+        },
+        "impact_rival": {
+          "legitimidad": 10
+        },
+        "narration": "Los 47 discos duros se entregan voluntariamente. Los abogados internos dimiten en protesta. Pero la UE suaviza el expediente y los mercados interpretan la cooperación como señal de fortaleza."
+      },
+      {
+        "id": "B",
+        "text": "Negociar acuerdo extrajudicial",
+        "impact_self": {
+          "cash": -25,
+          "riesgo_regulatorio": -5
+        },
+        "impact_rival": {},
+        "narration": "La multa de 800M se paga sin admitir culpa. Los abogados lo llaman \"resolución pragmática\". Los reguladores saben que volverán. El CEO sabe que ellos saben."
+      },
+      {
+        "id": "C",
+        "text": "Litigar agresivamente",
+        "impact_self": {
+          "cash": -15,
+          "imagen": -15,
+          "riesgo_regulatorio": 10
+        },
+        "impact_rival": {
+          "legitimidad": -5
+        },
+        "narration": "El equipo legal de Nexus impugna cada documento, recurre cada medida cautelar y filtra grabaciones de reuniones ministeriales. La guerra judicial se convierte en espectáculo mediático."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Endurecer regulación con multas ejemplares",
+        "impact_self": {
+          "presupuesto": 20,
+          "legitimidad": 10,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "cash": -15
+        },
+        "narration": "Las multas más duras de la historia del derecho comercial español se imponen a Nexus. La UE aplaude. Las demás tech toman nota. España se posiciona como regulador de referencia."
+      },
+      {
+        "id": "B",
+        "text": "Mediación público-privada",
+        "impact_self": {
+          "legitimidad": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -5
+        },
+        "narration": "La mesa de mediación junta a reguladores, corporación y sociedad civil. Tres meses de reuniones producen un código de conducta voluntario. Nadie cree que se cumplirá."
+      },
+      {
+        "id": "C",
+        "text": "Expropiar divisiones estratégicas",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": -10,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "valor_accion": -25,
+          "nivel_tech": -1
+        },
+        "narration": "La nacionalización de la división de infraestructura crítica de Nexus sacude los mercados globales. El precedente aterra a Silicon Valley. Los tribunales tardarán años en pronunciarse."
+      }
+    ]
+  },
+  {
+    "id": "crisis_moral_interna",
+    "trigger": "moral_interna <= 30",
+    "min_turn": 3,
+    "title": "Rebelión Interna",
+    "context": "Un manifiesto firmado por 2.000 empleados de Nexus Technologies se filtra a la prensa. \"Ya no reconocemos a esta empresa\" dice el texto. Tres directivos senior han dimitido en la última semana. El departamento de RRHH informa de una fuga de talento del 25% en el último trimestre. Los pasillos del 22@ huelen a café quemado y miedo.",
+    "base_impact_ceo": {
+      "moral_interna": -10,
+      "imagen": -10
+    },
+    "base_impact_gov": {
+      "tension_social": 5
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Subida salarial del 20% + beneficios",
+        "impact_self": {
+          "cash": -30,
+          "moral_interna": 20,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "La subida salarial frena la hemorragia de talento. Los empleados que se quedaron suspiran aliviados. Los que se fueron miran con envidia desde LinkedIn. El CFO mira el balance con horror."
+      },
+      {
+        "id": "B",
+        "text": "Diálogo interno + comité de ética",
+        "impact_self": {
+          "moral_interna": 5,
+          "cash": -5
+        },
+        "impact_rival": {},
+        "narration": "El comité de ética se reúne cada martes. Los empleados pueden votar anónimamente las decisiones más polémicas. Es simbólico pero nadie lo dice en voz alta. La fuga de talento se ralentiza."
+      },
+      {
+        "id": "C",
+        "text": "Purga y reemplazo con juniors baratos",
+        "impact_self": {
+          "cash": 15,
+          "moral_interna": -15,
+          "nivel_tech": -1
+        },
+        "impact_rival": {
+          "paro_white_collar": 5
+        },
+        "narration": "Los veteranos salen con cajas de cartón. Los juniors entran ilusionados. El nivel técnico cae en picado pero el balance mejora. Un viejo ingeniero deja un post-it en la pared: \"Os avisamos.\""
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Investigar condiciones laborales",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "imagen": -10,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La inspección de trabajo entra en el 22@ con 30 inspectores. Los informes revelan horas extra no pagadas, burnout sistemático y contratos abusivos. La prensa tiene material para semanas."
+      },
+      {
+        "id": "B",
+        "text": "Ofrecer mediación laboral pública",
+        "impact_self": {
+          "presupuesto": -5,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "moral_interna": 5
+        },
+        "narration": "El Ministerio de Trabajo media entre directiva y empleados. El resultado es tibio pero evita el escándalo. Los titulares se olvidan del tema en tres días."
+      },
+      {
+        "id": "C",
+        "text": "Aprovechar la debilidad para regular",
+        "impact_self": {
+          "legitimidad": 5,
+          "aprobacion": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 15
+        },
+        "narration": "Mientras Nexus lidia con su crisis interna, el Gobierno aprueba tres decretos regulatorios en tiempo récord. La corporación, distraída, no puede movilizar al lobby. Un golpe silencioso pero efectivo."
+      }
+    ]
+  }
+]

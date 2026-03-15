@@ -1,0 +1,268 @@
+[
+  {
+    "id": "pueblo_primeros_despidos",
+    "phase": 1,
+    "trigger": "paro_blue_collar >= 15",
+    "title": "Los Primeros que Caen",
+    "narration": "En los polígonos industriales de Vallecas y Hospitalet, los obreros cargan sus taquillas en cajas de cartón. Nexus ha automatizado tres turnos de producción y tu gobierno ni ha levantado el teléfono. Los bares de los polígonos se llenan a mediodía de hombres que ya no tienen adónde ir.",
+    "impact_ceo": {
+      "imagen": -10
+    },
+    "impact_gov": {
+      "tension_social": 10,
+      "aprobacion": -5
+    }
+  },
+  {
+    "id": "pueblo_desigualdad_visible",
+    "phase": 1,
+    "trigger": "valor_accion >= 140 and paro_blue_collar >= 12",
+    "title": "Las Dos Españas Digitales",
+    "narration": "Mientras las acciones de Nexus baten récords en el IBEX, una familia de Carabanchel rebusca en los contenedores de un Mercadona. Los telediarios muestran la imagen partida: a la izquierda, el CEO celebrando resultados; a la derecha, la cola del comedor social. España empieza a dividirse en dos países que comparten la misma frontera.",
+    "impact_ceo": {
+      "imagen": -15,
+      "riesgo_regulatorio": 5
+    },
+    "impact_gov": {
+      "aprobacion": -10,
+      "tension_social": 8
+    }
+  },
+  {
+    "id": "pueblo_autoorganizacion_barrial",
+    "phase": 1,
+    "trigger": "tension_social >= 20",
+    "title": "Las Asambleas del Barrio",
+    "narration": "En Lavapiés, Gràcia y San Francisco, los vecinos organizan asambleas nocturnas. No confían ni en Nexus ni en tu gobierno. Montan despensas solidarias, talleres de reparación y huertos urbanos. La gente se cuida entre sí porque nadie más lo hace.",
+    "impact_ceo": {},
+    "impact_gov": {
+      "tension_social": -5,
+      "legitimidad": -5
+    }
+  },
+  {
+    "id": "pueblo_fuga_juventud",
+    "phase": 1,
+    "trigger": "paro_white_collar >= 10",
+    "title": "La Generación que se Va",
+    "narration": "Los aeropuertos de Barajas y El Prat registran un récord de salidas sin retorno. Ingenieros, médicos y profesores jóvenes se van a Alemania, Países Bajos y Canadá. No es una fuga de cerebros: es un éxodo de esperanza. Los que se quedan miran cómo sus hijos hacen las maletas.",
+    "impact_ceo": {
+      "moral_interna": -5
+    },
+    "impact_gov": {
+      "aprobacion": -10,
+      "legitimidad": -5
+    }
+  },
+  {
+    "id": "pueblo_confianza_rota",
+    "phase": 1,
+    "trigger": "aprobacion <= 40 and legitimidad <= 55",
+    "title": "Ya No Os Creemos",
+    "narration": "Un grafiti aparece en la fachada del Congreso: «MENTÍS». La encuesta del CIS revela que el 72% de los españoles no confía ni en el gobierno ni en las grandes tecnológicas. En las plazas, la gente ya no protesta: simplemente ignora a sus representantes. El silencio es peor que los gritos.",
+    "impact_ceo": {
+      "imagen": -5
+    },
+    "impact_gov": {
+      "legitimidad": -10,
+      "tension_social": 5
+    }
+  },
+  {
+    "id": "pueblo_boicot_tech",
+    "phase": 2,
+    "trigger": "imagen <= 40 and tension_social >= 30",
+    "title": "Boicot Nacional a Nexus",
+    "narration": "El hashtag #BoicotNexus es trending topic durante 14 días seguidos. Los consumidores cancelan suscripciones, devuelven productos y bloquean apps. Pequeños comercios cuelgan carteles: «Aquí no usamos IA de Nexus». Las ventas de la corporación en España caen un 23% en un trimestre. El pueblo ha encontrado un arma que no necesita barricadas.",
+    "impact_ceo": {
+      "cash": -40,
+      "imagen": -20,
+      "valor_accion": -15
+    },
+    "impact_gov": {
+      "tension_social": -5
+    }
+  },
+  {
+    "id": "pueblo_comedores_sociales",
+    "phase": 2,
+    "trigger": "tension_social >= 35 and presupuesto <= 100",
+    "title": "Hambre en la Quinta Economía de Europa",
+    "narration": "En el Raval de Barcelona, la cola del comedor social da la vuelta a la manzana. Hay ingenieros, profesores y albañiles. Todos desplazados. Tu gobierno recortó los servicios sociales para pagar la deuda y Nexus sigue sin pagar la tasa tecnológica. Un niño de ocho años pregunta a su madre por qué ya no cenan.",
+    "impact_ceo": {
+      "riesgo_regulatorio": 10
+    },
+    "impact_gov": {
+      "aprobacion": -15,
+      "tension_social": 10,
+      "legitimidad": -10
+    }
+  },
+  {
+    "id": "pueblo_salud_mental_colapso",
+    "phase": 2,
+    "trigger": "paro_white_collar >= 20 and paro_blue_collar >= 25",
+    "title": "La Epidemia Silenciosa",
+    "narration": "Las urgencias psiquiátricas colapsan en Madrid y Barcelona. Los diagnósticos de ansiedad y depresión se han multiplicado por cinco. Un psicólogo del Hospital La Paz declara: «No es una crisis de salud mental, es una crisis de dignidad. La gente no está enferma, está desesperada.» Nexus automatizó sus puestos. Tu gobierno no los recogió.",
+    "impact_ceo": {
+      "moral_interna": -10,
+      "imagen": -10
+    },
+    "impact_gov": {
+      "aprobacion": -10,
+      "tension_social": 15
+    }
+  },
+  {
+    "id": "pueblo_huelga_general",
+    "phase": 2,
+    "trigger": "tension_social >= 45 and aprobacion <= 35",
+    "title": "España se Para",
+    "narration": "A las 00:00 del jueves, España se detiene. Los transportistas, sanitarios, profesores y repartidores cruzan los brazos. Los drones de reparto de Nexus intentan cubrir el hueco pero los piquetes los derriban con redes de pesca. Las carreteras están vacías. El silencio industrial es ensordecedor. Ni tu gobierno ni la corporación son bienvenidos en la mesa de negociación.",
+    "impact_ceo": {
+      "cash": -35,
+      "valor_accion": -20
+    },
+    "impact_gov": {
+      "presupuesto": -30,
+      "aprobacion": -15,
+      "legitimidad": -10
+    }
+  },
+  {
+    "id": "pueblo_economia_sumergida",
+    "phase": 2,
+    "trigger": "paro_blue_collar >= 30 and presupuesto <= 80",
+    "title": "La Economía Invisible",
+    "narration": "España tiene un nuevo mercado laboral: invisible, sin contrato y sin impuestos. Los desplazados por la IA de Nexus trabajan en negro reparando lo que los robots no saben arreglar. Tu gobierno pierde recaudación mientras la gente sobrevive como puede. Un fontanero de Getafe cobra en efectivo y dice: «Si el Estado me ignora, yo ignoro al Estado.»",
+    "impact_ceo": {},
+    "impact_gov": {
+      "presupuesto": -20,
+      "legitimidad": -10,
+      "tension_social": 5
+    }
+  },
+  {
+    "id": "pueblo_emigracion_masiva",
+    "phase": 2,
+    "trigger": "paro_white_collar >= 25",
+    "title": "Los Barcos hacia el Norte",
+    "narration": "Ya no son solo los jóvenes. Familias enteras venden sus pisos y se van. Alemania ofrece visados exprés a profesionales españoles. Francia abre los brazos. España se vacía de talento mientras Nexus importa ingenieros de la India y tu gobierno repite que «la situación es controlable». En Barajas, una madre despide a sus tres hijos. Los tres vuelan a países distintos.",
+    "impact_ceo": {
+      "moral_interna": -10
+    },
+    "impact_gov": {
+      "aprobacion": -10,
+      "paro_white_collar": -3,
+      "legitimidad": -10
+    }
+  },
+  {
+    "id": "pueblo_radicalizacion",
+    "phase": 2,
+    "trigger": "tension_social >= 50",
+    "title": "Nace el Frente del Pueblo",
+    "narration": "Las asambleas pacíficas se han convertido en algo más. Un movimiento clandestino sin líder visible sabotea antenas de telecomunicaciones y centros de datos de Nexus. Tu gobierno los llama terroristas. Ellos se llaman supervivientes. La línea entre protesta y violencia se difumina cada noche.",
+    "impact_ceo": {
+      "cash": -25,
+      "riesgo_regulatorio": 15
+    },
+    "impact_gov": {
+      "tension_social": 15,
+      "legitimidad": -15
+    }
+  },
+  {
+    "id": "pueblo_ocupacion_edificios",
+    "phase": 3,
+    "trigger": "tension_social >= 45 and presupuesto <= 60",
+    "title": "Las Ciudades Ocupadas",
+    "narration": "Edificios de oficinas vacíos de Nexus en el 22@ de Barcelona amanecen ocupados por familias sin hogar. Lo mismo ocurre en Azca, Madrid. La policía no interviene porque no tiene efectivos. Tu gobierno debate si desalojar o legalizar. Mientras tanto, los ocupantes montan escuelas y clínicas improvisadas. La gente construye el país que sus líderes no supieron crear.",
+    "impact_ceo": {
+      "imagen": -15,
+      "valor_accion": -10
+    },
+    "impact_gov": {
+      "legitimidad": -10,
+      "tension_social": 5,
+      "aprobacion": 5
+    }
+  },
+  {
+    "id": "pueblo_nueva_economia_social",
+    "phase": 3,
+    "trigger": "tension_social <= 30 and aprobacion >= 50",
+    "title": "Los Jardines entre las Ruinas",
+    "narration": "Donde hubo fábricas automatizadas surgen cooperativas. Los desplazados que recibieron formación crean talleres de reparación, energía solar comunitaria y plataformas digitales sin ánimo de lucro. No esperaron a Nexus ni a tu gobierno: construyeron algo nuevo. España tiene un tercer camino que nadie planificó.",
+    "impact_ceo": {
+      "cash": -10
+    },
+    "impact_gov": {
+      "aprobacion": 15,
+      "tension_social": -10,
+      "legitimidad": 10
+    }
+  },
+  {
+    "id": "pueblo_exodo_rural",
+    "phase": 3,
+    "trigger": "paro_blue_collar >= 40 and tension_social >= 40",
+    "title": "Vuelta al Campo",
+    "narration": "Cientos de miles de personas abandonan las ciudades y ocupan los pueblos vacíos de la España interior. No es nostalgia: es supervivencia. Sin IA, sin drones, sin Nexus. Cultivan la tierra con las manos porque las máquinas les quitaron todo lo demás. Tu gobierno observa impotente cómo una parte del país retrocede un siglo para poder seguir adelante.",
+    "impact_ceo": {
+      "imagen": -10
+    },
+    "impact_gov": {
+      "tension_social": -10,
+      "aprobacion": -5,
+      "legitimidad": -5
+    }
+  },
+  {
+    "id": "pueblo_juicio_popular",
+    "phase": 3,
+    "trigger": "legitimidad <= 35 and imagen <= 30",
+    "title": "El Tribunal del Pueblo",
+    "narration": "En la Plaza de Cibeles, cien mil personas organizan un juicio simbólico contra el CEO de Nexus y contra tu gobierno. Los «cargos»: crimen contra la dignidad humana. Los «testigos»: obreros, enfermeras, profesores, camareros. Todos desplazados. No tiene valor legal pero tiene valor histórico. El mundo entero lo retransmite.",
+    "impact_ceo": {
+      "imagen": -25,
+      "valor_accion": -20,
+      "riesgo_regulatorio": 20
+    },
+    "impact_gov": {
+      "aprobacion": -20,
+      "legitimidad": -15
+    }
+  },
+  {
+    "id": "pueblo_solidaridad_internacional",
+    "phase": 3,
+    "trigger": "tension_social >= 50 and paro_white_collar >= 25",
+    "title": "El Mundo Nos Mira",
+    "narration": "La crisis española se convierte en símbolo global. Manifestaciones de solidaridad en Berlín, París, Seúl y São Paulo. Organizaciones internacionales envían ayuda humanitaria a España — algo impensable hace una década. Un periodista del New York Times escribe: «Si España cae, caemos todos. Lo que Nexus y su gobierno hicieron allí nos espera a todos.»",
+    "impact_ceo": {
+      "imagen": -15,
+      "riesgo_regulatorio": 15
+    },
+    "impact_gov": {
+      "presupuesto": 20,
+      "legitimidad": 5
+    }
+  },
+  {
+    "id": "pueblo_referendo_autonomo",
+    "phase": 3,
+    "trigger": "legitimidad <= 30 and tension_social >= 55",
+    "title": "El Pueblo Decide Solo",
+    "narration": "Sin esperar a tu gobierno ni al Parlamento, las plazas de 200 ciudades organizan un referéndum popular sobre el futuro de España. No es legal. No es oficial. Pero participan 12 millones de personas. El resultado es aplastante: quieren un nuevo modelo de país, sin la tutela de Nexus ni de una clase política que les falló. La democracia se desborda de las instituciones que la contienen.",
+    "impact_ceo": {
+      "riesgo_regulatorio": 25,
+      "valor_accion": -15
+    },
+    "impact_gov": {
+      "legitimidad": -20,
+      "tension_social": 10,
+      "aprobacion": -15
+    }
+  }
+]

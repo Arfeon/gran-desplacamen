@@ -1,0 +1,380 @@
+{
+  "ceo": [
+    {
+      "condition": "nivel_tech >= 9 and cash > 0",
+      "event": {
+        "id": "agi_singularitat",
+        "phase": 3,
+        "turn": 12,
+        "role": "ceo",
+        "title": "La Singularitat",
+        "context": "La AGI está lista. Los servidores zumban con una inteligencia que supera a cualquier ser humano en cualquier tarea cognitiva. El mundo contiene la respiración.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Publicar AGI abierta al mundo",
+            "impact_self": {
+              "valor_accion": 25
+            },
+            "impact_rival": {
+              "tension_social": 15,
+              "legitimidad": -15
+            },
+            "narration": "El código se libera a la 1:00 AM. A las 6:00 AM, tres millones de servidores lo ejecutan. El mundo ya no será igual. Los filósofos lloran. Los ingenieros también."
+          },
+          {
+            "id": "B",
+            "text": "Vender acceso exclusivo a potencias",
+            "impact_self": {
+              "cash": 30,
+              "imagen": -20
+            },
+            "impact_rival": {
+              "tension_social": 15
+            },
+            "narration": "Estados Unidos, China y Arabia Saudí pagan 50.000M cada uno. El acceso exclusivo divide al planeta en dos eras: la de la AGI y la de los que la miran desde fuera."
+          },
+          {
+            "id": "C",
+            "text": "Apagar el sistema",
+            "impact_self": {
+              "imagen": 20,
+              "valor_accion": -25
+            },
+            "impact_rival": {
+              "tension_social": -15,
+              "aprobacion": 10
+            },
+            "narration": "El botón rojo se pulsa a las 23:47. Los servidores se apagan uno a uno. El silencio en la sala es absoluto. La humanidad respira. El CEO se convierte en leyenda."
+          }
+        ]
+      }
+    },
+    {
+      "condition": "riesgo_regulatorio >= 80",
+      "event": {
+        "id": "intervencion_estatal_inminente",
+        "phase": 3,
+        "turn": 12,
+        "role": "ceo",
+        "title": "Intervención Estatal Inminente",
+        "context": "El gobierno ha redactado el borrador de la ley de nacionalización. Tus abogados dicen que tienes 48 horas antes de que sea irreversible.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Negociar con el Gobierno",
+            "impact_self": {
+              "riesgo_regulatorio": -15,
+              "cash": -20
+            },
+            "impact_rival": {
+              "legitimidad": 10
+            },
+            "narration": "Tres días de negociaciones a puerta cerrada en La Moncloa. El acuerdo cede el 30%% de la infraestructura al Estado a cambio de mantener las patentes."
+          },
+          {
+            "id": "B",
+            "text": "Mover sede a paraíso fiscal",
+            "impact_self": {
+              "cash": 30,
+              "riesgo_regulatorio": 15,
+              "imagen": -20
+            },
+            "impact_rival": {
+              "aprobacion": -10
+            },
+            "narration": "El jet privado despega a las 4 AM rumbo a Singapur. A mediodía, la nueva sede ya tiene dirección fiscal. Los empleados se enteran por Twitter."
+          },
+          {
+            "id": "C",
+            "text": "Campaña de desinformación",
+            "impact_self": {
+              "riesgo_regulatorio": -15,
+              "imagen": -20
+            },
+            "impact_rival": {
+              "legitimidad": -15
+            },
+            "narration": "Influencers pagados y bots inundan las redes con mensajes contra la nacionalización. Funciona: la opinión pública se divide. El gobierno vacila."
+          }
+        ]
+      }
+    },
+    {
+      "condition": "cash < 20 and valor_accion < 50",
+      "event": {
+        "id": "quiebra_tecnica_inminente",
+        "phase": 3,
+        "turn": 12,
+        "role": "ceo",
+        "title": "Quiebra Técnica Inminente",
+        "context": "Los números no mienten. Sin una inyección de capital en los próximos días, la corporación dejará de existir.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Vender activos a consorcio chino",
+            "impact_self": {
+              "cash": 30,
+              "imagen": -20
+            },
+            "impact_rival": {
+              "legitimidad": -15
+            },
+            "narration": "Shenzhen Digital Corp compra la división de IA por 800M. Los ingenieros descubren que su nuevo jefe no habla su idioma. La marca desaparece del IBEX."
+          },
+          {
+            "id": "B",
+            "text": "Crowdfunding tecnológico masivo",
+            "impact_self": {
+              "cash": 30,
+              "imagen": 20
+            },
+            "impact_rival": {},
+            "narration": "La campaña \"Salva la innovación\" recauda 50M en 72 horas. Cada donante de más de 100€ recibe acceso beta a los productos. La comunidad salva la empresa. Por ahora."
+          },
+          {
+            "id": "C",
+            "text": "Fusión de emergencia con competidor",
+            "impact_self": {
+              "cash": 30,
+              "valor_accion": 25
+            },
+            "impact_rival": {
+              "riesgo_regulatorio": 10
+            },
+            "narration": "La fusión con NovaTech se cierra en 48 horas. Dos culturas empresariales chocan. Pero la supervivencia está garantizada y las acciones rebotan un 15%%."
+          }
+        ]
+      }
+    },
+    {
+      "condition": "imagen < 20",
+      "event": {
+        "id": "boicot_global",
+        "phase": 3,
+        "turn": 12,
+        "role": "ceo",
+        "title": "Boicot Global",
+        "context": "La etiqueta #BoicotCorp es trending en 40 países. Las ventas han caído un 35% esta semana. El consejo de administración exige una respuesta.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Relaciones públicas masivas",
+            "impact_self": {
+              "imagen": 20,
+              "cash": -30
+            },
+            "impact_rival": {},
+            "narration": "Anuncios en 50 cadenas de televisión y 200 influencers contratados. La narrativa cambia en dos semanas. El boicot pierde fuerza. La factura, no."
+          },
+          {
+            "id": "B",
+            "text": "Admitir errores públicamente",
+            "impact_self": {
+              "imagen": 20,
+              "valor_accion": -25
+            },
+            "impact_rival": {
+              "aprobacion": 5
+            },
+            "narration": "El CEO sube al escenario del Mobile World Congress: \"Nos equivocamos.\" Tres minutos de silencio. Después, un aplauso tímido que crece. Las acciones caen pero la marca respira."
+          },
+          {
+            "id": "C",
+            "text": "Ignorarlo y acelerar la tecnología",
+            "impact_self": {
+              "nivel_tech": 2,
+              "imagen": -10
+            },
+            "impact_rival": {
+              "tension_social": 15
+            },
+            "narration": "Los laboratorios trabajan 24/7 ignorando las protestas. Tres nuevas patentes de IA generativa en una semana. Los activistas gritan más fuerte. La tecnología avanza más rápido."
+          }
+        ]
+      }
+    }
+  ],
+  "gov": [
+    {
+      "condition": "tension_social >= 80",
+      "event": {
+        "id": "revolucio_imminent",
+        "phase": 3,
+        "turn": 12,
+        "role": "government",
+        "title": "Revolució Imminent",
+        "context": "Las barricadas se extienden por las principales ciudades. Los servicios de inteligencia informan de que el ejército está dividido. El reloj marca la medianoche.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Disolver parlamento y convocar elecciones",
+            "impact_self": {
+              "aprobacion": -15,
+              "tension_social": -15
+            },
+            "impact_rival": {},
+            "narration": "El parlamento se disuelve a medianoche. Las elecciones se convocan para 30 días. Las barricadas se desmontan lentamente. Nadie sabe quién ganará."
+          },
+          {
+            "id": "B",
+            "text": "Estado de sitio",
+            "impact_self": {
+              "tension_social": -15,
+              "aprobacion": -15,
+              "legitimidad": -15
+            },
+            "impact_rival": {},
+            "narration": "Los tanques salen a las calles por primera vez en democracia. Las imágenes dan la vuelta al mundo. El orden se restaura. La democracia queda herida de muerte."
+          },
+          {
+            "id": "C",
+            "text": "Gobierno de unidad nacional",
+            "impact_self": {
+              "tension_social": -15,
+              "aprobacion": -10,
+              "legitimidad": 10
+            },
+            "impact_rival": {},
+            "narration": "Todos los partidos se sientan en la misma mesa. El acuerdo de mínimos se firma al amanecer. No es perfecto, pero las barricadas se desmontan."
+          }
+        ]
+      }
+    },
+    {
+      "condition": "aprobacion < 25",
+      "event": {
+        "id": "eleccions_anticipades",
+        "phase": 3,
+        "turn": 12,
+        "role": "government",
+        "title": "Elecciones Anticipadas",
+        "context": "Los sondeos son demoledores. Tu partido no sobrevivirá a unas elecciones, pero la presión para convocarlas es insostenible.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Alianza con partido populista",
+            "impact_self": {
+              "aprobacion": 15,
+              "legitimidad": -15
+            },
+            "impact_rival": {},
+            "narration": "El pacto con el Partido del Pueblo se firma ante las cámaras. Los puristas del partido dimiten. Pero los sondeos suben 15 puntos en una semana."
+          },
+          {
+            "id": "B",
+            "text": "Gran debate televisivo (apuesta todo)",
+            "impact_self": {
+              "aprobacion": 15
+            },
+            "impact_rival": {},
+            "narration": "El debate dura 3 horas y media. La actuación es magistral. Los memes virales ayudan. Las encuestas dan un empate técnico donde antes había derrota segura."
+          },
+          {
+            "id": "C",
+            "text": "Dimitir y convocar elecciones",
+            "impact_self": {
+              "aprobacion": -10,
+              "legitimidad": 15
+            },
+            "impact_rival": {},
+            "narration": "La dimisión en directo conmociona al país. Los historiadores la comparan con la de De Gaulle. El gesto de dignidad resuena, pero el poder ya no está en tus manos."
+          }
+        ]
+      }
+    },
+    {
+      "condition": "presupuesto < -100",
+      "event": {
+        "id": "crisi_deute_sobira",
+        "phase": 3,
+        "turn": 12,
+        "role": "government",
+        "title": "Crisis de Deuda Soberana",
+        "context": "Las agencias de rating han rebajado la deuda soberana a bono basura. El FMI ha llamado. Los mercados esperan una respuesta antes del cierre.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Rescate del FMI",
+            "impact_self": {
+              "presupuesto": 30,
+              "aprobacion": -15
+            },
+            "impact_rival": {},
+            "narration": "El avión del FMI aterriza en Barajas. Los técnicos traen 80.000M en préstamos y una lista de recortes que hará llorar a medio país."
+          },
+          {
+            "id": "B",
+            "text": "Default selectivo",
+            "impact_self": {
+              "presupuesto": 30,
+              "tension_social": 10
+            },
+            "impact_rival": {
+              "cash": -30
+            },
+            "narration": "El default selectivo sacude los mercados europeos. Los bonistas pierden miles de millones. Pero las pensiones se mantienen y los servicios básicos sobreviven."
+          },
+          {
+            "id": "C",
+            "text": "Monetización de deuda",
+            "impact_self": {
+              "presupuesto": 30,
+              "tension_social": 15
+            },
+            "impact_rival": {},
+            "narration": "El Banco Central imprime dinero. La inflación sube un 8%% en tres meses. Los ahorradores pierden poder adquisitivo. Pero el Estado sigue en pie."
+          }
+        ]
+      }
+    },
+    {
+      "condition": "legitimidad < 30 and aprobacion > 50",
+      "event": {
+        "id": "populisme_tecnofob",
+        "phase": 3,
+        "turn": 12,
+        "role": "government",
+        "title": "Populismo Tecnófobo",
+        "context": "Un líder carismático promete prohibir toda la IA. Tiene el 30% de intención de voto y subiendo. Tu partido pierde terreno cada día.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Prohibir la IA completamente",
+            "impact_self": {
+              "aprobacion": 15,
+              "legitimidad": -15
+            },
+            "impact_rival": {
+              "riesgo_regulatorio": 15,
+              "valor_accion": -25
+            },
+            "narration": "La prohibición total de la IA convierte al país en una isla tecnológica. Las empresas huyen. Los ciudadanos celebran. Los economistas se echan las manos a la cabeza."
+          },
+          {
+            "id": "B",
+            "text": "Comisión ética independiente",
+            "impact_self": {
+              "aprobacion": 10,
+              "legitimidad": 10
+            },
+            "impact_rival": {
+              "riesgo_regulatorio": 10
+            },
+            "narration": "La Comisión Ética de IA se constituye con 15 expertos independientes. Sus recomendaciones son vinculantes. El populista pierde su argumento principal."
+          },
+          {
+            "id": "C",
+            "text": "Ignorar la retórica populista",
+            "impact_self": {
+              "aprobacion": -5,
+              "legitimidad": 5
+            },
+            "impact_rival": {},
+            "narration": "Ignorar al populista es una apuesta arriesgada. Sus mítines llenan plazas. Pero sin oxígeno mediático, el fuego se consume lentamente."
+          }
+        ]
+      }
+    }
+  ]
+}

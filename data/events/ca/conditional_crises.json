@@ -1,0 +1,550 @@
+[
+  {
+    "id": "crisis_atur_massiu",
+    "trigger": "paro_white_collar >= 25 and paro_blue_collar >= 30",
+    "min_turn": 4,
+    "title": "Crisi d'Atur Massiu",
+    "context": "Les xifres d'atur s'han filtrat al Financial Times abans que l'INE pogués maquillar-les. Espanya supera el 30% d'atur estructural en els sectors afectats per l'automatització. Les oficines del SEPE estan desbordades, els menjadors socials de Barcelona tripliquen les cues i les universitats reporten un 70% de caiguda en matrícules d'enginyeries. La classe mitjana es desvaneix davant les càmeres de televisió.",
+    "base_impact_ceo": {
+      "imagen": -15,
+      "valor_accion": -20
+    },
+    "base_impact_gov": {
+      "tension_social": 15,
+      "aprobacion": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Crear fons de reconversió laboral (500M)",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 20
+        },
+        "impact_rival": {
+          "paro_white_collar": -5,
+          "tension_social": -10
+        },
+        "narration": "El fons de reconversió arrenca amb 50.000 places de formació. Els sindicats ho diuen \"insuficient però necessari\". La premsa internacional elogia el gest mentre els acomiadats fan cua."
+      },
+      {
+        "id": "B",
+        "text": "Anunciar programa de recol·locació interna",
+        "impact_self": {
+          "cash": -15,
+          "moral_interna": -10
+        },
+        "impact_rival": {
+          "paro_white_collar": -3
+        },
+        "narration": "El programa de recol·locació interna reubica el 15% dels afectats en tasques de manteniment d'IA. El 85% restant rep un email genèric titulat \"Oportunitats de futur\". Ningú l'obre."
+      },
+      {
+        "id": "C",
+        "text": "Ignorar i accelerar automatització",
+        "impact_self": {
+          "nivel_tech": 1,
+          "cash": 15
+        },
+        "impact_rival": {
+          "paro_white_collar": 5,
+          "tension_social": 10
+        },
+        "narration": "El comunicat corporatiu parla d'\"optimització necessària\". La resposta pública és una allau de memes sobre el CEO sopant mentre els treballadors fan cua al SEPE."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Renda bàsica d'emergència",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -10
+        },
+        "impact_rival": {},
+        "narration": "La renda d'emergència arriba en 72 hores a 2 milions de llars. Les cues del SEPE es redueixen però el dèficit públic es dispara. Els economistes debaten si és sostenible."
+      },
+      {
+        "id": "B",
+        "text": "Pacte social amb sindicats i patronal",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 5,
+          "legitimidad": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "La foto de Moncloa mostra el President flanquejat per CEOE i UGT. El pacte compromet les empreses a frenar acomiadaments durant 6 mesos a canvi d'incentius fiscals. Ningú creu que duri."
+      },
+      {
+        "id": "C",
+        "text": "Culpar la corporació públicament",
+        "impact_self": {
+          "aprobacion": 10,
+          "legitimidad": -10
+        },
+        "impact_rival": {
+          "imagen": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La roda de premsa del President assenyala directament Nexus Technologies. \"Són ells o nosaltres\" es converteix en eslògan. La polarització es dispara."
+      }
+    ]
+  },
+  {
+    "id": "crisis_financiera_corp",
+    "trigger": "cash <= 30",
+    "min_turn": 3,
+    "title": "Crisi de Liquiditat Corporativa",
+    "context": "L'informe trimestral de Nexus Technologies mostra les reserves de caixa en mínims històrics. Moody's rebaixa la qualificació creditícia a BBB- i els proveïdors comencen a exigir pagaments anticipats. El CFO ha convocat una reunió d'emergència a les 6 AM mentre els mercats asiàtics ja castiguen les accions.",
+    "base_impact_ceo": {
+      "valor_accion": -20,
+      "riesgo_regulatorio": 10
+    },
+    "base_impact_gov": {
+      "tension_social": 5
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Acomiadament massiu per reduir costos",
+        "impact_self": {
+          "cash": 30,
+          "moral_interna": -15
+        },
+        "impact_rival": {
+          "paro_white_collar": 5,
+          "paro_blue_collar": 8,
+          "tension_social": 10
+        },
+        "narration": "Els ERE es signen en cadena. 12.000 empleats reben la carta abans del divendres. Els mercats celebren amb un rebot del 8%. Els passadissos del 22@ estan buits el dilluns."
+      },
+      {
+        "id": "B",
+        "text": "Venda d'actius no estratègics",
+        "impact_self": {
+          "cash": 20,
+          "valor_accion": -10
+        },
+        "impact_rival": {},
+        "narration": "La divisió de robòtica domèstica es ven a Samsung per 200M. És rendible però no estratègica. Els accionistes minoritaris demanden per \"malvenda de patrimoni\"."
+      },
+      {
+        "id": "C",
+        "text": "Demanar rescat al govern",
+        "impact_self": {
+          "cash": 25,
+          "imagen": -20
+        },
+        "impact_rival": {
+          "presupuesto": -20,
+          "aprobacion": -10
+        },
+        "narration": "El CEO truca al President a mitjanit. A les 8 AM el rescat està signat. La premsa titula: \"Socialisme per a rics, capitalisme per a pobres.\" L'IBEX sospira alleujat."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Rescat condicionat (amb auditoria)",
+        "impact_self": {
+          "presupuesto": -20,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "cash": 20,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El rescat ve amb 47 condicions. Auditories trimestrals, límit salarial a directius, transparència total. Nexus accepta a contracor. L'opinió pública es divideix."
+      },
+      {
+        "id": "B",
+        "text": "Crèdit tou de l'ICO",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": -5
+        },
+        "impact_rival": {
+          "cash": 15
+        },
+        "narration": "L'ICO aprova una línia de crèdit preferent. Sense auditoria, sense condicions visibles. Els diners públics flueixen en silenci. Un periodista d'investigació pren nota."
+      },
+      {
+        "id": "C",
+        "text": "Deixar caure la corporació",
+        "impact_self": {
+          "aprobacion": -10,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "valor_accion": -20
+        },
+        "narration": "\"No rescatarem qui destrueix ocupació\" declara el President. Les accions cauen un 30%. Els empleats de Nexus comencen a actualitzar LinkedIn. El carrer aplaudeix, els mercats tremolen."
+      }
+    ]
+  },
+  {
+    "id": "crisis_tension_social",
+    "trigger": "tension_social >= 70",
+    "min_turn": 4,
+    "title": "Esclat Social",
+    "context": "Les manifestacions que van començar a Barcelona s'han estès a 40 ciutats espanyoles. Els sindicats han convocat vaga general indefinida. Els disturbis al 22@ han deixat 12 ferits i un Smart d'empresa cremat davant la seu de Nexus. Les xarxes socials bullen amb el hashtag #ElGranDesplaçament.",
+    "base_impact_ceo": {
+      "imagen": -15,
+      "cash": -10
+    },
+    "base_impact_gov": {
+      "aprobacion": -10,
+      "legitimidad": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Moratòria d'acomiadaments de 6 mesos",
+        "impact_self": {
+          "cash": -20,
+          "moral_interna": 15
+        },
+        "impact_rival": {
+          "tension_social": -15,
+          "aprobacion": 5
+        },
+        "narration": "L'anunci de la moratòria surt en prime time. Els manifestants abaixent les pancartes. Els inversors arrufent el nas. El CEO té sis mesos per demostrar que pot ser humà."
+      },
+      {
+        "id": "B",
+        "text": "Reforçar seguretat i continuar operacions",
+        "impact_self": {
+          "cash": -10,
+          "imagen": -10
+        },
+        "impact_rival": {
+          "tension_social": 5
+        },
+        "narration": "Els guàrdies de seguretat privada envolten la seu amb tanques de tres metres. La imatge recorda un búnquer corporatiu. Un grafiter pinta \"Aquí treballa l'enemic\" a la façana."
+      },
+      {
+        "id": "C",
+        "text": "Oferir participació accionarial als empleats",
+        "impact_self": {
+          "valor_accion": -15,
+          "imagen": 15,
+          "moral_interna": 10
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "El pla de participació accionarial converteix 30.000 empleats en accionistes. El Financial Times ho anomena \"capitalisme popular\". Els sindicats desconfien però abaixent el to."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Negociar amb els manifestants",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {},
+        "narration": "El President baixa del cotxe blindat i camina cap a la multitud. La foto dona la volta al món. Les negociacions duren 72 hores i acaben amb 5 compromisos signats."
+      },
+      {
+        "id": "B",
+        "text": "Desplegar antiavalots i llei mordassa",
+        "impact_self": {
+          "aprobacion": -15,
+          "legitimidad": -10,
+          "tension_social": -5
+        },
+        "impact_rival": {},
+        "narration": "Les pilotes de goma i les porrades omplen els telenotícies europeus. La tensió baixa a curt termini però el rancor s'acumula. Amnistia Internacional demana explicacions."
+      },
+      {
+        "id": "C",
+        "text": "Convocar referèndum sobre regulació tech",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 15
+        },
+        "narration": "L'anunci del referèndum sorprèn tothom. Les manifestacions es converteixen en campanya. La democràcia directa desperta il·lusions i pors a parts iguals."
+      }
+    ]
+  },
+  {
+    "id": "crisis_legitimidad",
+    "trigger": "aprobacion <= 30 and legitimidad <= 40",
+    "min_turn": 5,
+    "title": "Crisi Institucional",
+    "context": "Una enquesta del CIS mostra que el 72% dels espanyols no confia en el Govern per gestionar la transició tecnològica. Tres ministres han dimitit la darrera setmana. L'oposició presenta una moció de censura mentre les portades parlen d'\"Estat fallit\". El President es queda sol a Moncloa.",
+    "base_impact_ceo": {
+      "riesgo_regulatorio": -10
+    },
+    "base_impact_gov": {
+      "aprobacion": -10,
+      "legitimidad": -15,
+      "tension_social": 10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Oferir pacte d'estabilitat público-privada",
+        "impact_self": {
+          "imagen": 15,
+          "cash": -15
+        },
+        "impact_rival": {
+          "legitimidad": 10,
+          "aprobacion": 5
+        },
+        "narration": "La foto del CEO i el President signant el pacte és portada mundial. \"La corporació salva l'Estat\" titula The Economist. Els crítics ho anomenen \"el govern de Nexus\"."
+      },
+      {
+        "id": "B",
+        "text": "Mantenir-se neutral públicament",
+        "impact_self": {},
+        "impact_rival": {
+          "tension_social": 5
+        },
+        "narration": "El portaveu corporatiu declara que \"respectem les institucions democràtiques\". Ningú s'ho creu. La inacció s'interpreta com a complicitat. Un analista escriu: \"El silenci de Nexus és eixordador.\""
+      },
+      {
+        "id": "C",
+        "text": "Lobby per a eleccions anticipades",
+        "impact_self": {
+          "riesgo_regulatorio": -10,
+          "imagen": -10
+        },
+        "impact_rival": {
+          "aprobacion": -10,
+          "legitimidad": -10
+        },
+        "narration": "Els rumors que Nexus finança l'oposició arriben als diaris. El CEO ho nega tot. Tres mesos després, les eleccions anticipades es convoquen. Coincidència o no, el nou candidat sopa cada dijous amb el CFO."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Discurs a la nació + pla de xoc",
+        "impact_self": {
+          "presupuesto": -20,
+          "aprobacion": 15,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "El discurs del President a les 21:00 obre tots els informatius. Llàgrimes contingudes, promeses concretes, terminis reals. Per primera vegada en mesos, la gent escolta."
+      },
+      {
+        "id": "B",
+        "text": "Remodelació de gabinet",
+        "impact_self": {
+          "aprobacion": 5,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "Cares noves, mateixes oficines. Els nous ministres prometen \"escoltar\". Els periodistes compten que és la tercera remodelació en dos anys. El cicle continua."
+      },
+      {
+        "id": "C",
+        "text": "Declarar estat d'excepció",
+        "impact_self": {
+          "legitimidad": -15,
+          "tension_social": -10,
+          "aprobacion": -10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 15
+        },
+        "narration": "L'estat d'excepció tanca mitjans, restringeix manifestacions i congela comptes bancaris sospitosos. Europa condemna la mesura. L'ordre es restaura a un cost democràtic incalculable."
+      }
+    ]
+  },
+  {
+    "id": "crisis_riesgo_regulatorio",
+    "trigger": "riesgo_regulatorio >= 70",
+    "min_turn": 4,
+    "title": "Investigació Antimonopoli",
+    "context": "La Comissió Europea ha obert expedient formal contra Nexus Technologies per pràctiques monopolístiques. Simultàniament, el Congrés espanyol aprova una comissió d'investigació sobre la influència corporativa en política tecnològica. Els advocats de Nexus porten 48 hores sense dormir i el CEO rep citació judicial.",
+    "base_impact_ceo": {
+      "riesgo_regulatorio": 10,
+      "valor_accion": -15
+    },
+    "base_impact_gov": {
+      "presupuesto": -10
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Col·laborar plenament amb la investigació",
+        "impact_self": {
+          "riesgo_regulatorio": -15,
+          "imagen": 15,
+          "cash": -20
+        },
+        "impact_rival": {
+          "legitimidad": 10
+        },
+        "narration": "Els 47 discos durs es lliuren voluntàriament. Els advocats interns dimiteixen en protesta. Però la UE suavitza l'expedient i els mercats interpreten la cooperació com a senyal de fortalesa."
+      },
+      {
+        "id": "B",
+        "text": "Negociar acord extrajudicial",
+        "impact_self": {
+          "cash": -25,
+          "riesgo_regulatorio": -5
+        },
+        "impact_rival": {},
+        "narration": "La multa de 800M es paga sense admetre culpa. Els advocats ho anomenen \"resolució pragmàtica\". Els reguladors saben que tornaran. El CEO sap que ells ho saben."
+      },
+      {
+        "id": "C",
+        "text": "Litigar agressivament",
+        "impact_self": {
+          "cash": -15,
+          "imagen": -15,
+          "riesgo_regulatorio": 10
+        },
+        "impact_rival": {
+          "legitimidad": -5
+        },
+        "narration": "L'equip legal de Nexus impugna cada document, recorre cada mesura cautelar i filtra gravacions de reunions ministerials. La guerra judicial es converteix en espectacle mediàtic."
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Endurir regulació amb multes exemplars",
+        "impact_self": {
+          "presupuesto": 20,
+          "legitimidad": 10,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "cash": -15
+        },
+        "narration": "Les multes més dures de la història del dret comercial espanyol s'imposen a Nexus. La UE aplaudeix. Les altres tech en prenen nota. Espanya es posiciona com a regulador de referència."
+      },
+      {
+        "id": "B",
+        "text": "Mediació públic-privada",
+        "impact_self": {
+          "legitimidad": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -5
+        },
+        "narration": "La taula de mediació ajunta reguladors, corporació i societat civil. Tres mesos de reunions produeixen un codi de conducta voluntari. Ningú creu que es complirà."
+      },
+      {
+        "id": "C",
+        "text": "Expropiar divisions estratègiques",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": -10,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "valor_accion": -25,
+          "nivel_tech": -1
+        },
+        "narration": "La nacionalització de la divisió d'infraestructura crítica de Nexus sacseja els mercats globals. El precedent espanta Silicon Valley. Els tribunals trigaran anys a pronunciar-se."
+      }
+    ]
+  },
+  {
+    "id": "crisis_moral_interna",
+    "trigger": "moral_interna <= 30",
+    "min_turn": 3,
+    "title": "Rebel·lió Interna",
+    "context": "Un manifest signat per 2.000 empleats de Nexus Technologies es filtra a la premsa. \"Ja no reconeixem aquesta empresa\" diu el text. Tres directius sènior han dimitit la darrera setmana. El departament de RRHH informa d'una fuga de talent del 25% el darrer trimestre. Els passadissos del 22@ fan olor de cafè cremat i por.",
+    "base_impact_ceo": {
+      "moral_interna": -10,
+      "imagen": -10
+    },
+    "base_impact_gov": {
+      "tension_social": 5
+    },
+    "options_ceo": [
+      {
+        "id": "A",
+        "text": "Pujada salarial del 20% + beneficis",
+        "impact_self": {
+          "cash": -30,
+          "moral_interna": 20,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "La pujada salarial frena l'hemorràgia de talent. Els empleats que es van quedar sospiren alleujats. Els que van marxar miren amb enveja des de LinkedIn. El CFO mira el balanç amb horror."
+      },
+      {
+        "id": "B",
+        "text": "Diàleg intern + comitè d'ètica",
+        "impact_self": {
+          "moral_interna": 5,
+          "cash": -5
+        },
+        "impact_rival": {},
+        "narration": "El comitè d'ètica es reuneix cada dimarts. Els empleats poden votar anònimament les decisions més polèmiques. És simbòlic però ningú ho diu en veu alta. La fuga de talent es ralentitza."
+      },
+      {
+        "id": "C",
+        "text": "Purga i reemplaçament amb juniors barats",
+        "impact_self": {
+          "cash": 15,
+          "moral_interna": -15,
+          "nivel_tech": -1
+        },
+        "impact_rival": {
+          "paro_white_collar": 5
+        },
+        "narration": "Els veterans surten amb caixes de cartró. Els juniors entren il·lusionats. El nivell tècnic cau en picat però el balanç millora. Un vell enginyer deixa un post-it a la paret: \"Us vam avisar.\""
+      }
+    ],
+    "options_gov": [
+      {
+        "id": "A",
+        "text": "Investigar condicions laborals",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "imagen": -10,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La inspecció de treball entra al 22@ amb 30 inspectors. Els informes revelen hores extra no pagades, burnout sistemàtic i contractes abusius. La premsa té material per setmanes."
+      },
+      {
+        "id": "B",
+        "text": "Oferir mediació laboral pública",
+        "impact_self": {
+          "presupuesto": -5,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "moral_interna": 5
+        },
+        "narration": "El Ministeri de Treball media entre directiva i empleats. El resultat és tebi però evita l'escàndol. Els titulars s'obliden del tema en tres dies."
+      },
+      {
+        "id": "C",
+        "text": "Aprofitar la debilitat per regular",
+        "impact_self": {
+          "legitimidad": 5,
+          "aprobacion": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 15
+        },
+        "narration": "Mentre Nexus lidia amb la seva crisi interna, el Govern aprova tres decrets regulatoris en temps rècord. La corporació, distreta, no pot mobilitzar el lobby. Un cop silenciós però efectiu."
+      }
+    ]
+  }
+]

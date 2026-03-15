@@ -1,0 +1,7 @@
+[project]
+name = "gran-desplacament"
+version = "0.1.0"
+description = "El Gran Desplaçament — simulador sociopolítico por turnos"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["rich>=13.0"]

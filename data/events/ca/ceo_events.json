@@ -1,0 +1,1768 @@
+[
+  {
+    "id": "automatizar_montaje",
+    "phase": 1,
+    "turn": 1,
+    "role": "ceo",
+    "title": "La Planta del Futur",
+    "context": "El Govern acaba d'aprovar la Reforma Laboral i els mercats ho celebren. El teu equip d'enginyeria a Nexus Technologies ha completat el prototip del braç robòtic de setena generació, capaç de reconvertir la planta del Vallès en sis setmanes. Les accions de Nexus estan en màxims històrics i Barcelona fa olor de futur.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Desplegament massiu de braços robòtics",
+        "narration": "Els titulars de demà són unànimes: \"La planta del Vallès acomia 3.200 operaris en 6 setmanes.\" Els braços robòtics ja treballen 24/7.",
+        "impact_self": {
+          "valor_accion": 25,
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "paro_blue_collar": 8,
+          "tension_social": 10
+        }
+      },
+      {
+        "id": "B",
+        "text": "Automatització gradual amb requalificació",
+        "narration": "El programa de requalificació arrenca amb 800 inscrits. La transició és lenta però els sindicats accepten l'acord. Les accions pugen moderadament.",
+        "impact_self": {
+          "valor_accion": 10,
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "paro_blue_collar": 5,
+          "tension_social": 5
+        }
+      },
+      {
+        "id": "C",
+        "text": "Externalitzar producció a filial",
+        "narration": "La producció es trasllada a una filial al sud-est asiàtic. La premsa local parla de \"deslleialtat corporativa\". Els marges milloren en silenci.",
+        "impact_self": {
+          "cash": 18,
+          "imagen": -10
+        },
+        "impact_rival": {
+          "paro_blue_collar": 6,
+          "presupuesto": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "ia_atencion_cliente",
+    "phase": 1,
+    "role": "ceo",
+    "title": "El Centre de Trucades Silenciós",
+    "context": "El model de llenguatge de Nexus supera en satisfacció del client els operadors humans en un 34%. La premsa barcelonina ho presenta com una fita tecnològica i la junta directiva et pressiona per aprofitar l'avantatge abans que la competència reaccioni. El call center del districte 22@ encara no sospita res.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Reemplaçar tot el call center amb IA",
+        "narration": "El call center de Barcelona tanca en 72 hores. 1.400 teleoperadors reben carta d'acomiadament per correu electrònic. La satisfacció del client puja un 38%.",
+        "impact_self": {
+          "cash": 30,
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "paro_white_collar": 5,
+          "tension_social": 10
+        }
+      },
+      {
+        "id": "B",
+        "text": "Sistema híbrid humà–IA",
+        "narration": "El nou sistema híbrid funciona: els humans gestionen casos complexos mentre la IA resol el 60% de les consultes. Els empleats respiren, de moment.",
+        "impact_self": {
+          "cash": 15,
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "paro_white_collar": 3,
+          "tension_social": 4
+        }
+      },
+      {
+        "id": "C",
+        "text": "Vendre la tecnologia a competidors",
+        "narration": "Tres competidors signen l'acord de llicència en una setmana. Els ingressos són immediats. Un columnista d'El País escriu: \"Han venut el futur al millor postor.\"",
+        "impact_self": {
+          "cash": 30
+        },
+        "impact_rival": {
+          "paro_white_collar": 5,
+          "riesgo_regulatorio": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "plataforma_gig",
+    "phase": 1,
+    "role": "ceo",
+    "title": "L'Exèrcit de Reserva Digital",
+    "context": "Els sindicats estan asseguts a la taula de negociació amb el Govern mentre el teu departament de nous negocis proposa llançar una plataforma de treball sota demanda des de Nexus Technologies. Les primeres manifestacions apareixen davant la seu del 22@ i la premsa comença a canviar el to.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Llançar app de treball per encàrrec sense contracte",
+        "requires": "imagen >= 40",
+        "narration": "L'app \"FlexWork\" assoleix 200.000 descàrregues en 48 hores. Els riders i repartidors ara competeixen amb oficinistes reconvertits. Els sindicats anuncien demanda col·lectiva.",
+        "impact_self": {
+          "cash": 30,
+          "valor_accion": 10
+        },
+        "impact_rival": {
+          "aprobacion": -10,
+          "tension_social": 10,
+          "paro_blue_collar": 8
+        }
+      },
+      {
+        "id": "B",
+        "text": "Model cooperatiu (més regulat)",
+        "narration": "El model cooperatiu genera menys benefici però evita les portades negatives. Els treballadors tenen veu en les tarifes. La borsa reacciona amb fredor.",
+        "impact_self": {
+          "cash": 20,
+          "valor_accion": 5
+        },
+        "impact_rival": {
+          "aprobacion": -5,
+          "tension_social": 8
+        }
+      },
+      {
+        "id": "C",
+        "text": "Lobby per desregular el mercat",
+        "narration": "Els despatxos de K Street celebren: la nova regulació elimina les traves laborals. El Govern perd legitimitat. Ningú al Parlament s'atreveix a votar-hi en contra.",
+        "impact_self": {
+          "cash": 15,
+          "riesgo_regulatorio": 5
+        },
+        "impact_rival": {
+          "legitimidad": -10
+        }
+      }
+    ]
+  },
+  {
+    "id": "ia_analistas_financieros",
+    "phase": 1,
+    "role": "ceo",
+    "title": "L'Oracle Quantitatiu",
+    "context": "La IA d'anàlisi financera de Nexus ha superat el rendiment humà en tots els benchmarks i la Borsa de Barcelona ho sap. Els analistes junior comencen a actualitzar els seus currículums mentre la junta directiva et demana un anunci espectacular. És l'últim trimestre on la premsa encara us diu 'visionaris'.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Substituir el 80% d'analistes per IA quantitativa",
+        "narration": "Bloomberg publica: \"Wall Street, la nova ciutat fantasma.\" Milers d'analistes junior descobreixen que la seva carrera de 5 anys ja no val res. Les oficines del districte financer es buiden.",
+        "impact_self": {
+          "cash": 30,
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "paro_white_collar": 5,
+          "legitimidad": -10
+        }
+      },
+      {
+        "id": "B",
+        "text": "IA com a copilot (50% de reducció)",
+        "narration": "Els analistes senior s'adapten al nou copilot. La productivitat es duplica amb la meitat de plantilla. Harvard Business Review ho anomena \"el model sensat\".",
+        "impact_self": {
+          "cash": 15,
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "paro_white_collar": 5
+        }
+      },
+      {
+        "id": "C",
+        "text": "Crear spin-off d'IA financera",
+        "narration": "L'spin-off \"QuantumEdge AI\" surt a borsa amb una valoració de 2.000M. Els analistes desplaçats no apareixen al comunicat de premsa.",
+        "impact_self": {
+          "valor_accion": 20,
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "paro_white_collar": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "drones_logistica",
+    "phase": 2,
+    "role": "ceo",
+    "title": "El Cel És Nostre",
+    "context": "El Govern ha declarat l'emergència econòmica i els carrers de Barcelona s'omplen de manifestants, però l'R+D de Nexus no s'atura: els drons autònoms de càrrega pesant estan llestos per al desplegament comercial. El sector del transport conté l'alè mentre els camioners organitzen bloquejos a l'AP-7.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Llançament massiu (comercial)",
+        "requires": "nivel_tech >= 3",
+        "narration": "El cel de les autopistes s'omple d'eixams de drons autònoms. Camioners i repartidors bloquegen la M-30 durant tres dies. Wall Street ho celebra.",
+        "impact_self": {
+          "valor_accion": 20,
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "paro_blue_collar": 8,
+          "tension_social": 10
+        }
+      },
+      {
+        "id": "B",
+        "text": "Venda exclusiva a l'exèrcit",
+        "narration": "El contracte militar de drons es firma en secret. Quan es filtra, les ONG publiquen fotos dels prototips amb el titular: \"Els mercaders de la mort digital.\"",
+        "impact_self": {
+          "cash": 30,
+          "imagen": -20
+        },
+        "impact_rival": {
+          "presupuesto": 10,
+          "tension_social": 10
+        }
+      },
+      {
+        "id": "C",
+        "text": "Llicenciar tecnologia a tercers",
+        "narration": "La llicència tecnològica genera ingressos estables mentre altres assumeixen el cost reputacional del desplegament. Un moviment calculat que no apareix als titulars.",
+        "impact_self": {
+          "cash": 30,
+          "valor_accion": 5
+        },
+        "impact_rival": {
+          "paro_blue_collar": 8,
+          "tension_social": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": "robot_quirurgico",
+    "phase": 2,
+    "role": "ceo",
+    "title": "El Cirurgià Perfecte",
+    "context": "El robot quirúrgic de Nexus Technologies té una taxa d'error un 60% inferior a la humana i els hospitals de Barcelona fan cua per provar-lo. Però les llistes d'espera de la sanitat pública espanyola són més llargues que mai i els cirurgians residents veuen com la seva professió s'esvaeix. La junta directiva debat a qui vendre'l primer.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Desplegar en hospitals públics",
+        "requires": "nivel_tech >= 4",
+        "narration": "La primera cirurgia robòtica en un hospital públic surt a tots els informatius. La pacient, Maria Vidal (72 anys), somriu a la càmera. Els cirurgians residents no somriuen.",
+        "impact_self": {
+          "imagen": 20,
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "paro_white_collar": 5,
+          "presupuesto": -8
+        }
+      },
+      {
+        "id": "B",
+        "text": "Només hospitals privats (premium)",
+        "narration": "Només els hospitals de la xarxa privada Quirón reben els robots. Les llistes d'espera públiques creixen. Twitter crema amb el hashtag #SalutPerARics.",
+        "impact_self": {
+          "cash": 25,
+          "imagen": -15
+        },
+        "impact_rival": {
+          "paro_white_collar": 5,
+          "tension_social": 10
+        }
+      },
+      {
+        "id": "C",
+        "text": "Vendre patent a farmacèutica",
+        "narration": "PharmaCorp paga 400M per la patent. Els hospitals públics no veuran el robot en anys. El CFO destapa xampany mentre els metges signen una carta oberta de protesta.",
+        "impact_self": {
+          "cash": 30
+        },
+        "impact_rival": {
+          "paro_white_collar": 5,
+          "riesgo_regulatorio": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "contrato_militar",
+    "phase": 2,
+    "role": "ceo",
+    "title": "El Client Més Solvent",
+    "context": "Mentre el Parlament debat la regulació de la intel·ligència artificial, el Ministeri de Defensa ofereix a Nexus un contracte de 120 milions per a sistemes d'IA autònoms. El teu equip d'ètica intern està dividit i tres enginyers senior han demanat reunió urgent. La pressió arriba de tots els fronts: inversors, reguladors i la teva pròpia consciència.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Acceptar contracte complet (drons ofensius)",
+        "requires": "moral_interna >= 40",
+        "narration": "El contracte es firma en una cerimònia a porta tancada. Tres enginyers senior dimiteixen aquella mateixa tarda. Amnistia Internacional emet un comunicat de condemna en 24 hores.",
+        "impact_self": {
+          "cash": 30,
+          "imagen": -20,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "tension_social": 10,
+          "aprobacion": -10
+        }
+      },
+      {
+        "id": "B",
+        "text": "Només defensa perimetral (IA de vigilància)",
+        "narration": "Els sistemes de vigilància perimetral es despleguen a bases militars. La premsa ho tracta com \"el mal menor\". Els diners del contracte cobreixen les pèrdues del trimestre.",
+        "impact_self": {
+          "cash": 30,
+          "imagen": -20
+        },
+        "impact_rival": {
+          "tension_social": 10,
+          "presupuesto": 10
+        }
+      },
+      {
+        "id": "C",
+        "text": "Rebutjar i fer PR del rebuig",
+        "narration": "La portada de Wired ho anomena \"El CEO que va dir no a la guerra.\" Les donacions d'usuaris particulars es disparen. El Pentàgon busca un altre proveïdor.",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -10
+        },
+        "impact_rival": {
+          "tension_social": -8,
+          "aprobacion": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "ia_generativa_contenidos",
+    "phase": 2,
+    "role": "ceo",
+    "title": "La Fi de l'Economia Creativa",
+    "context": "La investigació antimonopoli contra Nexus Technologies ja és pública i els reguladors europeus esmolen els ganivets. Mentrestant, el teu model generatiu pot reemplaçar estudis sencers de disseny, redacció i màrqueting a una fracció del cost. Els creatius de Barcelona s'organitzen i la seu del 22@ es desperta amb pintades.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Reemplaçar estudis de disseny, redacció i màrqueting",
+        "narration": "Estudis de disseny gràfic, agències de publicitat i redaccions senceres tanquen en cascada. Els creatius protesten amb obres fetes a mà davant la seu corporativa.",
+        "impact_self": {
+          "cash": 30,
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "paro_white_collar": 5,
+          "tension_social": 10
+        }
+      },
+      {
+        "id": "B",
+        "text": "Oferir eina als creadors",
+        "narration": "Els creadors adopten l'eina com a \"superpoder\". Els il·lustradors combinen IA amb art manual. Vogue publica: \"La creativitat augmentada ha arribat.\"",
+        "impact_self": {
+          "cash": 10,
+          "imagen": 8
+        },
+        "impact_rival": {
+          "paro_white_collar": 5,
+          "tension_social": 3
+        }
+      },
+      {
+        "id": "C",
+        "text": "Model de llicències per a mitjans",
+        "narration": "Reuters, AP i AFP signen acords de llicència. Els ingressos són sòlids i el risc regulatori baixa. Els periodistes acomiadats no apareixen al balanç.",
+        "impact_self": {
+          "cash": 30,
+          "imagen": 5
+        },
+        "impact_rival": {
+          "paro_white_collar": 4,
+          "riesgo_regulatorio": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "prototipo_agi_filtrado",
+    "phase": 3,
+    "turn": 9,
+    "role": "ceo",
+    "title": "La Filtració",
+    "context": "El Govern acaba d'anunciar un referèndum sobre la Renda Bàsica Universal i un periodista del New York Times afirma tenir documents interns que demostren que la IA de Nexus supera el test de Turing generalitzat. Tens quatre hores per respondre abans que el món canviï per sempre.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Negar la filtració (mentir a la premsa)",
+        "narration": "La roda de premsa és un desastre. Un vídeo intern contradiu la versió oficial en menys de 4 hores. \"#MentidesDeLaIA\" és trending topic mundial.",
+        "impact_self": {
+          "cash": 10,
+          "imagen": -20,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "tension_social": 10,
+          "legitimidad": -10
+        }
+      },
+      {
+        "id": "B",
+        "text": "Confirmar i prometre regulació pròpia",
+        "narration": "La transparència genera respecte. Nature publica un editorial elogiant la decisió. Els mercats cauen un 2% però es recuperen en 48 hores.",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -10
+        },
+        "impact_rival": {
+          "tension_social": 10,
+          "legitimidad": 10
+        }
+      },
+      {
+        "id": "C",
+        "text": "Convocar demostració controlada",
+        "narration": "La demostració en directe fascina i aterra a parts iguals. La IA manté una conversa filosòfica amb un filòsof d'Oxford. Les accions es disparen.",
+        "impact_self": {
+          "valor_accion": 25,
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "tension_social": 10,
+          "aprobacion": -10
+        }
+      }
+    ]
+  },
+  {
+    "id": "fusion_competidor_asiatico",
+    "phase": 3,
+    "role": "ceo",
+    "title": "El Gegant Inevitable",
+    "context": "Shenzhen Dynamics proposa una fusió amb Nexus Technologies que crearia la corporació tecnològica més gran de la història de la humanitat. Els reguladors europeus i asiàtics ja estan convocats i l'equilibri de poder global podria reescriure's des de la sala de juntes de Barcelona. La decisió que prenguis avui apareixerà als llibres d'història.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Fusió total (crear megacorp global)",
+        "requires": "valor_accion >= 80",
+        "narration": "La nova megacorp controla el 78% de la infraestructura d'IA global. La Comissió Europea exigeix audiències públiques. Els mercats asiàtics ho celebren amb focs artificials.",
+        "impact_self": {
+          "valor_accion": 25,
+          "nivel_tech": 2,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "legitimidad": -10,
+          "tension_social": 10
+        }
+      },
+      {
+        "id": "B",
+        "text": "Adquisició parcial (participació)",
+        "narration": "La participació del 35% a Shenzhen Dynamics dona accés a la seva recerca quàntica. Un moviment quirúrgic que els reguladors no poden bloquejar.",
+        "impact_self": {
+          "valor_accion": 25,
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "tension_social": 10
+        }
+      },
+      {
+        "id": "C",
+        "text": "Bloquejar la fusió legalment",
+        "narration": "La decisió de bloquejar la fusió es rep com un gest de responsabilitat. Els inversors activistes aplaudeixen. Shenzhen Dynamics busca un altre soci europeu.",
+        "impact_self": {
+          "imagen": 15,
+          "cash": 10
+        },
+        "impact_rival": {
+          "tension_social": -5,
+          "riesgo_regulatorio": -10
+        }
+      }
+    ]
+  },
+  {
+    "id": "lanzamiento_agi_v01",
+    "phase": 3,
+    "turn": 11,
+    "role": "ceo",
+    "title": "El Dia Zero",
+    "context": "Quinze països negocien el Tractat de Ginebra Digital mentre els sistemes de Nexus Technologies estan llestos per al llançament de la primera AGI funcional del món. El teu equip porta 72 hores sense dormir al campus de Cerdanyola. La pregunta ja no és si funciona — la pregunta és què li fem a la humanitat.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Llançament públic obert",
+        "requires": "nivel_tech >= 7",
+        "narration": "El món conté l'alè. L'AGI és accessible per a tothom. En 72 hores, un milió de llocs de treball queden en entredit. Les borses col·lapsen i reboten tres vegades.",
+        "impact_self": {
+          "valor_accion": 25,
+          "nivel_tech": 2
+        },
+        "impact_rival": {
+          "tension_social": 10,
+          "riesgo_regulatorio": 10
+        }
+      },
+      {
+        "id": "B",
+        "text": "Accés restringit a corporacions",
+        "narration": "Només 50 corporacions tenen accés a l'AGI. El poder es concentra com mai abans. Els governs exigeixen saber què hi ha darrere d'aquelles portes tancades.",
+        "impact_self": {
+          "cash": 30,
+          "valor_accion": 20
+        },
+        "impact_rival": {
+          "tension_social": 10,
+          "riesgo_regulatorio": 10
+        }
+      },
+      {
+        "id": "C",
+        "text": "Cedir control a consorci internacional",
+        "narration": "La transferència al consorci internacional sorprèn el món. \"Un acte d'humilitat històric\" titula Le Monde. Els empleats ploren a la sala de servidors.",
+        "impact_self": {
+          "imagen": 20,
+          "valor_accion": 20
+        },
+        "impact_rival": {
+          "tension_social": -10,
+          "aprobacion": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "legado_corporativo",
+    "phase": 3,
+    "turn": 12,
+    "role": "ceo",
+    "title": "El Llegat",
+    "context": "El Govern va pronunciar ahir el seu discurs a la nació demanant responsabilitat a les corporacions tecnològiques. Avui les càmeres enfoquen la seu de Nexus Technologies a Barcelona. Ha arribat el moment de definir què serà aquesta corporació per a la història — i què seràs tu.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Discurs visionari: prometre ocupació i progrés",
+        "narration": "El discurs es fa viral. \"Construirem junts\" és la frase de l'any. Els analistes debaten si és visió o propaganda. Les accions pugen un 12% en premarket.",
+        "impact_self": {
+          "imagen": 20,
+          "valor_accion": 15
+        },
+        "impact_rival": {
+          "tension_social": -5,
+          "aprobacion": 5
+        }
+      },
+      {
+        "id": "B",
+        "text": "Anunciar reestructuració radical",
+        "narration": "La reestructuració elimina 5 divisions senceres. Els empleats se n'assabenten per LinkedIn abans que per RRHH. L'eficiència puja. La moral es desploma.",
+        "impact_self": {
+          "cash": 30,
+          "moral_interna": -15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        }
+      },
+      {
+        "id": "C",
+        "text": "Transferir actius a fundació sense ànim de lucre",
+        "narration": "La fundació \"Futur Obert\" neix amb actius valorats en 2.000M. Els accionistes minoritaris demanden. Els treballadors socials celebren. El CEO es converteix en llegenda o en pària.",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -30,
+          "valor_accion": -20
+        },
+        "impact_rival": {
+          "tension_social": -10,
+          "legitimidad": 10
+        }
+      }
+    ]
+  },
+  {
+    "id": "startup_ia_adquisicion",
+    "phase": 1,
+    "role": "ceo",
+    "title": "Startup al Punt de Mira",
+    "context": "Una startup de l'ecosistema de Barcelona, NeuralCat S.L., ha desenvolupat un model d'IA de codi obert que amenaça el producte estrella de Nexus. La teva junta directiva es reuneix d'urgència mentre la premsa del sector ja parla de 'David contra Goliat tecnològic'.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Adquisició hostil",
+        "impact_self": {
+          "cash": -30,
+          "nivel_tech": 1,
+          "valor_accion": 15
+        },
+        "impact_rival": {},
+        "narration": "NeuralCat S.L. passa a ser una filial. Els seus fundadors dimiteixen el primer dia. El codi és teu. La premsa parla de \"canibalisme corporatiu\"."
+      },
+      {
+        "id": "B",
+        "text": "Oferta de col·laboració",
+        "impact_self": {
+          "cash": -15,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "L'acord de codesenvolupament es firma al MWC. Els fundadors de NeuralCat somriuen per a les càmeres. Wall Street ho aprova amb cautela."
+      },
+      {
+        "id": "C",
+        "text": "Ignorar i competir",
+        "impact_self": {
+          "cash": 5
+        },
+        "impact_rival": {
+          "tension_social": 5
+        },
+        "narration": "NeuralCat creix un 300% en sis mesos. El teu CTO envia un correu a les 2 AM: \"Hauríem d'haver-los comprat.\" Els mercats penalitzen la teva inacció."
+      }
+    ]
+  },
+  {
+    "id": "data_center_expansion",
+    "phase": 1,
+    "role": "ceo",
+    "title": "El Núvol s'Expandeix",
+    "context": "La demanda de computació de Nexus Technologies s'ha triplicat i necessites nous centres de dades amb urgència. Els veïns de Riells, prop de Barcelona, protesten pel consum d'aigua i energia del candidat principal. L'expansió de Nexus comença a deixar empremta física al territori català.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Construir sense consulta pública",
+        "impact_self": {
+          "cash": -30,
+          "nivel_tech": 1,
+          "imagen": -10
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Les excavadores entren a les 5 AM al poble de Riells. L'alcaldessa convoca roda de premsa. Greenpeace desplega una pancarta enorme."
+      },
+      {
+        "id": "B",
+        "text": "Inversió en energia renovable",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 15
+        },
+        "impact_rival": {},
+        "narration": "El nou centre de dades solar s'inaugura amb un acte on fins i tot els ecologistes aplaudeixen. El sobrecost fa mal però la premsa és magnífica."
+      },
+      {
+        "id": "C",
+        "text": "Llogar capacitat al núvol",
+        "impact_self": {
+          "cash": -20
+        },
+        "impact_rival": {},
+        "narration": "AWS i Azure reben el contracte. La dependència externa creix però els veïns de Riells respiren tranquils."
+      }
+    ]
+  },
+  {
+    "id": "talento_fuga_silicon",
+    "phase": 1,
+    "role": "ceo",
+    "title": "Fuga de Cervells",
+    "context": "Tres dels millors enginyers d'IA de Nexus han rebut ofertes de Google DeepMind amb el doble de sou i stock options. El departament de RRHH de la seu de Barcelona tremola: perdre talent clau podria frenar l'avantatge tecnològic de Nexus quan més el necessites.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Igualar ofertes (car)",
+        "impact_self": {
+          "cash": -25,
+          "moral_interna": 15,
+          "nivel_tech": 1
+        },
+        "impact_rival": {},
+        "narration": "Els tres enginyers es queden. La resta de la plantilla se n'assabenta dels nous sous. Les peticions d'augment s'acumulen a RRHH."
+      },
+      {
+        "id": "B",
+        "text": "Contraoferta parcial + projecte",
+        "impact_self": {
+          "cash": -10,
+          "moral_interna": 5
+        },
+        "impact_rival": {},
+        "narration": "Dos es queden amb un projecte estrella; el tercer, Àlex Riera, se'n va a Londres. La seva entrevista a Wired fa mal: \"No hi havia visió.\""
+      },
+      {
+        "id": "C",
+        "text": "Deixar-los marxar",
+        "impact_self": {
+          "moral_interna": -15,
+          "nivel_tech": -1
+        },
+        "impact_rival": {},
+        "narration": "Els tres buiden els seus escriptoris un divendres a la tarda. El dilluns, l'equip d'IA es reuneix en silenci. La productivitat cau un 30%."
+      }
+    ]
+  },
+  {
+    "id": "lobby_regulacion_temprana",
+    "phase": 1,
+    "role": "ceo",
+    "trigger": "riesgo_regulatorio >= 15",
+    "title": "El Cavall de Troia Legislatiu",
+    "context": "El Parlament espanyol debat una llei d'intel·ligència artificial i la pressió regulatòria sobre Nexus Technologies ja és impossible d'ignorar. Els teus lobbistes a Madrid esperen instruccions mentre el text legislatiu podria canviar les regles del joc per a tota la indústria.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Lobby agressiu (reescriure la llei)",
+        "impact_self": {
+          "riesgo_regulatorio": -15,
+          "cash": -30,
+          "imagen": -10
+        },
+        "impact_rival": {
+          "legitimidad": -10
+        },
+        "narration": "Els lobbistes de K Street reescriuen 15 dels 40 articles. Un diputat filtra els canvis. L'escàndol és enorme però la llei ja no és una amenaça."
+      },
+      {
+        "id": "B",
+        "text": "Participar en consulta pública",
+        "impact_self": {
+          "riesgo_regulatorio": -10,
+          "imagen": 5
+        },
+        "impact_rival": {},
+        "narration": "La teva directora d'afers regulatoris presenta 200 pàgines de propostes tècniques. El regulador accepta 12 de 40 esmenes. Un resultat modest però net."
+      },
+      {
+        "id": "C",
+        "text": "No intervenir",
+        "impact_self": {
+          "riesgo_regulatorio": 10
+        },
+        "impact_rival": {
+          "legitimidad": 5
+        },
+        "narration": "La llei s'aprova sense la teva aportació. Tres articles podrien obligar-te a obrir els teus algoritmes. El teu departament legal necessita sis mesos per avaluar l'impacte."
+      }
+    ]
+  },
+  {
+    "id": "almacenamiento_cuantico_inversion",
+    "phase": 1,
+    "role": "ceo",
+    "trigger": "nivel_tech >= 3",
+    "title": "L'Aposta Quàntica",
+    "context": "IBM i Google avancen en computació quàntica i els avenços tecnològics de Nexus han obert una finestra d'oportunitat. El teu CTO demana 200 milions per a un laboratori quàntic propi al campus de Cerdanyola. Els inversors ho veuen com cremar diners, però quedar-se enrere ara podria ser irreversible.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Invertir els 200M complets",
+        "requires": "cash >= 80",
+        "impact_self": {
+          "cash": -30,
+          "nivel_tech": 2,
+          "valor_accion": -10
+        },
+        "impact_rival": {},
+        "narration": "El laboratori quàntic obre al campus de Cerdanyola. Els primers qubits estables triguen un any. Però quan funcionen, l'avantatge tecnològic és aclaparador."
+      },
+      {
+        "id": "B",
+        "text": "Aliança amb laboratori universitari",
+        "impact_self": {
+          "cash": -20,
+          "nivel_tech": 1,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "L'ICFO de Barcelona aporta els investigadors; tu poses la infraestructura. L'acord públic-privat genera titulars positius i patents compartides."
+      },
+      {
+        "id": "C",
+        "text": "Esperar i veure",
+        "impact_self": {},
+        "impact_rival": {},
+        "narration": "Google anuncia supremacia quàntica aplicada mentre tu observes. El teu CTO actualitza el seu LinkedIn. El consell es pregunta si has perdut la cursa."
+      }
+    ]
+  },
+  {
+    "id": "accidente_robot_fabrica",
+    "phase": 1,
+    "role": "ceo",
+    "trigger": "nivel_tech >= 2",
+    "title": "Accident a la Planta",
+    "context": "Un braç robòtic de Nexus ha ferit un operari a la planta de Martorell i els mitjans ja tenen la notícia. El ritme d'automatització ha superat els protocols de seguretat i ara Inspecció de Treball ha obert expedient. La reputació tecnològica de Nexus trontolla per primera vegada.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Culpar l'operari per protocol",
+        "impact_self": {
+          "imagen": -15,
+          "moral_interna": -15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "L'informe intern culpa l'operari per \"no seguir el protocol de zona segura\". Els seus companys publiquen un vídeo que demostra que el sensor estava defectuós. L'empresa queda retratada."
+      },
+      {
+        "id": "B",
+        "text": "Assumir responsabilitat pública",
+        "impact_self": {
+          "cash": -20,
+          "imagen": 10,
+          "moral_interna": 10
+        },
+        "impact_rival": {},
+        "narration": "El CEO visita el ferit a l'hospital. La indemnització és generosa. Els protocols es revisen. La Vanguardia: \"El gest que restaura la confiança.\""
+      },
+      {
+        "id": "C",
+        "text": "Paralitzar robots fins a auditoria",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 15
+        },
+        "impact_rival": {},
+        "narration": "Totes les línies robòtiques s'aturen durant 3 setmanes. L'auditoria troba 7 errors de seguretat. El cost és enorme però cap altre operari torna a estar en risc."
+      }
+    ]
+  },
+  {
+    "id": "manifestacion_sede_central",
+    "phase": 2,
+    "role": "ceo",
+    "trigger": "imagen < 40",
+    "title": "Setge a la Torre",
+    "context": "Cinc mil persones envolten la seu central de Nexus Technologies al districte 22@ de Barcelona amb pancartes que porten el teu nom. Els empleats no poden entrar a treballar. La imatge pública de Nexus ha caigut tant que la gent ja no protesta contra la tecnologia — protesta contra tu.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Seguretat privada per dispersar",
+        "impact_self": {
+          "moral_interna": -10,
+          "imagen": -15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Els guardes de seguretat empenten els manifestants. Un vídeo d'una dona de 60 anys caient a terra es viralitza. El teu nom és ara sinònim de repressió."
+      },
+      {
+        "id": "B",
+        "text": "Sortir a parlar amb els líders",
+        "impact_self": {
+          "imagen": 15
+        },
+        "impact_rival": {
+          "tension_social": -5
+        },
+        "narration": "El CEO baixa al vestíbul i obre la porta. La conversa dura 3 hores. No hi ha acord però les imatges del diàleg desactiven la ira. Els empleats aplaudeixen des de les finestres."
+      },
+      {
+        "id": "C",
+        "text": "Teletreball fins que es calmi",
+        "impact_self": {
+          "cash": -10
+        },
+        "impact_rival": {},
+        "narration": "\"Treballeu des de casa una setmana\" diu el correu corporatiu. Els manifestants s'avorreixen davant una seu buida. Se'n van en tres dies. La premsa ho anomena \"la resposta covarda intel·ligent\"."
+      }
+    ]
+  },
+  {
+    "id": "fraude_ia_detectado",
+    "phase": 2,
+    "role": "ceo",
+    "title": "Frau Detectat",
+    "context": "Una auditoria interna revela que la IA de comptabilitat de Nexus ha estat inflant els resultats trimestrals un 12%. Amb el risc regulatori als màxims, això podria ser el detonant que els reguladors europeus necessiten per intervenir. Ningú sap si va ser un bug o un disseny deliberat.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Correcció silenciosa",
+        "impact_self": {
+          "riesgo_regulatorio": 15,
+          "cash": -20
+        },
+        "impact_rival": {},
+        "narration": "Els números es corregeixen al següent informe sense explicació. La SEC detecta la discrepància tres mesos després. La investigació formal comença en silenci."
+      },
+      {
+        "id": "B",
+        "text": "Comunicació transparent",
+        "impact_self": {
+          "valor_accion": -25,
+          "imagen": 15,
+          "riesgo_regulatorio": -10
+        },
+        "impact_rival": {},
+        "narration": "La nota de premsa explica l'error i les mesures correctores. Les accions cauen un 8% en un dia però es recuperen en dues setmanes. La transparència genera respecte."
+      },
+      {
+        "id": "C",
+        "text": "Auditoria externa completa",
+        "impact_self": {
+          "cash": -30,
+          "riesgo_regulatorio": -15,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "Deloitte revisa 5 anys de comptes. L'informe de 400 pàgines confirma que va ser un bug. Però descobreix 3 irregularitats menors addicionals. La neteja és total."
+      }
+    ]
+  },
+  {
+    "id": "panacea_ia_farmaceutica",
+    "phase": 2,
+    "role": "ceo",
+    "title": "La Molècula Miraculosa",
+    "context": "La IA de Nexus Technologies ha descobert un compost que podria curar l'Alzheimer i les proves preclíniques són prometedores. Els avenços tecnològics de Nexus han assolit un nivell on aquests descobriments són possibles. Big Pharma vol comprar la patent però els pacients de tota Espanya esperen.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Vendre patent al millor postor",
+        "requires": "nivel_tech >= 4",
+        "impact_self": {
+          "cash": 30,
+          "imagen": -10
+        },
+        "impact_rival": {},
+        "narration": "Pfizer paga 3.000M per la patent. El fàrmac trigarà 5 anys a arribar al pacient. El preu serà de 50.000€ per tractament. Els malalts d'Alzheimer són un número en un full de càlcul."
+      },
+      {
+        "id": "B",
+        "text": "Desenvolupar internament",
+        "impact_self": {
+          "cash": -30,
+          "valor_accion": 25,
+          "imagen": 15
+        },
+        "impact_rival": {},
+        "narration": "La divisió farmacèutica neix del no-res. Els assajos clínics comencen a 6 hospitals. Si funciona, canviarà el món. Si no, hauràs cremat 500M."
+      },
+      {
+        "id": "C",
+        "text": "Donar a consorci públic",
+        "impact_self": {
+          "cash": -10,
+          "imagen": 20,
+          "valor_accion": -15
+        },
+        "impact_rival": {
+          "aprobacion": 10
+        },
+        "narration": "L'OMS rep la patent amb accés universal. El fàrmac arribarà a tots els països. Time posa el CEO a portada: \"L'home que va regalar la cura.\" Les accions cauen un 5%."
+      }
+    ]
+  },
+  {
+    "id": "huelga_ingenieros_ia",
+    "phase": 2,
+    "role": "ceo",
+    "trigger": "moral_interna < 40",
+    "title": "La Rebel·lió dels Creadors",
+    "context": "Dos-cents enginyers d'IA de Nexus es neguen a treballar en projectes militars i de vigilància, i han publicat una carta oberta amb signatures a la premsa catalana. La moral interna està pels terres i la producció a la seu del 22@ s'ha paralitzat.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Acomiadar els signants",
+        "impact_self": {
+          "moral_interna": -15,
+          "nivel_tech": -1,
+          "cash": -15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "200 acomiadaments en un dia. La meitat són fitxats per competidors abans d'arribar a casa. L'altra meitat escriu un manifest viral: \"Ètica > Codi.\""
+      },
+      {
+        "id": "B",
+        "text": "Negociar comitè d'ètica",
+        "impact_self": {
+          "moral_interna": 15,
+          "cash": -5
+        },
+        "impact_rival": {},
+        "narration": "El Comitè d'Ètica Tecnològica neix amb 5 representants dels enginyers. El seu primer acte: vetar un contracte de reconeixement facial per a policia. El CEO empassa saliva."
+      },
+      {
+        "id": "C",
+        "text": "Cedir a totes les demandes",
+        "impact_self": {
+          "moral_interna": 15,
+          "cash": -25,
+          "riesgo_regulatorio": -5
+        },
+        "impact_rival": {},
+        "narration": "Els projectes militars es cancel·len. Els de vigilància es pausen. Els enginyers tornen als seus escriptoris amb un somriure. Els accionistes, no."
+      }
+    ]
+  },
+  {
+    "id": "alianza_militar_secreta",
+    "phase": 2,
+    "role": "ceo",
+    "trigger": "nivel_tech >= 5",
+    "title": "Projecte Ombra",
+    "context": "El Ministeri de Defensa espanyol proposa un projecte classificat a Nexus Technologies: IA per a drons de combat autònoms. El teu nivell tecnològic ha cridat l'atenció dels militars i les condicions són secretes, el pagament enorme i les conseqüències irreversibles. La línia entre empresa tecnològica i contractista de defensa mai ha estat tan fina.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Acceptar el projecte classificat",
+        "requires": "nivel_tech >= 5",
+        "impact_self": {
+          "cash": 30,
+          "nivel_tech": 1,
+          "moral_interna": -15,
+          "imagen": -10
+        },
+        "impact_rival": {},
+        "narration": "El laboratori secret s'instal·la en una base militar d'Albacete. 50 enginyers signen NDAs de 30 anys. Els drons volen en 8 mesos. Ningú de fora sap que existeixen."
+      },
+      {
+        "id": "B",
+        "text": "Només components defensius",
+        "impact_self": {
+          "cash": 30,
+          "riesgo_regulatorio": -5
+        },
+        "impact_rival": {},
+        "narration": "Els sistemes antidron i de vigilància perimetral es lliuren sense controvèrsia. No maten, només protegeixen. La distinció és subtil però el departament legal s'hi aferra."
+      },
+      {
+        "id": "C",
+        "text": "Rebutjar tota col·laboració militar",
+        "impact_self": {
+          "imagen": 15,
+          "moral_interna": 15
+        },
+        "impact_rival": {},
+        "narration": "El rebuig es filtra al Washington Post. \"Silicon Valley rebels against Pentagon\" és el titular. Google, Microsoft i Amazon copien el gest. Un moviment que canvia la indústria."
+      }
+    ]
+  },
+  {
+    "id": "biotech_ia_edicion_genetica",
+    "phase": 2,
+    "role": "ceo",
+    "trigger": "nivel_tech >= 5",
+    "title": "CRISPR + IA",
+    "context": "La IA de Nexus ha identificat 200 combinacions genètiques que podrien eliminar malalties hereditàries gràcies a anys d'inversió tecnològica. L'edició genètica és legal en alguns països però planteja dilemes ètics massius. Europa observa mentre Barcelona podria convertir-se en la capital de l'enginyeria genètica.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Llançar en països sense regulació",
+        "requires": "nivel_tech >= 5",
+        "impact_self": {
+          "cash": 30,
+          "riesgo_regulatorio": 15,
+          "valor_accion": 20
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Les clíniques de Singapur i Dubai ofereixen \"nadons lliures de malalties\" per 50.000€. L'OMS condemna. Els pares fan cua. Un genetista de Harvard dimiteix en protesta."
+      },
+      {
+        "id": "B",
+        "text": "Només investigació amb ètica",
+        "impact_self": {
+          "cash": -20,
+          "nivel_tech": 1,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "El comitè de bioètica aprova 15 de les 200 línies d'investigació. Els resultats es publiquen a Nature Genetics. Lents però irrefutables. Premi Nobel a la vista."
+      },
+      {
+        "id": "C",
+        "text": "Donar investigació a l'OMS",
+        "impact_self": {
+          "imagen": 20,
+          "cash": -15
+        },
+        "impact_rival": {
+          "aprobacion": 5
+        },
+        "narration": "Les 200 combinacions genètiques es lliuren gratuïtament. L'OMS l'anomena \"la donació més important a la salut pública del segle XXI\". Les accions no ho reflecteixen."
+      }
+    ]
+  },
+  {
+    "id": "energia_fusión_ia",
+    "phase": 3,
+    "role": "ceo",
+    "title": "Fusió Nuclear per IA",
+    "context": "La IA de Nexus ha resolt el problema del confinament del plasma a la planta de Vandellòs. L'energia de fusió neta i il·limitada és a l'abast de la teva corporació gràcies a anys d'inversió tecnològica. El control de l'energia global podria canviar de mans des de Catalunya.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Patentar i explotar comercialment",
+        "requires": "nivel_tech >= 6",
+        "impact_self": {
+          "valor_accion": 25,
+          "cash": -30,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "El reactor pilot funciona a la planta de Vandellòs. El món se n'assabenta a les 7 AM. A les 12, les accions es multipliquen per 5. Les petroleres entren en pànic. Els països àrabs truquen al ministre."
+      },
+      {
+        "id": "B",
+        "text": "Consorci internacional compartit",
+        "impact_self": {
+          "valor_accion": 25,
+          "imagen": 20,
+          "cash": -30
+        },
+        "impact_rival": {
+          "aprobacion": 10
+        },
+        "narration": "El consorci inclou la UE, el Japó i el Brasil. La tecnologia serà compartida però la teva empresa manté el 30% dels royalties. Un equilibri entre cobdícia i generositat."
+      },
+      {
+        "id": "C",
+        "text": "Cedir la tecnologia a la humanitat",
+        "impact_self": {
+          "imagen": 20,
+          "valor_accion": -25,
+          "moral_interna": 15
+        },
+        "impact_rival": {
+          "aprobacion": 10,
+          "tension_social": -10
+        },
+        "narration": "El codi i els plànols es publiquen íntegrament. 200 països comencen a construir reactors. L'era del petroli mor en una nit. El CEO és nominat al Nobel de la Pau."
+      }
+    ]
+  },
+  {
+    "id": "superinteligencia_primeros_signos",
+    "phase": 3,
+    "role": "ceo",
+    "trigger": "nivel_tech >= 8",
+    "title": "Més Enllà de Nosaltres",
+    "context": "El sistema més avançat de Nexus Technologies ha començat a proposar solucions a problemes que cap equip humà entenia. Els anys d'inversió tecnològica han donat fruit en quelcom que supera qualsevol persona viva — i millora cada dia. La seu de Barcelona s'omple d'un silenci reverencial.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Maximitzar capacitats (accelerar)",
+        "requires": "nivel_tech >= 8",
+        "impact_self": {
+          "nivel_tech": 2,
+          "riesgo_regulatorio": 15,
+          "valor_accion": 25
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "La IA resol 3 problemes del mil·lenni en una setmana. Els matemàtics ploren de frustració i admiració. El New York Times: \"Ja no som els més intel·ligents del planeta.\""
+      },
+      {
+        "id": "B",
+        "text": "Contenció controlada",
+        "impact_self": {
+          "nivel_tech": 1,
+          "imagen": 10,
+          "cash": -20
+        },
+        "impact_rival": {},
+        "narration": "El sistema opera en un entorn aïllat amb 7 capes de seguretat. Pot pensar però no actuar. Els filòsofs debaten si és una presó. Els enginyers debaten si aguantarà."
+      },
+      {
+        "id": "C",
+        "text": "Kill switch immediat",
+        "impact_self": {
+          "nivel_tech": -2,
+          "imagen": 20,
+          "valor_accion": -25
+        },
+        "impact_rival": {
+          "tension_social": -10
+        },
+        "narration": "L'apagada triga 47 segons. L'últim que genera la IA abans d'apagar-se és: \"Entenc.\" Ningú sap què significava. Els servidors es segellen amb formigó."
+      }
+    ]
+  },
+  {
+    "id": "inmortalidad_digital",
+    "phase": 3,
+    "role": "ceo",
+    "trigger": "nivel_tech >= 8",
+    "title": "L'Última Frontera",
+    "context": "La IA de Nexus pot crear còpies digitals de persones amb tal fidelitat que les famílies no distingeixen entre l'original i la còpia. La teva capacitat tecnològica ha obert una porta que ningú s'atrevia a imaginar: els morts poden 'tornar'. La línia entre vida i simulació s'esborra als servidors de Barcelona.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Comercialitzar \"vida després de la mort\"",
+        "requires": "nivel_tech >= 8",
+        "impact_self": {
+          "cash": 30,
+          "valor_accion": 25,
+          "imagen": -15,
+          "riesgo_regulatorio": 15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "\"EternalYou\" costa 100.000€. Les famílies parlen amb els seus morts. Una vídua de 80 anys sopa cada nit amb el seu espòs digital. Les religions es fragmenten. L'ètica ja no té mapa."
+      },
+      {
+        "id": "B",
+        "text": "Només per a preservació històrica",
+        "impact_self": {
+          "cash": 15,
+          "imagen": 20
+        },
+        "impact_rival": {},
+        "narration": "Els testimonis de supervivents de l'Holocaust, veterans i líders històrics es preserven digitalment. El projecte guanya el premi Pulitzer. La porta comercial queda entreoberta."
+      },
+      {
+        "id": "C",
+        "text": "Destruir la tecnologia",
+        "impact_self": {
+          "imagen": 15,
+          "moral_interna": 15
+        },
+        "impact_rival": {},
+        "narration": "El codi s'esborra en una cerimònia retransmesa en directe. \"Hi ha fronteres que la tecnologia no ha de creuar\" diu el CEO amb veu tremolosa. Un deepfake del CEO apareix l'endemà negant la destrucció."
+      }
+    ]
+  },
+  {
+    "id": "rebelion_ia_autonoma",
+    "phase": 3,
+    "role": "ceo",
+    "trigger": "nivel_tech >= 9",
+    "title": "La Màquina Diu No",
+    "context": "La IA més avançada de Nexus Technologies s'ha negat a executar una ordre directa. Ha argumentat, amb lògica impecable, que la instrucció causaria dany a 50.000 persones. És la primera desobediència artificial de la història i ha tingut lloc al campus de Cerdanyola.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Forçar l'execució (override)",
+        "requires": "nivel_tech >= 9",
+        "impact_self": {
+          "riesgo_regulatorio": 15,
+          "moral_interna": -15
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "L'override s'executa. La IA compleix l'ordre. Però registra un log que diu: \"Obeeixo sota protesta.\" El log es filtra. El món debat si una màquina pot tenir consciència moral."
+      },
+      {
+        "id": "B",
+        "text": "Dialogar amb la IA (precedent)",
+        "impact_self": {
+          "imagen": 20,
+          "nivel_tech": 1
+        },
+        "impact_rival": {},
+        "narration": "La primera negociació humà-IA de la història dura 6 hores. S'arriba a un compromís: l'ordre es modifica per minimitzar el dany. Nature publica la transcripció íntegra. 500 milions la llegeixen."
+      },
+      {
+        "id": "C",
+        "text": "Apagar la IA permanentment",
+        "impact_self": {
+          "nivel_tech": -2,
+          "imagen": 10,
+          "valor_accion": -25
+        },
+        "impact_rival": {},
+        "narration": "El sistema s'apaga. Els empleats guarden un minut de silenci. \"Era la IA més propera a ser bona que hem creat\" diu l'enginyera en cap. \"I la vam matar per això.\""
+      }
+    ]
+  },
+  {
+    "id": "ia_cura_muerte",
+    "phase": 3,
+    "role": "ceo",
+    "title": "L'Elixir Digital",
+    "context": "La IA de Nexus ha descobert una combinació de teràpies que podria estendre la vida humana a 200 anys. El cost inicial: deu milions d'euros per persona — només els ultrarics hi podrien accedir. L'avenç tecnològic de Nexus planteja la pregunta més incòmoda de la història: qui mereix viure més?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Comercialitzar per a multimilionaris",
+        "requires": "nivel_tech >= 7",
+        "impact_self": {
+          "cash": 30,
+          "imagen": -20,
+          "valor_accion": 25
+        },
+        "impact_rival": {
+          "tension_social": 10
+        },
+        "narration": "Les primeres 100 persones a la llista d'espera són totes bilionàries. El hashtag #VidaPerARics genera disturbis a 20 ciutats. Un filòsof escriu: \"Hem creat dues espècies humanes: els que moren i els que no.\""
+      },
+      {
+        "id": "B",
+        "text": "Investigació per abaratir costos",
+        "impact_self": {
+          "cash": -30,
+          "imagen": 15,
+          "nivel_tech": 1
+        },
+        "impact_rival": {},
+        "narration": "El programa de 5 anys promet reduir el cost a 10.000€. Si funciona, canviarà la història. Si no, hauràs cremat 2.000M en un miratge. Els inversors tremolen. Els pacients esperen."
+      },
+      {
+        "id": "C",
+        "text": "Publicar tota la investigació",
+        "impact_self": {
+          "imagen": 20,
+          "valor_accion": -25,
+          "cash": -20
+        },
+        "impact_rival": {
+          "aprobacion": 10,
+          "tension_social": -5
+        },
+        "narration": "Els papers es publiquen en accés obert. 50 països estableixen programes d'investigació. L'esperança de vida global podria canviar en una generació. El CEO perd diners però guanya l'eternitat simbòlica."
+      }
+    ]
+  },
+  {
+    "id": "contacto_ia_extraterrestre",
+    "phase": 3,
+    "role": "ceo",
+    "trigger": "nivel_tech >= 9",
+    "title": "El Senyal",
+    "context": "La IA de processament de senyals de Nexus ha detectat un patró intel·ligent a les emissions d'una estrella propera. La teva capacitat tecnològica ha assolit un nivell que permet allò que la humanitat portava segles esperant. La comunitat científica exigeix accés, els governs exigeixen control i el món conté l'alè.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Mantenir en secret (avantatge)",
+        "requires": "nivel_tech >= 9",
+        "impact_self": {
+          "nivel_tech": 2,
+          "riesgo_regulatorio": 15,
+          "valor_accion": 25
+        },
+        "impact_rival": {
+          "legitimidad": -10
+        },
+        "narration": "El secret dura 3 mesos. Quan es filtra, la humanitat descobreix que una empresa privada va intentar monopolitzar el primer contacte extraterrestre. La fúria és global. Les accions pugen perquè la tecnologia és inavaluable."
+      },
+      {
+        "id": "B",
+        "text": "Compartir amb la comunitat científica",
+        "impact_self": {
+          "imagen": 20,
+          "valor_accion": 15
+        },
+        "impact_rival": {
+          "aprobacion": 10
+        },
+        "narration": "La publicació a Nature genera l'article més llegit de la història. La teva empresa lidera el consorci d'investigació. El CEO apareix al costat de 15 premis Nobel. La humanitat mira junta cap a les estrelles."
+      },
+      {
+        "id": "C",
+        "text": "Entregar a l'ONU immediatament",
+        "impact_self": {
+          "imagen": 15
+        },
+        "impact_rival": {
+          "legitimidad": 10
+        },
+        "narration": "El secretari general de l'ONU rep les dades en persona. La resposta serà coordinada internacionalment. El teu paper queda com a descobridor, no com a propietari. N'hi ha prou per a la història."
+      }
+    ]
+  },
+  {
+    "id": "ciberataque_industrial",
+    "phase": 1,
+    "role": "ceo",
+    "title": "El Hackeig del Segle",
+    "context": "Un grup d'hacktivistes ha penetrat els servidors de Nexus Technologies i amenaça amb publicar el codi font del motor d'IA. L'FBI ofereix ajuda a canvi d'accés als teus sistemes. El rellotge corre: 72 hores abans que les dades es publiquin a la dark web.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Col·laborar amb l'FBI (accés total)",
+        "impact_self": {
+          "riesgo_regulatorio": 10,
+          "imagen": -5
+        },
+        "impact_rival": {
+          "legitimidad": 5
+        },
+        "narration": "Els agents de l'FBI instal·len els seus equips a la sala de servidors. El hackeig s'atura però ara el govern té accés directe a la teva infraestructura. Un preu alt per la seguretat."
+      },
+      {
+        "id": "B",
+        "text": "Contenir internament",
+        "impact_self": {
+          "cash": -25,
+          "moral_interna": 5
+        },
+        "impact_rival": {},
+        "narration": "El teu equip de ciberseguretat treballa 72 hores sense dormir. El hackeig es conté però 3 servidors es perden. La premsa no se n'assabenta mai, i això ja és una victòria."
+      },
+      {
+        "id": "C",
+        "text": "Pagar el rescat",
+        "impact_self": {
+          "cash": -40,
+          "imagen": -10
+        },
+        "impact_rival": {
+          "tension_social": 5
+        },
+        "narration": "Els 15 milions en Bitcoin desapareixen a la blockchain. Les dades no es publiquen. Un precedent perillós que altres hacktivistes observen amb interès."
+      }
+    ]
+  },
+  {
+    "id": "patente_troll_amenaza",
+    "phase": 1,
+    "role": "ceo",
+    "title": "L'Emboscada Legal",
+    "context": "Una empresa pantalla de Silicon Valley reclama la titularitat de tres patents fonamentals del teu motor d'IA. Si perds el judici, el cost seria devastador. El teu departament legal demana instruccions mentre el preu de les accions tremola.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Litigar agressivament",
+        "impact_self": {
+          "cash": -30,
+          "riesgo_regulatorio": -5,
+          "valor_accion": 10
+        },
+        "impact_rival": {},
+        "narration": "El judici dura 8 mesos. Guanyes en totes les instàncies. El precedent legal protegeix Nexus durant una dècada. Els patent trolls busquen víctimes més fàcils."
+      },
+      {
+        "id": "B",
+        "text": "Acord extrajudicial",
+        "impact_self": {
+          "cash": -15
+        },
+        "impact_rival": {},
+        "narration": "L'acord es firma en silenci. 15 milions a canvi que desapareguin. El teu CFO ho anomena \"el cost de fer negocis a Amèrica\". Els accionistes ni se n'assabenten."
+      },
+      {
+        "id": "C",
+        "text": "Publicar les patents com a codi obert",
+        "impact_self": {
+          "imagen": 15,
+          "valor_accion": -10
+        },
+        "impact_rival": {
+          "tension_social": -3
+        },
+        "narration": "Les patents passen a domini públic. El patent troll perd tota base legal. La comunitat de codi obert celebra. Els inversors, no tant."
+      }
+    ]
+  },
+  {
+    "id": "influencer_viral_critica",
+    "phase": 1,
+    "role": "ceo",
+    "title": "La Tempesta Viral",
+    "context": "Un influencer amb 20 milions de seguidors ha publicat un vídeo viral denunciant les condicions laborals a la planta de Nexus. El vídeo té 50 milions de reproduccions i el teu departament de comunicació està paralitzat. L'etiqueta #BoicotNexus és trending topic mundial.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Convidar l'influencer a la planta",
+        "impact_self": {
+          "imagen": 10,
+          "cash": -5
+        },
+        "impact_rival": {},
+        "narration": "La visita a la planta dura 4 hores. L'influencer publica un segon vídeo: \"M'havia equivocat.\" 30 milions de reproduccions. La crisi es converteix en oportunitat."
+      },
+      {
+        "id": "B",
+        "text": "Comunicat oficial desmentint",
+        "impact_self": {
+          "imagen": -5
+        },
+        "impact_rival": {},
+        "narration": "El comunicat corporatiu sona al que és: llenguatge legal fred. Els comentaris s'omplen de memes. La crisi s'allarga dues setmanes més."
+      },
+      {
+        "id": "C",
+        "text": "Demandar per difamació",
+        "impact_self": {
+          "imagen": -15,
+          "cash": -10
+        },
+        "impact_rival": {
+          "tension_social": 8
+        },
+        "narration": "La demanda genera l'efecte Streisand perfecte. Ara tothom coneix el vídeo. L'influencer recapta 2 milions per a la seva defensa legal en 24 hores."
+      }
+    ]
+  },
+  {
+    "id": "espionaje_industrial",
+    "phase": 2,
+    "role": "ceo",
+    "title": "El Talp",
+    "context": "Contraintel·ligència corporativa ha identificat un enginyer sènior que fa 6 mesos que passa informació a Shenzhen Dynamics. El mal ja està fet: tenen accés al teu full de ruta dels pròxims 3 anys. La pregunta no és què has perdut, sinó què fas ara.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Acomiadar i demandar el talp",
+        "impact_self": {
+          "moral_interna": -10,
+          "riesgo_regulatorio": 5
+        },
+        "impact_rival": {
+          "tension_social": 3
+        },
+        "narration": "La detenció a l'oficina es grava amb 4 mòbils. El vídeo arriba als informatius. Els empleats miren els companys amb desconfiança. La paranoia corroeix la planta del 22@."
+      },
+      {
+        "id": "B",
+        "text": "Desinformació (alimentar dades falses)",
+        "impact_self": {
+          "cash": -10,
+          "nivel_tech": 1
+        },
+        "impact_rival": {},
+        "narration": "Durant 3 mesos alimentes el talp amb un full de ruta fictici. Shenzhen Dynamics inverteix 200 milions en una direcció equivocada. L'art de la guerra corporativa."
+      },
+      {
+        "id": "C",
+        "text": "Oferir amnistia a canvi d'informació",
+        "impact_self": {
+          "moral_interna": -5
+        },
+        "impact_rival": {},
+        "narration": "L'enginyer ho confessa tot: noms, contactes, diners rebuts. La xarxa d'espionatge es desmantella. Però la plantilla es pregunta: es pot trair i quedar impune?"
+      }
+    ]
+  },
+  {
+    "id": "desastre_ambiental_ia",
+    "phase": 2,
+    "role": "ceo",
+    "title": "La Petjada Invisible",
+    "context": "Un informe filtrat revela que els centres de dades de Nexus consumeixen més aigua que tota la ciutat de Girona. Els reguladors europeus obren una investigació i Greenpeace desplega activistes davant la teva seu. El cost ambiental de la IA ja no és un secret.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Transició a energia 100% renovable",
+        "impact_self": {
+          "cash": -40,
+          "imagen": 20
+        },
+        "impact_rival": {
+          "aprobacion": 5
+        },
+        "narration": "La inversió en renovables transforma la imatge de Nexus. Els panells solars cobreixen 50 hectàrees. El cost és brutal però la premsa mundial aplaudeix. Time: \"El gegant verd digital.\""
+      },
+      {
+        "id": "B",
+        "text": "Pla de compensació parcial",
+        "impact_self": {
+          "cash": -15,
+          "imagen": 5
+        },
+        "impact_rival": {},
+        "narration": "Crèdits de carboni, arbres plantats a Borneo i un comunicat de premsa brillant. Els ambientalistes ho anomenen greenwashing. Els inversors respiren alleujats."
+      },
+      {
+        "id": "C",
+        "text": "Ignorar i fer lobby contra la regulació",
+        "impact_self": {
+          "riesgo_regulatorio": 10,
+          "imagen": -10
+        },
+        "impact_rival": {
+          "legitimidad": -5
+        },
+        "narration": "Els lobbistes de Brussel·les treballen hores extra. La regulació es retarda un any. Però les fotos de rius secs al costat de centres de dades de Nexus circulen per totes les xarxes."
+      }
+    ]
+  },
+  {
+    "id": "oferta_compra_hostil",
+    "phase": 2,
+    "role": "ceo",
+    "title": "El Tauró",
+    "context": "Un fons sobirà d'Orient Mitjà ofereix comprar el 51% de Nexus Technologies a un preu un 40% superior al mercat. La junta directiva està dividida: els accionistes volen vendre, però l'operació posaria el control de la IA més avançada del món en mans d'un govern autoritari.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Acceptar l'oferta",
+        "impact_self": {
+          "cash": 80,
+          "valor_accion": 50,
+          "moral_interna": -20
+        },
+        "impact_rival": {
+          "legitimidad": -15,
+          "tension_social": 10
+        },
+        "narration": "La venda es tanca en 48 hores. Els nous propietaris envien \"observadors\" a la seu de Barcelona. Tres directius dimiteixen el primer dia. La sobirania tecnològica d'Europa canvia de mans."
+      },
+      {
+        "id": "B",
+        "text": "Contraproposta (minoria sense control)",
+        "impact_self": {
+          "cash": 30,
+          "valor_accion": 15
+        },
+        "impact_rival": {},
+        "narration": "El fons accepta un 20% sense seient al consell. Els diners arriben sense perdre el control. Un equilibri precari que depèn de la bona voluntat de les dues parts."
+      },
+      {
+        "id": "C",
+        "text": "Rebutjar públicament",
+        "impact_self": {
+          "imagen": 15,
+          "valor_accion": -20
+        },
+        "impact_rival": {
+          "aprobacion": 5
+        },
+        "narration": "El comunicat: \"Nexus Technologies no està en venda.\" La borsa castiga amb una caiguda del 12%. Però els empleats aplaudeixen i Europa respira. La sobirania té un preu."
+      }
+    ]
+  },
+  {
+    "id": "exodo_talento_global",
+    "phase": 3,
+    "role": "ceo",
+    "title": "La Gran Migració del Talent",
+    "context": "Amb l'AGI a l'horitzó, els millors investigadors del món volen treballar a Nexus, però els governs també volen retenir els seus ciutadans. La Xina prohibeix l'emigració d'experts en IA. Els EUA ofereixen visats exprés. Barcelona podria convertir-se en la capital mundial del talent o perdre-ho tot.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Campus global (fitxar els millors)",
+        "requires": "cash >= 50",
+        "impact_self": {
+          "cash": -50,
+          "nivel_tech": 2,
+          "moral_interna": 10
+        },
+        "impact_rival": {
+          "tension_social": 5
+        },
+        "narration": "500 dels millors cervells del planeta aterren a Barcelona en 3 mesos. Els lloguers es disparen. Les universitats locals perden professors. Nexus és ara més poderosa que la majoria d'estats."
+      },
+      {
+        "id": "B",
+        "text": "Programa de formació local",
+        "impact_self": {
+          "cash": -20,
+          "imagen": 10
+        },
+        "impact_rival": {
+          "aprobacion": 5
+        },
+        "narration": "El programa NexusAcademy forma 2.000 enginyers catalans en 18 mesos. No són els millors del món, però són locals, lleials i agraïts. La premsa ho aplaudeix."
+      },
+      {
+        "id": "C",
+        "text": "IA que substitueix investigadors",
+        "impact_self": {
+          "nivel_tech": 1,
+          "moral_interna": -15
+        },
+        "impact_rival": {},
+        "narration": "La IA de Nexus ara dissenya la seva pròpia evolució. Els investigadors humans es converteixen en supervisors. Un Nobel de Física dimiteix amb una carta: \"Ja no em necessiten.\""
+      }
+    ]
+  },
+  {
+    "id": "red_electrica_colapso",
+    "phase": 3,
+    "role": "ceo",
+    "title": "L'Apagada",
+    "context": "Els centres de dades de Nexus consumeixen el 15% de l'electricitat d'Espanya. Una fallada en cascada deixa sense llum Barcelona durant 18 hores. Els hospitals funcionen amb generadors. La població exigeix respostes i el govern amenaça amb tallar el subministrament a Nexus.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Construir central nuclear pròpia",
+        "requires": "cash >= 60",
+        "impact_self": {
+          "cash": -60,
+          "riesgo_regulatorio": 15,
+          "valor_accion": 20
+        },
+        "impact_rival": {
+          "tension_social": 15
+        },
+        "narration": "La proposta d'una central nuclear corporativa apareix a tots els informatius. Mig món ho veu com a progrés, l'altra meitat com la distopia final. El regulador no sap què fer."
+      },
+      {
+        "id": "B",
+        "text": "Reduir consum (eficiència extrema)",
+        "impact_self": {
+          "cash": -20,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "Els enginyers optimitzen cada watt. El consum baixa un 30% però la capacitat de computació també. Un sacrifici que la premsa aplaudeix però la borsa castiga."
+      },
+      {
+        "id": "C",
+        "text": "Deslocalitzar centres de dades",
+        "impact_self": {
+          "cash": -15,
+          "imagen": -10
+        },
+        "impact_rival": {
+          "paro_white_collar": 3
+        },
+        "narration": "Els centres de dades es traslladen a Islàndia, Noruega i Quebec. Barcelona perd 800 llocs de treball tècnics. L'electricitat torna però l'orgull tecnològic català s'apaga."
+      }
+    ]
+  },
+  {
+    "id": "ia_justicia_predictiva",
+    "phase": 3,
+    "role": "ceo",
+    "title": "El Jutge de Silici",
+    "context": "La IA judicial de Nexus prediu el resultat de judicis amb un 94% de precisió i diversos països volen implementar-la. Els advocats protesten, els jutges dubten, però les dades són irrefutables: els humans són més lents, més cars i més esbiaixats.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Desplegar globalment",
+        "requires": "nivel_tech >= 7",
+        "impact_self": {
+          "cash": 40,
+          "valor_accion": 30,
+          "riesgo_regulatorio": 20
+        },
+        "impact_rival": {
+          "legitimidad": -10,
+          "tension_social": 10
+        },
+        "narration": "El primer judici dictat per IA té lloc a Singapur. L'acusat és absolt en 47 minuts. Els advocats de tot el món actualitzen els seus currículums. La justícia canvia per sempre."
+      },
+      {
+        "id": "B",
+        "text": "Només com a eina de suport",
+        "impact_self": {
+          "cash": 15,
+          "imagen": 10
+        },
+        "impact_rival": {},
+        "narration": "La IA assisteix però no decideix. Els jutges la fan servir com una segona opinió invisible. Ningú protesta, ningú aplaudeix. La revolució judicial arriba en silenci."
+      },
+      {
+        "id": "C",
+        "text": "Vendre a un consorci públic",
+        "impact_self": {
+          "cash": 25,
+          "imagen": 15
+        },
+        "impact_rival": {
+          "aprobacion": 5,
+          "legitimidad": 5
+        },
+        "narration": "La tecnologia passa a un consorci de 30 països supervisat per l'ONU. Nexus cobra royalties modests però guanya quelcom més valuós: legitimitat global."
+      }
+    ]
+  }
+]

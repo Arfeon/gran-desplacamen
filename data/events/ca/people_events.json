@@ -1,0 +1,164 @@
+[
+  {
+    "id": "pueblo_primeros_despidos",
+    "phase": 1,
+    "trigger": "paro_blue_collar >= 15",
+    "title": "Els Primers que Cauen",
+    "narration": "Als polígons industrials de Vallecas i l'Hospitalet, els obrers buiden les taquilles en caixes de cartró. Nexus ha automatitzat tres torns de producció i el teu govern ni ha agafat el telèfon. Els bars dels polígons s'omplen al migdia d'homes que ja no tenen on anar.",
+    "impact_ceo": { "imagen": -10 },
+    "impact_gov": { "tension_social": 10, "aprobacion": -5 }
+  },
+  {
+    "id": "pueblo_desigualdad_visible",
+    "phase": 1,
+    "trigger": "valor_accion >= 140 and paro_blue_collar >= 12",
+    "title": "Les Dues Espanyes Digitals",
+    "narration": "Mentre les accions de Nexus baten rècords a l'IBEX, una família de Carabanchel rebusca als contenidors d'un Mercadona. Els telenotícies mostren la imatge partida: a l'esquerra, el CEO celebrant resultats; a la dreta, la cua del menjador social. Espanya comença a dividir-se en dos països que comparteixen la mateixa frontera.",
+    "impact_ceo": { "imagen": -15, "riesgo_regulatorio": 5 },
+    "impact_gov": { "aprobacion": -10, "tension_social": 8 }
+  },
+  {
+    "id": "pueblo_autoorganizacion_barrial",
+    "phase": 1,
+    "trigger": "tension_social >= 20",
+    "title": "Les Assemblees del Barri",
+    "narration": "A Lavapiés, Gràcia i San Francisco, els veïns organitzen assemblees nocturnes. No confien ni en Nexus ni en el teu govern. Munten rebosts solidaris, tallers de reparació i horts urbans. La gent es cuida entre si perquè ningú més ho fa.",
+    "impact_ceo": {},
+    "impact_gov": { "tension_social": -5, "legitimidad": -5 }
+  },
+  {
+    "id": "pueblo_fuga_juventud",
+    "phase": 1,
+    "trigger": "paro_white_collar >= 10",
+    "title": "La Generació que se'n Va",
+    "narration": "Els aeroports de Barajas i el Prat registren un rècord de sortides sense retorn. Enginyers, metges i professors joves se'n van a Alemanya, els Països Baixos i el Canadà. No és una fuga de cervells: és un èxode d'esperança. Els que es queden miren com els seus fills fan les maletes.",
+    "impact_ceo": { "moral_interna": -5 },
+    "impact_gov": { "aprobacion": -10, "legitimidad": -5 }
+  },
+  {
+    "id": "pueblo_confianza_rota",
+    "phase": 1,
+    "trigger": "aprobacion <= 40 and legitimidad <= 55",
+    "title": "Ja No Us Creiem",
+    "narration": "Un grafiti apareix a la façana del Congrés: «MENTIU». L'enquesta del CIS revela que el 72% dels espanyols no confia ni en el govern ni en les grans tecnològiques. A les places, la gent ja no protesta: simplement ignora els seus representants. El silenci és pitjor que els crits.",
+    "impact_ceo": { "imagen": -5 },
+    "impact_gov": { "legitimidad": -10, "tension_social": 5 }
+  },
+  {
+    "id": "pueblo_boicot_tech",
+    "phase": 2,
+    "trigger": "imagen <= 40 and tension_social >= 30",
+    "title": "Boicot Nacional a Nexus",
+    "narration": "El hashtag #BoicotNexus és trending topic durant 14 dies seguits. Els consumidors cancel·len subscripcions, retornen productes i bloquegen apps. Petits comerços pengen cartells: «Aquí no fem servir IA de Nexus». Les vendes de la corporació a Espanya cauen un 23% en un trimestre. El poble ha trobat una arma que no necessita barricades.",
+    "impact_ceo": { "cash": -40, "imagen": -20, "valor_accion": -15 },
+    "impact_gov": { "tension_social": -5 }
+  },
+  {
+    "id": "pueblo_comedores_sociales",
+    "phase": 2,
+    "trigger": "tension_social >= 35 and presupuesto <= 100",
+    "title": "Fam a la Cinquena Economia d'Europa",
+    "narration": "Al Raval de Barcelona, la cua del menjador social fa la volta a l'illa. Hi ha enginyers, professors i paletes. Tots desplaçats. El teu govern va retallar els serveis socials per pagar el deute i Nexus segueix sense pagar la taxa tecnològica. Un nen de vuit anys pregunta a la seva mare per què ja no sopen.",
+    "impact_ceo": { "riesgo_regulatorio": 10 },
+    "impact_gov": { "aprobacion": -15, "tension_social": 10, "legitimidad": -10 }
+  },
+  {
+    "id": "pueblo_salud_mental_colapso",
+    "phase": 2,
+    "trigger": "paro_white_collar >= 20 and paro_blue_collar >= 25",
+    "title": "L'Epidèmia Silenciosa",
+    "narration": "Les urgències psiquiàtriques col·lapsen a Madrid i Barcelona. Els diagnòstics d'ansietat i depressió s'han multiplicat per cinc. Un psicòleg de l'Hospital La Paz declara: «No és una crisi de salut mental, és una crisi de dignitat. La gent no està malalta, està desesperada.» Nexus va automatitzar els seus llocs de treball. El teu govern no els va recollir.",
+    "impact_ceo": { "moral_interna": -10, "imagen": -10 },
+    "impact_gov": { "aprobacion": -10, "tension_social": 15 }
+  },
+  {
+    "id": "pueblo_huelga_general",
+    "phase": 2,
+    "trigger": "tension_social >= 45 and aprobacion <= 35",
+    "title": "Espanya s'Atura",
+    "narration": "A les 00:00 de dijous, Espanya s'atura. Els transportistes, sanitaris, professors i repartidors creuen els braços. Els drons de repartiment de Nexus intenten cobrir el buit però els piquets els abaten amb xarxes de pesca. Les carreteres són buides. El silenci industrial és eixordador. Ni el teu govern ni la corporació són benvinguts a la taula de negociació.",
+    "impact_ceo": { "cash": -35, "valor_accion": -20 },
+    "impact_gov": { "presupuesto": -30, "aprobacion": -15, "legitimidad": -10 }
+  },
+  {
+    "id": "pueblo_economia_sumergida",
+    "phase": 2,
+    "trigger": "paro_blue_collar >= 30 and presupuesto <= 80",
+    "title": "L'Economia Invisible",
+    "narration": "Espanya té un nou mercat laboral: invisible, sense contracte i sense impostos. Els desplaçats per la IA de Nexus treballen en negre reparant el que els robots no saben arreglar. El teu govern perd recaptació mentre la gent sobreviu com pot. Un lampista de Getafe cobra en efectiu i diu: «Si l'Estat m'ignora, jo ignoro l'Estat.»",
+    "impact_ceo": {},
+    "impact_gov": { "presupuesto": -20, "legitimidad": -10, "tension_social": 5 }
+  },
+  {
+    "id": "pueblo_emigracion_masiva",
+    "phase": 2,
+    "trigger": "paro_white_collar >= 25",
+    "title": "Els Vaixells cap al Nord",
+    "narration": "Ja no són només els joves. Famílies senceres venen els seus pisos i se'n van. Alemanya ofereix visats exprés a professionals espanyols. França obre els braços. Espanya es buida de talent mentre Nexus importa enginyers de l'Índia i el teu govern repeteix que «la situació és controlable». A Barajas, una mare acomiada els seus tres fills. Tots tres volen a països diferents.",
+    "impact_ceo": { "moral_interna": -10 },
+    "impact_gov": { "aprobacion": -10, "paro_white_collar": -3, "legitimidad": -10 }
+  },
+  {
+    "id": "pueblo_radicalizacion",
+    "phase": 2,
+    "trigger": "tension_social >= 50",
+    "title": "Neix el Front del Poble",
+    "narration": "Les assemblees pacífiques s'han convertit en alguna cosa més. Un moviment clandestí sense líder visible saboteja antenes de telecomunicacions i centres de dades de Nexus. El teu govern els anomena terroristes. Ells s'anomenen supervivents. La línia entre protesta i violència es difumina cada nit.",
+    "impact_ceo": { "cash": -25, "riesgo_regulatorio": 15 },
+    "impact_gov": { "tension_social": 15, "legitimidad": -15 }
+  },
+  {
+    "id": "pueblo_ocupacion_edificios",
+    "phase": 3,
+    "trigger": "tension_social >= 45 and presupuesto <= 60",
+    "title": "Les Ciutats Ocupades",
+    "narration": "Edificis d'oficines buits de Nexus al 22@ de Barcelona apareixen ocupats per famílies sense llar. El mateix passa a Azca, Madrid. La policia no intervé perquè no té efectius. El teu govern debat si desallotjar o legalitzar. Mentrestant, els ocupants munten escoles i clíniques improvisades. La gent construeix el país que els seus líders no van saber crear.",
+    "impact_ceo": { "imagen": -15, "valor_accion": -10 },
+    "impact_gov": { "legitimidad": -10, "tension_social": 5, "aprobacion": 5 }
+  },
+  {
+    "id": "pueblo_nueva_economia_social",
+    "phase": 3,
+    "trigger": "tension_social <= 30 and aprobacion >= 50",
+    "title": "Els Jardins entre les Ruïnes",
+    "narration": "On hi havia fàbriques automatitzades sorgeixen cooperatives. Els desplaçats que van rebre formació creen tallers de reparació, energia solar comunitària i plataformes digitals sense ànim de lucre. No van esperar Nexus ni el teu govern: van construir alguna cosa nova. Espanya té un tercer camí que ningú va planificar.",
+    "impact_ceo": { "cash": -10 },
+    "impact_gov": { "aprobacion": 15, "tension_social": -10, "legitimidad": 10 }
+  },
+  {
+    "id": "pueblo_exodo_rural",
+    "phase": 3,
+    "trigger": "paro_blue_collar >= 40 and tension_social >= 40",
+    "title": "Tornada al Camp",
+    "narration": "Centenars de milers de persones abandonen les ciutats i ocupen els pobles buits de l'Espanya interior. No és nostàlgia: és supervivència. Sense IA, sense drons, sense Nexus. Conreen la terra amb les mans perquè les màquines els van prendre tot el que quedava. El teu govern observa impotent com una part del país retrocedeix un segle per poder tirar endavant.",
+    "impact_ceo": { "imagen": -10 },
+    "impact_gov": { "tension_social": -10, "aprobacion": -5, "legitimidad": -5 }
+  },
+  {
+    "id": "pueblo_juicio_popular",
+    "phase": 3,
+    "trigger": "legitimidad <= 35 and imagen <= 30",
+    "title": "El Tribunal del Poble",
+    "narration": "A la plaça de Cibeles, cent mil persones organitzen un judici simbòlic contra el CEO de Nexus i contra el teu govern. Els «càrrecs»: crim contra la dignitat humana. Els «testimonis»: obrers, infermeres, professors, cambrers. Tots desplaçats. No té valor legal però té valor històric. El món sencer ho retransmet.",
+    "impact_ceo": { "imagen": -25, "valor_accion": -20, "riesgo_regulatorio": 20 },
+    "impact_gov": { "aprobacion": -20, "legitimidad": -15 }
+  },
+  {
+    "id": "pueblo_solidaridad_internacional",
+    "phase": 3,
+    "trigger": "tension_social >= 50 and paro_white_collar >= 25",
+    "title": "El Món Ens Mira",
+    "narration": "La crisi espanyola es converteix en símbol global. Manifestacions de solidaritat a Berlín, París, Seül i São Paulo. Organitzacions internacionals envien ajuda humanitària a Espanya — quelcom impensable fa una dècada. Un periodista del New York Times escriu: «Si Espanya cau, caiem tots. El que Nexus i el seu govern van fer allà ens espera a tots.»",
+    "impact_ceo": { "imagen": -15, "riesgo_regulatorio": 15 },
+    "impact_gov": { "presupuesto": 20, "legitimidad": 5 }
+  },
+  {
+    "id": "pueblo_referendo_autonomo",
+    "phase": 3,
+    "trigger": "legitimidad <= 30 and tension_social >= 55",
+    "title": "El Poble Decideix Sol",
+    "narration": "Sense esperar el teu govern ni el Parlament, les places de 200 ciutats organitzen un referèndum popular sobre el futur d'Espanya. No és legal. No és oficial. Però hi participen 12 milions de persones. El resultat és aclaparador: volen un nou model de país, sense la tutela de Nexus ni d'una classe política que els va fallar. La democràcia desborda les institucions que la contenen.",
+    "impact_ceo": { "riesgo_regulatorio": 25, "valor_accion": -15 },
+    "impact_gov": { "legitimidad": -20, "tension_social": 10, "aprobacion": -15 }
+  }
+]

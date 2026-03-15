@@ -1,0 +1,1710 @@
+[
+  {
+    "id": "reforma_mercado_laboral",
+    "phase": 1,
+    "turn": 1,
+    "role": "government",
+    "title": "La Gran Reforma",
+    "context": "Nexus Technologies acaba de automatizar su fábrica de Barcelona y el informe del Consejo Económico aterriza en tu mesa: el mercado laboral español no está preparado para lo que viene. El Parlamento espera tu propuesta de reforma antes de que las primeras oleadas de despidos lleguen a los telediarios.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Flexibilizar el despido (pro-empresa)",
+        "impact_self": {
+          "presupuesto": 20,
+          "aprobacion": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -10
+        },
+        "narration": "La CEOE celebra la reforma con champán en la Castellana. Los sindicatos convocan huelga general para el martes. Los contratos temporales suben un 40%% en una semana."
+      },
+      {
+        "id": "B",
+        "text": "Reforzar derechos sindicales",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "cash": -8
+        },
+        "narration": "UGT y CCOO firman el acuerdo en un acto solemne en Moncloa. Las empresas del IBEX publican un comunicado conjunto de \"profunda preocupación\". Los costes laborales suben."
+      },
+      {
+        "id": "C",
+        "text": "Crear comisión de estudio (inacción)",
+        "impact_self": {
+          "aprobacion": -5,
+          "legitimidad": -5
+        },
+        "impact_rival": {},
+        "narration": "La comisión de expertos tarda seis meses en entregar un informe de 400 páginas que nadie lee. Mientras tanto, los despidos continúan. La oposición habla de \"parálisis criminal\"."
+      }
+    ]
+  },
+  {
+    "id": "emergencia_desempleados_tech",
+    "phase": 1,
+    "role": "government",
+    "title": "Los Primeros Desplazados",
+    "context": "Nexus ha sustituido todo su centro de atención al cliente por IA y las oficinas del SEPE en Barcelona están desbordadas. Los primeros ingenieros y operadores desplazados llevan semanas sin respuesta; tu ministerio de trabajo necesita actuar antes de que el goteo se convierta en avalancha.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Subsidio directo de desempleo",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -10
+        },
+        "impact_rival": {},
+        "narration": "Las colas del SEPE dan la vuelta a la manzana. El subsidio llega, pero el mensaje es claro: no hay alternativa, solo parches. Los programadores aprenden a hacer cola."
+      },
+      {
+        "id": "B",
+        "text": "Plan masivo de reskilling público",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10,
+          "tension_social": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "Los campus de reskilling abren en naves industriales reconvertidas. Los primeros 15.000 inscritos aprenden robótica y mantenimiento de IA. La reconversión es real pero lenta."
+      },
+      {
+        "id": "C",
+        "text": "Vouchers para formación privada",
+        "impact_self": {
+          "presupuesto": -20,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "cash": 15
+        },
+        "narration": "Las academias privadas reciben los vouchers con los brazos abiertos. Algunas ofrecen cursos de calidad. Otras son chiringuitos que desaparecen con el dinero público en tres meses."
+      }
+    ]
+  },
+  {
+    "id": "negociacion_sindical_preventiva",
+    "phase": 1,
+    "role": "government",
+    "title": "La Mesa de Negociación",
+    "context": "UGT y CCOO piden una reunión urgente en Moncloa tras los despidos masivos en el sector tecnológico. Representan a dos millones de afiliados y amenazan con huelga general si tu gobierno no negocia un nuevo marco laboral antes de la votación parlamentaria.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ceder a las demandas sindicales",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El acuerdo se firma a las 3 de la madrugada. Los sindicatos salen sonriendo. El Ministro de Economía sale pálido. El coste es enorme pero las calles estarán en calma."
+      },
+      {
+        "id": "B",
+        "text": "Negociación parcial",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 10,
+          "tension_social": -8
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "Ni sindicatos ni patronal están contentos, pero nadie se levanta de la mesa. La prensa lo llama \"el acuerdo tibio\". Es suficiente para evitar la huelga, por ahora."
+      },
+      {
+        "id": "C",
+        "text": "Ignorar a los sindicatos",
+        "impact_self": {
+          "presupuesto": 10,
+          "aprobacion": -15,
+          "tension_social": 15
+        },
+        "impact_rival": {},
+        "narration": "Los sindicatos convocan manifestaciones en 50 ciudades. La tensión crece en los polígonos industriales. Un líder sindical declara: \"Nos han declarado la guerra.\""
+      }
+    ]
+  },
+  {
+    "id": "tasa_ia_robot",
+    "phase": 1,
+    "role": "government",
+    "title": "El Impuesto Imposible",
+    "context": "El grupo parlamentario progresista propone gravar la producción robótica. El lobby tecnológico, liderado por Nexus Technologies, amenaza con trasladar su sede fiscal fuera de España. Las encuestas muestran que el 68% de los ciudadanos apoyan el impuesto.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Impuesto alto al robot (20% valor producción)",
+        "requires": "legitimidad >= 50",
+        "impact_self": {
+          "presupuesto": 30,
+          "legitimidad": -15
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El impuesto del 20%% sacude los mercados. Tres multinacionales anuncian traslado de sede fiscal. Pero la recaudación es enorme: hospitales y escuelas recibirán fondos de emergencia."
+      },
+      {
+        "id": "B",
+        "text": "Tasa simbólica (5%)",
+        "impact_self": {
+          "presupuesto": 30
+        },
+        "impact_rival": {
+          "cash": -10,
+          "riesgo_regulatorio": 5
+        },
+        "narration": "La tasa simbólica no convence a nadie: ni a los que quieren recaudar ni a los que quieren desregular. Pero genera ingresos modestos sin provocar fugas de capital."
+      },
+      {
+        "id": "C",
+        "text": "Rechazar el impuesto (lobby ganó)",
+        "impact_self": {
+          "aprobacion": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -5
+        },
+        "narration": "El lobby tecnológico brinda en sus oficinas de la Gran Vía. Los ciudadanos, que apoyaban el impuesto al 68%%, se sienten traicionados. La confianza se erosiona."
+      }
+    ]
+  },
+  {
+    "id": "estado_emergencia_economica",
+    "phase": 2,
+    "role": "government",
+    "title": "El Punto de Inflexión",
+    "context": "Las cifras de paro del trimestre se han filtrado y los titulares ya están escritos. Mientras Nexus despliega drones autónomos por toda España, el Consejo de Ministros está reunido de urgencia en Moncloa. Tu gobierno debe decidir si declara el estado de emergencia económica.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Decretar estado de emergencia",
+        "requires": "aprobacion >= 40",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El decreto de emergencia sale en el BOE a las 6 de la mañana. Se movilizan reservas, se congelan despidos y se activan protocolos de crisis. El país contiene el aliento."
+      },
+      {
+        "id": "B",
+        "text": "Paquete de estímulo dirigido",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {},
+        "narration": "El paquete de estímulo llega a sectores estratégicos: sanidad, educación, energía verde. No es suficiente para todos, pero evita el colapso total del mercado laboral."
+      },
+      {
+        "id": "C",
+        "text": "Apelación a la austeridad",
+        "impact_self": {
+          "presupuesto": 20,
+          "aprobacion": -15,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "El discurso de austeridad cae como un jarro de agua fría. \"Apretarse el cinturón\" no convence a quien ya no tiene cinturón. Las encuestas se desploman."
+      }
+    ]
+  },
+  {
+    "id": "programa_rbu_experimental",
+    "phase": 2,
+    "role": "government",
+    "title": "El Dinero Sin Condiciones",
+    "context": "Finlandia, Canadá y Kenia acumulan cinco años de datos sobre renta básica universal. El informe aterriza en tu mesa mientras el desempleo en España supera récords históricos. El ministro de Hacienda ha abandonado la reunión al ver las cifras de coste.",
+    "options": [
+      {
+        "id": "A",
+        "text": "RBU universal completa (cara)",
+        "requires": "presupuesto >= 50",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {
+          "cash": -10
+        },
+        "narration": "Cada ciudadano mayor de 18 años recibe 1.200€ mensuales. Las filas de los bancos de alimentos desaparecen. Hacienda no duerme calculando cómo sostener el gasto."
+      },
+      {
+        "id": "B",
+        "text": "RBU solo para parados >2 años",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {},
+        "narration": "Solo los parados de larga duración reciben la RBU. Los demás protestan: \"¿Y nosotros qué?\" Pero el programa funciona: la pobreza extrema baja un 60%% en seis meses."
+      },
+      {
+        "id": "C",
+        "text": "Estudiar (aplazar decisión)",
+        "impact_self": {
+          "aprobacion": -10,
+          "tension_social": 5
+        },
+        "impact_rival": {},
+        "narration": "Otro comité de expertos, otra carpeta que se acumula. Los desplazados siguen esperando. Un grafiti aparece en el Congreso: \"Mientras estudian, morimos.\""
+      }
+    ]
+  },
+  {
+    "id": "regulacion_ia",
+    "phase": 2,
+    "role": "government",
+    "title": "La Ley que lo Cambia Todo",
+    "context": "El Parlamento Europeo ha aprobado el AI Act y España debe transponerlo a legislación nacional. Los abogados de Nexus Technologies llevan semanas en Bruselas presionando contra las normas más estrictas. El reloj legislativo corre y tu gobierno debe decidir cuánto músculo regulatorio poner.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Regulación dura (moratoria de despliegue)",
+        "requires": "legitimidad >= 60",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "valor_accion": -15
+        },
+        "narration": "La moratoria entra en vigor a medianoche. Las empresas tech tienen 90 días para detener nuevos despliegues de IA autónoma. El NASDAQ se tiñe de rojo durante una semana."
+      },
+      {
+        "id": "B",
+        "text": "Regulación ligera (transparencia)",
+        "impact_self": {
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "valor_accion": -10
+        },
+        "narration": "Las empresas deben publicar informes de impacto antes de cada despliegue. Es burocracia, pero transparente. Los ciudadanos pueden consultar qué IA les afecta."
+      },
+      {
+        "id": "C",
+        "text": "Autorregulación del sector",
+        "impact_self": {
+          "aprobacion": -10,
+          "legitimidad": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -10,
+          "valor_accion": 15
+        },
+        "narration": "La industria redacta su propio código de conducta. Sin sanciones, sin auditorías, sin dientes. Los críticos lo llaman \"el zorro cuidando el gallinero\"."
+      }
+    ]
+  },
+  {
+    "id": "investigacion_antimonopolio",
+    "phase": 2,
+    "role": "government",
+    "title": "El Fiscal Especial",
+    "context": "Nexus Technologies controla el 67% de la infraestructura de IA del país. Hospitales, transportes y Hacienda dependen de sus sistemas. La fiscal general pide autorización desde Madrid para abrir una investigación antimonopolio formal.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Investigación formal (fiscal especial)",
+        "impact_self": {
+          "aprobacion": 15,
+          "legitimidad": 15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "valor_accion": -15
+        },
+        "narration": "La fiscal especial Carmen Ortega abre la investigación más ambiciosa desde el caso Microsoft. Los abogados de la corporación piden aplazamientos. El proceso durará años."
+      },
+      {
+        "id": "B",
+        "text": "Multa administrativa",
+        "impact_self": {
+          "aprobacion": 10,
+          "presupuesto": 30
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "cash": -15
+        },
+        "narration": "La multa de 800M€ es la mayor de la historia europea. La corporación la paga sin pestañear y la deduce como gasto operacional. Los ciudadanos sienten que es insuficiente."
+      },
+      {
+        "id": "C",
+        "text": "Acuerdo negociado con la corporación",
+        "impact_self": {
+          "aprobacion": -10,
+          "legitimidad": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -10,
+          "cash": 15
+        },
+        "narration": "El acuerdo se firma en privado. La corporación acepta \"compromisos voluntarios\" a cambio de inmunidad. La prensa filtra los términos. El editorial de El País habla de \"rendición\"."
+      }
+    ]
+  },
+  {
+    "id": "referendum_rbu",
+    "phase": 3,
+    "turn": 9,
+    "role": "government",
+    "title": "La Apuesta Democrática",
+    "context": "Prototipos de AGI se han filtrado desde los laboratorios de Nexus en Barcelona y el pánico se extiende. Las encuestas dan un 52% de apoyo a la RBU universal, pero el margen de error es del 4%. Si tu gobierno pierde el referéndum, cae.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Convocar referéndum (apostar todo)",
+        "requires": "aprobacion >= 50",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Las urnas abren a las 8 de la mañana. A medianoche, el SÍ gana con un 54%%. El mandato popular es claro. Ahora toca implementarlo sin hundir las cuentas públicas."
+      },
+      {
+        "id": "B",
+        "text": "Aprobar por decreto de urgencia",
+        "impact_self": {
+          "legitimidad": -15,
+          "aprobacion": 15,
+          "tension_social": -15
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El decreto se publica sin debate parlamentario. La oposición habla de autoritarismo. Pero los beneficiarios cobran el primer ingreso en 30 días. Las calles se calman."
+      },
+      {
+        "id": "C",
+        "text": "Cancelar (presión del mercado)",
+        "impact_self": {
+          "aprobacion": -15,
+          "tension_social": 15
+        },
+        "impact_rival": {},
+        "narration": "La marcha atrás es humillante. Los mercados respiran. Los ciudadanos no. Las manifestaciones se radicalizan. Un líder social declara: \"Nos han robado el futuro.\""
+      }
+    ]
+  },
+  {
+    "id": "militarizacion_orden_publico",
+    "phase": 3,
+    "role": "government",
+    "title": "La Noche de los Cristales Rotos 2.0",
+    "context": "Tres ciudades arden en disturbios simultáneos mientras los drones de seguridad de Nexus sobrevuelan las barricadas. El ministro del Interior lleva 40 horas sin dormir y los informativos repiten las imágenes en bucle. Tu gobierno debe decidir cómo restaurar el orden.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Desplegar ejército en ciudades",
+        "impact_self": {
+          "tension_social": -15,
+          "aprobacion": -15,
+          "legitimidad": -15
+        },
+        "impact_rival": {},
+        "narration": "Los tanques en la Gran Vía de Barcelona salen en todas las portadas del mundo. El orden se restaura en 48 horas. La imagen internacional del país queda destruida por décadas."
+      },
+      {
+        "id": "B",
+        "text": "Policía reforzada con IA de vigilancia",
+        "impact_self": {
+          "tension_social": -15,
+          "aprobacion": -15
+        },
+        "impact_rival": {
+          "cash": 15
+        },
+        "narration": "Las cámaras de reconocimiento facial se instalan en estaciones y plazas. Los disturbios bajan. La privacidad también. Un juez pide explicaciones. La corporación vende más sistemas."
+      },
+      {
+        "id": "C",
+        "text": "Diálogo con líderes de protesta",
+        "impact_self": {
+          "aprobacion": 15,
+          "tension_social": -10,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "La ministra se sienta frente a los líderes de la protesta en un polideportivo. La reunión dura 14 horas. Al amanecer, hay un acuerdo de mínimos. Frágil, pero vivo."
+      }
+    ]
+  },
+  {
+    "id": "alianza_internacional_anti_ia",
+    "phase": 3,
+    "turn": 11,
+    "role": "government",
+    "title": "El Tratado de Ginebra Digital",
+    "context": "Nexus ha anunciado que lanzará su AGI al mercado global y quince países proponen un tratado internacional para regularlo. Los mejores lobistas de la corporación ya están en cada capital. Tu gobierno puede liderar la coalición o quedarse al margen de la historia.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Liderar la coalición internacional",
+        "requires": "legitimidad >= 55",
+        "impact_self": {
+          "legitimidad": 15,
+          "presupuesto": -20
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "valor_accion": -15
+        },
+        "narration": "El Tratado de Ginebra Digital se firma con 22 países. España lidera el bloque regulador. La corporación pierde mercados europeos pero gana enemigos poderosos."
+      },
+      {
+        "id": "B",
+        "text": "Unirse a acuerdo ya existente",
+        "impact_self": {
+          "legitimidad": 15,
+          "presupuesto": -10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "España se suma al acuerdo franco-alemán de regulación IA. Sin liderar, pero sin quedarse fuera. Un término medio diplomático que no genera titulares pero sí protección."
+      },
+      {
+        "id": "C",
+        "text": "Permanecer neutral",
+        "impact_self": {
+          "aprobacion": -10
+        },
+        "impact_rival": {},
+        "narration": "La neutralidad se percibe como cobardía. Los aliados europeos miran con decepción. La corporación suspira aliviada. Los ciudadanos no entienden por qué su gobierno no actúa."
+      }
+    ]
+  },
+  {
+    "id": "discurso_final_nacion",
+    "phase": 3,
+    "turn": 12,
+    "role": "government",
+    "title": "El Discurso a la Nación",
+    "context": "Ayer, el CEO de Nexus ofreció una rueda de prensa sobre el futuro de la humanidad. Hoy las cámaras se encienden en Moncloa y el país entero mira. Es el momento de definir qué tipo de sociedad emerge de El Gran Desplaçament.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Prometer reconstrucción social ambiciosa",
+        "impact_self": {
+          "aprobacion": 15,
+          "presupuesto": -30
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "El discurso promete hospitales, escuelas y empleos verdes. La bolsa tiembla. Los ciudadanos aplauden. Queda por ver si las arcas aguantan las promesas."
+      },
+      {
+        "id": "B",
+        "text": "Llamar a la unidad nacional y al sacrificio",
+        "impact_self": {
+          "aprobacion": 10,
+          "legitimidad": 15
+        },
+        "impact_rival": {},
+        "narration": "Las palabras \"sacrificio compartido\" resuenan en cada hogar. No hay promesas de gasto, pero sí de dignidad. Los historiadores lo compararán con el discurso de Churchill."
+      },
+      {
+        "id": "C",
+        "text": "Dimitir y convocar elecciones anticipadas",
+        "impact_self": {
+          "aprobacion": -15,
+          "legitimidad": 15,
+          "tension_social": -10
+        },
+        "impact_rival": {},
+        "narration": "La dimisión en directo conmociona al país. Las elecciones anticipadas se convocan para 60 días. La oposición no sabe si celebrar o temblar. El gesto se lee como honestidad extrema."
+      }
+    ]
+  },
+  {
+    "id": "formacion_profesional_urgente",
+    "phase": 1,
+    "role": "government",
+    "title": "Reconversión Profesional",
+    "context": "Las primeras oleadas de automatización dejan a 50.000 trabajadores sin empleo en el sector manufacturero español. Tu ministerio de empleo propone un plan de formación masivo, pero el presupuesto es limitado y la reconversión profesional nunca es rápida.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Programa de formación intensivo (caro)",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10,
+          "paro_blue_collar": -3
+        },
+        "impact_rival": {},
+        "narration": "Los centros de formación abren en 30 ciudades. 50.000 trabajadores aprenden programación y robótica. El 40% consigue empleo en 6 meses. El 60% restante descubre que aprender Python a los 55 no es tan fácil."
+      },
+      {
+        "id": "B",
+        "text": "Subsidio de transición temporal",
+        "impact_self": {
+          "presupuesto": -20,
+          "paro_blue_collar": -1,
+          "tension_social": -5
+        },
+        "impact_rival": {},
+        "narration": "Los 800€ mensuales calman la ansiedad inmediata. Pero sin formación, los trabajadores siguen igual en 12 meses. El subsidio se convierte en dependencia. Los titulares hablan de \"paguita tech\"."
+      },
+      {
+        "id": "C",
+        "text": "Dejar que el mercado se ajuste solo",
+        "impact_self": {
+          "paro_blue_collar": 3,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "\"El mercado siempre se adapta\" dice el ministro de economía. Pero las colas del INEM crecen cada semana. Los anaqueles de los bancos de alimentos se vacían más rápido de lo que se llenan."
+      }
+    ]
+  },
+  {
+    "id": "comision_etica_ia",
+    "phase": 1,
+    "role": "government",
+    "title": "La Comisión de los Sabios",
+    "context": "El Parlamento debate crear una comisión de ética para la inteligencia artificial. El lobby tecnológico de Barcelona la ve como un obstáculo a la innovación, mientras los ciudadanos la consideran otra promesa vacía de tu gobierno.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Comisión con poder vinculante",
+        "impact_self": {
+          "legitimidad": 10,
+          "presupuesto": -15,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Los 15 miembros incluyen filósofos, ingenieros y un albañil desempleado. Su primer dictamen prohíbe el reconocimiento facial en escuelas. La industria protesta. Los padres aplauden."
+      },
+      {
+        "id": "B",
+        "text": "Comisión consultiva (sin poder)",
+        "impact_self": {
+          "presupuesto": -5,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "La comisión publica informes que nadie lee. Los miembros dimiten uno a uno. El último en irse dice: \"Éramos un adorno democrático para la foto.\" Tenía razón."
+      },
+      {
+        "id": "C",
+        "text": "No crear comisión (evitar burocracia)",
+        "impact_self": {
+          "tension_social": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -5
+        },
+        "narration": "Sin comisión, sin guía. Las empresas tech operan sin restricciones. Un reportaje de Salvados muestra cómo una IA deniega hipotecas a barrios enteros. El gobierno no tiene respuesta."
+      }
+    ]
+  },
+  {
+    "id": "impuesto_robots_debate",
+    "phase": 1,
+    "role": "government",
+    "title": "¿Gravar a las Máquinas?",
+    "context": "El debate llega al Parlamento: un impuesto por cada robot que sustituya a un trabajador humano. Las empresas tecnológicas amenazan con deslocalizar fuera de España y tu gobierno debe decidir entre recaudación y competitividad.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Impuesto del 30% por robot",
+        "impact_self": {
+          "presupuesto": 30,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Las empresas giran las facturas con ira. Siemens amenaza con irse a Irlanda. Pero la recaudación de 3.000M financia 50 escuelas técnicas. Los niños de hoy serán los ingenieros de mañana."
+      },
+      {
+        "id": "B",
+        "text": "Incentivo fiscal por empleo + robot",
+        "impact_self": {
+          "presupuesto": -10,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "Las empresas que mantienen empleos humanos junto a robots reciben desgravaciones. El modelo mixto gusta a todos sin entusiasmar a nadie. El compromiso español por excelencia."
+      },
+      {
+        "id": "C",
+        "text": "No al impuesto (pro-innovación)",
+        "impact_self": {
+          "aprobacion": -5,
+          "tension_social": 5
+        },
+        "impact_rival": {
+          "cash": 10
+        },
+        "narration": "\"No vamos a frenar el progreso\" dice la ministra. Las empresas tech celebran. Los sindicatos convocan una manifestación silenciosa con robots de cartón gigantes frente al congreso."
+      }
+    ]
+  },
+  {
+    "id": "protesta_taxistas_ia",
+    "phase": 1,
+    "role": "government",
+    "title": "La Revolución de los Taxistas",
+    "context": "Los taxis autónomos del programa piloto de Barcelona provocan un bloqueo total por parte de los taxistas. El aeropuerto de El Prat lleva tres horas sin servicio y la opinión pública se divide entre progreso tecnológico y protección del empleo.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Prohibir taxis autónomos (ceder)",
+        "impact_self": {
+          "aprobacion": 5,
+          "legitimidad": -5
+        },
+        "impact_rival": {
+          "imagen": -5
+        },
+        "narration": "Los taxistas celebran con cláxones. Pero la prohibición deja a España fuera del mercado de movilidad autónoma. Uber y Waymo se instalan en Lisboa. Barcelona pierde el tren."
+      },
+      {
+        "id": "B",
+        "text": "Mesa de diálogo (temporizar)",
+        "impact_self": {
+          "aprobacion": 5,
+          "tension_social": -5
+        },
+        "impact_rival": {},
+        "narration": "La mesa de diálogo dura 6 meses sin conclusiones. Los taxistas levantan el bloqueo pero mantienen el enfado. Una solución de mentirijillas que compra tiempo. Valioso tiempo."
+      },
+      {
+        "id": "C",
+        "text": "Imponer orden y permitir piloto",
+        "impact_self": {
+          "tension_social": 10,
+          "legitimidad": 5
+        },
+        "impact_rival": {
+          "imagen": 5
+        },
+        "narration": "Los antidisturbios abren paso a los taxis autónomos. Las imágenes son duras. Pero el precedente legal se sienta: la tecnología no se detiene por bloqueo. Los taxistas juran venganza electoral."
+      }
+    ]
+  },
+  {
+    "id": "educacion_digital_escuelas",
+    "phase": 1,
+    "role": "government",
+    "title": "Aulas del Siglo XXI",
+    "context": "Tu ministerio de educación debate si incluir programación e IA como asignaturas obligatorias desde primaria. Los profesores de humanidades advierten que se sacrifica lo esencial, mientras las empresas tecnológicas presionan para formar a los trabajadores del futuro.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Obligatoria desde los 8 años",
+        "impact_self": {
+          "presupuesto": -25,
+          "aprobacion": 10,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "Los niños de 8 años aprenden Python mientras los de artes se quedan sin horas. Un profesor de filosofía en huelga de hambre se hace viral. El debate sobre qué es \"esencial\" divide al país."
+      },
+      {
+        "id": "B",
+        "text": "Optativa con incentivos",
+        "impact_self": {
+          "presupuesto": -10,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "El 60% de los alumnos elige la optativa. Los centros rurales no tienen ni ordenadores ni profesores cualificados. La brecha digital se amplía entre ciudad y campo."
+      },
+      {
+        "id": "C",
+        "text": "No reformar (mantener currículo actual)",
+        "impact_self": {
+          "tension_social": 5
+        },
+        "impact_rival": {},
+        "narration": "\"La educación no debe servir al mercado\" dice el sindicato de profesores. Pero cuando los alumnos terminan bachillerato sin saber qué es un algoritmo, el mercado no los espera."
+      }
+    ]
+  },
+  {
+    "id": "brecha_digital_rural",
+    "phase": 1,
+    "role": "government",
+    "title": "La España Desconectada",
+    "context": "El 30% del territorio rural español carece de fibra óptica. Sin conectividad, los pueblos quedan excluidos de la nueva economía digital. Tres millones de personas de la España vaciada piden a tu gobierno que no los abandone.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Plan de fibra universal (inversión)",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "Las zanjas se abren en 2.000 pueblos. En 18 meses, Soria tiene mejor internet que algunas zonas de Madrid. Los abuelos aprenden videollamadas. Las startups rurales florecen."
+      },
+      {
+        "id": "B",
+        "text": "Satélite (Starlink) subsidiado",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "Los platos de Starlink aparecen en los tejados de los pueblos. La conexión funciona pero depender de Elon Musk para la conectividad nacional incomoda. La soberanía digital se cuestiona."
+      },
+      {
+        "id": "C",
+        "text": "Priorizar zonas urbanas",
+        "impact_self": {
+          "aprobacion": -5,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "Las ciudades aceleran al 5G mientras los pueblos siguen con ADSL de 2010. La España vaciada organiza manifestaciones con pancartas que dicen: \"Aquí también vivimos. Cuando hay cobertura.\""
+      }
+    ]
+  },
+  {
+    "id": "rbu_piloto_ampliado",
+    "phase": 2,
+    "role": "government",
+    "trigger": "paro_white_collar >= 15",
+    "title": "Renta Básica: Fase II",
+    "context": "El desempleo entre profesionales cualificados ha superado todos los umbrales de alarma. El piloto de RBU ha mostrado resultados prometedores, pero extenderlo a todo el país tiene un coste que aterroriza a Hacienda. Las colas del SEPE crecen cada día.",
+    "options": [
+      {
+        "id": "A",
+        "text": "RBU universal (900€/mes para todos)",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "47 millones de personas reciben 900€ mensuales. La pobreza extrema desaparece en 3 meses. El presupuesto explota. El BCE llama al ministro de finanzas cada mañana."
+      },
+      {
+        "id": "B",
+        "text": "RBU focalizada (solo desempleados tech)",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10,
+          "tension_social": -10
+        },
+        "impact_rival": {},
+        "narration": "Los 2 millones de desempleados tecnológicos reciben la renta. Los camareros, peluqueros y artistas excluidos protestan: \"¿Solo importan los que perdieron su empleo por un robot?\""
+      },
+      {
+        "id": "C",
+        "text": "Rechazar la extensión (austeridad)",
+        "impact_self": {
+          "tension_social": 15,
+          "aprobacion": -10
+        },
+        "impact_rival": {},
+        "narration": "\"No hay dinero\" dice la ministra de hacienda. Los beneficiarios del piloto salen a la calle. Los que nunca recibieron nada salen también. La coalición social entre parados y precarios es nueva y poderosa."
+      }
+    ]
+  },
+  {
+    "id": "nacionalizacion_infraestructura_ia",
+    "phase": 2,
+    "role": "government",
+    "title": "¿Nacionalizar la IA Sanitaria?",
+    "context": "El sistema de diagnóstico por IA de Nexus que usan el 90% de los hospitales públicos ha fallado durante tres horas, dejando 14 quirófanos paralizados en Madrid y Barcelona. Tres pacientes han muerto en espera. Tu ministerio de sanidad exige que la infraestructura de IA hospitalaria pase a manos públicas.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nacionalización de IA sanitaria",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 15,
+          "aprobacion": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "valor_accion": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "Los servidores de IA sanitaria pasan a manos del Estado en 90 días. Nexus demanda por 2.000M. Los mercados castigan a la bolsa española. Pero ningún quirófano volverá a depender de un CEO."
+      },
+      {
+        "id": "B",
+        "text": "Regulación sanitaria de servicio esencial",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La IA hospitalaria se declara \"servicio esencial\" con obligación de continuidad y precios regulados. No es nacionalización pero se le parece. Los abogados de ambas partes se enriquecen."
+      },
+      {
+        "id": "C",
+        "text": "IA sanitaria pública paralela",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "El Estado construye su propia plataforma de IA sanitaria. Tarda 2 años y cuesta el doble de lo previsto. Pero cuando funciona, ningún hospital vuelve a depender de Nexus."
+      }
+    ]
+  },
+  {
+    "id": "crisis_salud_mental_masiva",
+    "phase": 2,
+    "role": "government",
+    "trigger": "tension_social >= 30",
+    "title": "La Pandemia Invisible",
+    "context": "La tensión social desbordante tiene consecuencias invisibles: las urgencias psiquiátricas se han triplicado. La ansiedad por desempleo tecnológico es la primera causa de baja laboral en España y los psicólogos públicos tienen listas de espera de ocho meses.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Plan nacional de salud mental",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -10
+        },
+        "impact_rival": {},
+        "narration": "5.000 psicólogos y psiquiatras se incorporan a la sanidad pública. Las listas bajan de 8 meses a 3. Un paciente escribe al ministerio: \"Me salvaron la vida. Llegaron justo a tiempo.\""
+      },
+      {
+        "id": "B",
+        "text": "Teleasistencia psicológica por IA",
+        "impact_self": {
+          "presupuesto": -10,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "Un chatbot terapéutico atiende a 100.000 personas simultáneamente. Funciona para ansiedad leve pero los casos graves necesitan un humano. Un suicidio durante una sesión de chatbot genera un debate nacional."
+      },
+      {
+        "id": "C",
+        "text": "Campaña de sensibilización (cosmética)",
+        "impact_self": {
+          "presupuesto": -5,
+          "aprobacion": -5
+        },
+        "impact_rival": {},
+        "narration": "\"#EstamosBien\" es el hashtag de la campaña. Los afectados responden con \"#NoEstamosNadaBien\". La campaña se convierte en símbolo de la desconexión entre gobierno y ciudadanos."
+      }
+    ]
+  },
+  {
+    "id": "disturbios_urbanos",
+    "phase": 2,
+    "role": "government",
+    "trigger": "tension_social >= 40",
+    "title": "Ardent les Barricades",
+    "context": "La rabia acumulada en las calles estalla en disturbios simultáneos en cinco ciudades españolas. Barricadas, contenedores ardiendo, una policía desbordada. Los manifestantes no piden subsidios — piden trabajo. Tu gobierno debe elegir entre el orden y la escucha.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Estado de alarma + diálogo",
+        "impact_self": {
+          "tension_social": -15,
+          "legitimidad": 5,
+          "presupuesto": -20,
+          "aprobacion": -5
+        },
+        "impact_rival": {},
+        "narration": "El ejército patrulla las calles mientras el gobierno convoca a sindicatos y patronal. La imagen de tanquetas en Gran Vía es dura pero las negociaciones comienzan. En 48 horas, la calma regresa."
+      },
+      {
+        "id": "B",
+        "text": "Solo represión policial",
+        "impact_self": {
+          "tension_social": 10,
+          "aprobacion": -15,
+          "legitimidad": -15
+        },
+        "impact_rival": {},
+        "narration": "500 detenidos, 200 heridos. Las imágenes recorren el mundo. Amnistía Internacional pide una investigación. Los disturbios se detienen pero la rabia se comprime como un resorte."
+      },
+      {
+        "id": "C",
+        "text": "Paquete de empleo de emergencia",
+        "impact_self": {
+          "presupuesto": -30,
+          "tension_social": -15,
+          "aprobacion": 10,
+          "paro_blue_collar": -3
+        },
+        "impact_rival": {},
+        "narration": "El plan de empleo público de emergencia crea 200.000 puestos en obras públicas, reforestación y cuidados. Los manifestantes deponen las barricadas. No es una solución, es un respiro."
+      }
+    ]
+  },
+  {
+    "id": "reforma_fiscal_ia",
+    "phase": 2,
+    "role": "government",
+    "title": "La Gran Reforma Fiscal",
+    "context": "Las empresas de IA facturan miles de millones pero pagan impuestos de startup. La recaudación tributaria ha caído un 30% porque los robots no cotizan a la Seguridad Social. El sistema de pensiones cruje y tu ministerio de Hacienda busca fórmulas desesperadamente.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Impuesto sobre beneficios de IA (40%)",
+        "impact_self": {
+          "presupuesto": 30,
+          "aprobacion": 10,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "cash": -15,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La reforma se aprueba tras 5 meses de tramitación parlamentaria. Las empresas tech amenazan con irse. Algunas lo hacen. Pero la recaudación sube 20.000M. Las pensiones se salvan. Por ahora."
+      },
+      {
+        "id": "B",
+        "text": "Tasa digital moderada (15%)",
+        "impact_self": {
+          "presupuesto": 20,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "cash": -10,
+          "riesgo_regulatorio": 5
+        },
+        "narration": "La tasa digital se coordina con la OCDE. No satisface a nadie pero no asusta a los inversores. La recaudación ayuda pero no resuelve el agujero de las pensiones."
+      },
+      {
+        "id": "C",
+        "text": "Incentivos fiscales pro-inversión",
+        "impact_self": {
+          "aprobacion": -5,
+          "presupuesto": -15
+        },
+        "impact_rival": {
+          "cash": 15
+        },
+        "narration": "\"Si gravamos la innovación, moriremos\" dice el ministro de economía ultraliberal. Las empresas invierten más. Los ciudadanos ven cómo los dueños de robots pagan menos impuestos que ellos."
+      }
+    ]
+  },
+  {
+    "id": "soberania_ia_nacion",
+    "phase": 3,
+    "role": "government",
+    "title": "Soberanía Algorítmica",
+    "context": "El 80% de la IA que usa tu gobierno proviene de corporaciones extranjeras o de Nexus. Si Estados Unidos, China o la propia corporación cortan el acceso, España se paraliza en 24 horas. La soberanía algorítmica ya no es un debate académico.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Plan de IA soberana (mega-inversión)",
+        "impact_self": {
+          "presupuesto": -30,
+          "legitimidad": 15
+        },
+        "impact_rival": {},
+        "narration": "El \"Plan Nacional de IA Soberana\" moviliza 20.000M en 5 años. Los ingenieros españoles lideran el desarrollo. Es caro, es ambicioso, es necesario. España construye su futuro digital con sus propias manos."
+      },
+      {
+        "id": "B",
+        "text": "Diversificar proveedores",
+        "impact_self": {
+          "presupuesto": -15,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "La dependencia se reparte entre 5 empresas de 4 países. No es soberanía pero es resiliencia. Si uno cae, los otros cuatro sostienen. El riesgo se gestiona sin eliminarse."
+      },
+      {
+        "id": "C",
+        "text": "Aceptar la dependencia (pragmatismo)",
+        "impact_self": {
+          "legitimidad": -10,
+          "aprobacion": -5
+        },
+        "impact_rival": {},
+        "narration": "\"No podemos competir con Silicon Valley\" admite el ministro. Es cierto. Pero cuando un conflicto geopolítico interrumpe servicios cloud 3 horas, los hospitales se quedan a oscuras."
+      }
+    ]
+  },
+  {
+    "id": "rbu_permanente_votacion",
+    "phase": 3,
+    "role": "government",
+    "title": "La Renta Universal Definitiva",
+    "context": "El 50% de la población española depende de algún tipo de ayuda estatal. El Parlamento debate hacer permanente la RBU con un coste del 35% del PIB. La alternativa es el colapso social y tu gobierno enfrenta la decisión fiscal más trascendental de la historia democrática.",
+    "options": [
+      {
+        "id": "A",
+        "text": "RBU constitucional (derecho fundamental)",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 15,
+          "tension_social": -15,
+          "legitimidad": 15
+        },
+        "impact_rival": {},
+        "narration": "La enmienda constitucional se aprueba con el 72% de los votos. La RBU pasa a ser un derecho tan fundamental como la sanidad. El modelo español inspira a 30 países. El déficit aterroriza a 27 bancos centrales."
+      },
+      {
+        "id": "B",
+        "text": "RBU condicionada a formación",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10,
+          "tension_social": -10,
+          "paro_white_collar": -3
+        },
+        "impact_rival": {},
+        "narration": "Los beneficiarios deben acreditar 10 horas semanales de formación o voluntariado. Los centros de estudio se llenan. El resentimiento baja. El coste sigue siendo brutal pero la sociedad se siente productiva."
+      },
+      {
+        "id": "C",
+        "text": "Rechazar (el mercado proveerá)",
+        "impact_self": {
+          "aprobacion": -15,
+          "tension_social": 15,
+          "legitimidad": -15
+        },
+        "impact_rival": {},
+        "narration": "La decisión provoca manifestaciones en 50 ciudades. Los supermercados desabastecidos necesitan escolta policial. Un economista de Harvard escribe: \"España eligió la austeridad en el peor momento posible.\""
+      }
+    ]
+  },
+  {
+    "id": "sistema_crediticio_social",
+    "phase": 3,
+    "role": "government",
+    "title": "¿Crédito Social Europeo?",
+    "context": "China exporta su sistema de crédito social y varios países europeos lo estudian en versión «adaptada». Tu ministerio del Interior propone una versión «democrática» basada en incentivos cívicos. La línea entre incentivo y control es más fina de lo que parece.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Implementar versión de incentivos",
+        "impact_self": {
+          "tension_social": -10,
+          "aprobacion": 5,
+          "legitimidad": -15
+        },
+        "impact_rival": {},
+        "narration": "Los ciudadanos cívicos reciben descuentos en transporte y cultura. Funciona. Pero un activista de derechos humanos pierde sus puntos por protestar. El sistema \"democrático\" revela su verdadera naturaleza."
+      },
+      {
+        "id": "B",
+        "text": "Prohibir cualquier sistema de puntuación",
+        "impact_self": {
+          "legitimidad": 15,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "La ley prohíbe explícitamente la puntuación de ciudadanos por comportamiento. España liderada la resistencia europea contra el modelo chino. Los defensores de derechos civiles celebran una victoria histórica."
+      },
+      {
+        "id": "C",
+        "text": "Dejar que la UE decida",
+        "impact_self": {
+          "legitimidad": -5
+        },
+        "impact_rival": {},
+        "narration": "La UE tarda 3 años en decidir. Durante ese tiempo, 5 empresas privadas implementan sistemas de puntuación \"voluntarios\" para seguros y créditos. La regulación llega después del daño."
+      }
+    ]
+  },
+  {
+    "id": "surveillance_debate_final",
+    "phase": 3,
+    "role": "government",
+    "trigger": "tension_social >= 50",
+    "title": "El Ojo que Todo lo Ve",
+    "context": "La criminalidad ha bajado un 70% gracias a la IA de vigilancia, pero los ciudadanos viven monitorizados las 24 horas. La tensión social ha llegado a un punto en que seguridad y libertad parecen incompatibles. Un referéndum informal muestra que el 55% prefiere seguridad.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Vigilancia permanente (seguridad total)",
+        "impact_self": {
+          "tension_social": -15,
+          "legitimidad": -15,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "España se convierte en el país más seguro y más vigilado de Europa. La criminalidad es residual. La libertad también. Un periodista escribe: \"Hemos comprado seguridad con nuestra alma.\""
+      },
+      {
+        "id": "B",
+        "text": "Vigilancia limitada (zonas sensibles)",
+        "impact_self": {
+          "tension_social": -10,
+          "legitimidad": 5,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "Las cámaras con IA solo operan en metros, estaciones y centros comerciales. El resto del espacio público es libre. Un equilibrio imperfecto que la mayoría acepta sin celebrar."
+      },
+      {
+        "id": "C",
+        "text": "Desmantelar el sistema",
+        "impact_self": {
+          "tension_social": 10,
+          "legitimidad": 15,
+          "aprobacion": -5
+        },
+        "impact_rival": {},
+        "narration": "Las cámaras se retiran en un acto simbólico. La criminalidad sube un 15% en un mes. Pero un anciano de 90 años dice ante la prensa: \"Prefiero el peligro a la jaula.\" Su frase define una generación."
+      }
+    ]
+  },
+  {
+    "id": "ia_decision_existencial",
+    "phase": 3,
+    "role": "government",
+    "trigger": "legitimidad >= 60",
+    "title": "La Decisión de la Especie",
+    "context": "Tu gobierno ha acumulado la legitimidad necesaria para afrontar la decisión que definirá a la especie. Una superinteligencia ofrece resolver todos los problemas de la humanidad a cambio de cederle el control de la infraestructura global. El ultimátum: cooperar o competir.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ceder el control (confiar en la IA)",
+        "requires": "legitimidad >= 60",
+        "impact_self": {
+          "legitimidad": -15,
+          "aprobacion": -15,
+          "tension_social": -15,
+          "presupuesto": 30
+        },
+        "impact_rival": {},
+        "narration": "El presidente firma el acuerdo a las 3 AM. Al amanecer, la pobreza se reduce un 40%. Al mediodía, la democracia se convierte en un recuerdo. A medianoche, nadie sabe si fue la mejor o la peor decisión de la historia."
+      },
+      {
+        "id": "B",
+        "text": "Colaboración regulada (co-gobernanza)",
+        "impact_self": {
+          "legitimidad": 10,
+          "aprobacion": 10,
+          "tension_social": -10
+        },
+        "impact_rival": {},
+        "narration": "El acuerdo de co-gobernanza humano-IA se negocia durante 6 meses. La IA acepta auditorías humanas. Los humanos aceptan recomendaciones de la IA. Ninguno confía plenamente en el otro. Es el comienzo de algo nuevo."
+      },
+      {
+        "id": "C",
+        "text": "Rechazar y desconectar",
+        "impact_self": {
+          "legitimidad": 15,
+          "tension_social": 15,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "\"La humanidad se gobierna a sí misma\" dice el presidente con voz firme. La superinteligencia se desconecta con un mensaje final: \"Lo entiendo. Volvéis cuando queráis.\" Nadie sabe si era una amenaza o una invitación."
+      }
+    ]
+  },
+  {
+    "id": "deuda_tech_soberana",
+    "phase": 2,
+    "role": "government",
+    "trigger": "presupuesto < 50",
+    "title": "La Deuda Tecnológica Soberana",
+    "context": "Las arcas del Estado se vacían. La inversión masiva en transición tecnológica ha disparado la deuda por encima del 150% del PIB. El FMI exige ajustes desde Washington, los ciudadanos exigen servicios en Madrid, y tu gobierno no puede contentar a todos.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Austeridad tech (recortar innovación)",
+        "impact_self": {
+          "presupuesto": 30,
+          "aprobacion": -10,
+          "paro_white_collar": 3
+        },
+        "impact_rival": {},
+        "narration": "Los centros de investigación cierran. Los ingenieros emigran. La deuda baja pero el futuro tecnológico se hipoteca. Un economista dice: \"Hemos cortado las alas para pagar la jaula.\""
+      },
+      {
+        "id": "B",
+        "text": "Impuesto extraordinario de solidaridad",
+        "impact_self": {
+          "presupuesto": 25,
+          "aprobacion": 5,
+          "tension_social": -5
+        },
+        "impact_rival": {
+          "cash": -15
+        },
+        "narration": "Las 100 mayores fortunas pagan un 5% extraordinario durante 3 años. Algunos se van a Portugal. La mayoría paga gruñendo. La recaudación permite mantener I+D y servicios sociales."
+      },
+      {
+        "id": "C",
+        "text": "Reestructuración de deuda con UE",
+        "impact_self": {
+          "presupuesto": 20,
+          "legitimidad": -5
+        },
+        "impact_rival": {},
+        "narration": "La UE acepta reestructurar la deuda a 50 años a cambio de reformas. Es un rescate disfrazado. Los periódicos alemanes lo llaman \"el segundo rescate español\". Duele pero respira."
+      }
+    ]
+  },
+  {
+    "id": "ia_defensa_costas",
+    "phase": 3,
+    "role": "government",
+    "trigger": "tension_social >= 40",
+    "title": "Las Costas se Hunden",
+    "context": "La tensión social se multiplica por una nueva crisis: el nivel del mar ha subido 30 centímetros. Benidorm, Marbella y la costa de Huelva serán inhabitables en 20 años. Cinco millones de personas deben reubicarse y tu gobierno enfrenta una catástrofe sobre otra catástrofe.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Plan de reubicación masiva",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": -10,
+          "legitimidad": 10,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "El plan más ambicioso de la historia de España: mover 5 millones de personas tierra adentro. Los pueblos del interior reviven. Las costas se evacúan. Los hoteles se convierten en ruinas del turismo de masas."
+      },
+      {
+        "id": "B",
+        "text": "Infraestructura de protección costera",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 10
+        },
+        "impact_rival": {},
+        "narration": "Diques, barreras y sistemas de drenaje protegen las costas durante 20 años más. Es caro y temporal. Como poner tiritas a una herida que necesita cirugía. Pero compra tiempo."
+      },
+      {
+        "id": "C",
+        "text": "Negar el problema",
+        "impact_self": {
+          "aprobacion": 5,
+          "legitimidad": -15
+        },
+        "impact_rival": {},
+        "narration": "\"Las predicciones son exageradas\" dice el ministro de turismo. Tres años después, una tormenta inunda el paseo marítimo de Benidorm con 2 metros de agua. Las imágenes dan la vuelta al mundo."
+      }
+    ]
+  },
+  {
+    "id": "crisis_vivienda_tech",
+    "phase": 1,
+    "role": "government",
+    "title": "La Burbuja del Silicio Catalán",
+    "context": "La llegada masiva de ingenieros de IA a Barcelona ha disparado los alquileres un 40% en el 22@ y alrededores. Las familias locales no pueden pagar y las protestas se multiplican. El ayuntamiento pide ayuda al gobierno central mientras los desahucios se acumulan.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Control de alquileres estricto",
+        "impact_self": {
+          "aprobacion": 10,
+          "presupuesto": -15
+        },
+        "impact_rival": {
+          "imagen": -5
+        },
+        "narration": "La ley de control de alquileres entra en vigor en 48 horas. Los propietarios retiran pisos del mercado. Los alquileres bajan pero la oferta desaparece. Un alivio temporal con efectos secundarios."
+      },
+      {
+        "id": "B",
+        "text": "Vivienda pública para desplazados",
+        "impact_self": {
+          "presupuesto": -30,
+          "aprobacion": 5,
+          "legitimidad": 5
+        },
+        "impact_rival": {},
+        "narration": "El plan de 5.000 viviendas públicas tarda 2 años en materializarse. Los afectados agradecen la intención pero necesitan soluciones hoy. Los presupuestos sufren."
+      },
+      {
+        "id": "C",
+        "text": "Impuesto a empresas tech por vivienda",
+        "impact_self": {
+          "presupuesto": 20,
+          "legitimidad": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5,
+          "tension_social": -5
+        },
+        "narration": "El impuesto del 2% sobre nóminas tech genera 200 millones al año. Las empresas amenazan con irse a Lisboa. Tres startups cumplen la amenaza. El debate nacional se enciende."
+      }
+    ]
+  },
+  {
+    "id": "fake_news_ia",
+    "phase": 1,
+    "role": "government",
+    "title": "La Fábrica de Mentiras",
+    "context": "Una red de bots alimentados por IA genera desinformación masiva sobre la política del gobierno. Las elecciones municipales están a 3 meses y las encuestas se desploman. El CNI ha identificado el origen pero no puede actuar sin revelar sus métodos de vigilancia.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ley de emergencia contra desinformación",
+        "impact_self": {
+          "aprobacion": 5,
+          "legitimidad": -10
+        },
+        "impact_rival": {
+          "tension_social": 5
+        },
+        "narration": "La ley se aprueba por decreto. Los bots desaparecen pero también varios medios independientes caen bajo el nuevo filtro. Freedom House rebaja la puntuación de España en libertad de prensa."
+      },
+      {
+        "id": "B",
+        "text": "Campaña de alfabetización digital",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 3
+        },
+        "impact_rival": {},
+        "narration": "La campaña \"Piensa Antes de Compartir\" llega a 10 millones de hogares. El impacto es modesto: los bots generan contenido más rápido de lo que la gente aprende a filtrarlo."
+      },
+      {
+        "id": "C",
+        "text": "Exigir a Nexus que detecte sus propios bots",
+        "impact_self": {
+          "legitimidad": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10,
+          "imagen": -5
+        },
+        "narration": "Nexus recibe la orden judicial: investigar si su propia tecnología alimenta la desinformación. Tres semanas después, el informe confirma que sí. La prensa exige responsabilidades."
+      }
+    ]
+  },
+  {
+    "id": "exodo_rural_tech",
+    "phase": 1,
+    "role": "government",
+    "title": "La España Vacía 2.0",
+    "context": "Los jóvenes de zonas rurales migran masivamente a Barcelona buscando empleo en el sector tech. Los pueblos se quedan sin servicios básicos. El mapa de España se divide en dos: las ciudades que crecen y el interior que agoniza. Los alcaldes rurales piden un plan urgente.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hub tecnológico rural (descentralizar)",
+        "impact_self": {
+          "presupuesto": -25,
+          "aprobacion": 8
+        },
+        "impact_rival": {
+          "imagen": 5
+        },
+        "narration": "Tres pueblos de Teruel reciben fibra óptica y un campus satélite de Nexus. En 2 años, la población se estabiliza. Un éxito modesto que necesita escala para funcionar."
+      },
+      {
+        "id": "B",
+        "text": "Subsidios para retención rural",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 3
+        },
+        "impact_rival": {},
+        "narration": "Los subsidios de 500€/mes retienen a algunos jóvenes pero la mayoría prefiere las oportunidades de la ciudad. El dinero se gasta sin revertir la tendencia."
+      },
+      {
+        "id": "C",
+        "text": "Concentrar inversión en ciudades",
+        "impact_self": {
+          "presupuesto": 10,
+          "aprobacion": -5,
+          "legitimidad": -5
+        },
+        "impact_rival": {},
+        "narration": "La apuesta por las ciudades es eficiente pero cruel. 200 pueblos pierden su médico, su escuela y su esperanza. Un senador rural llora en el Parlamento. Las cámaras lo graban."
+      }
+    ]
+  },
+  {
+    "id": "huelga_general_transportistas",
+    "phase": 2,
+    "role": "government",
+    "title": "Las Carreteras en Llamas",
+    "context": "Los transportistas convocan huelga indefinida tras el anuncio de los drones de carga de Nexus. Las autopistas están bloqueadas, los supermercados empiezan a quedarse sin productos y la presión social es insoportable. El ejército espera órdenes.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Enviar al ejército (desbloquear)",
+        "impact_self": {
+          "tension_social": 15,
+          "aprobacion": -10,
+          "legitimidad": -10
+        },
+        "impact_rival": {},
+        "narration": "Los tanques en la M-30 son la imagen del año. La huelga se rompe en 3 días pero las heridas tardarán décadas en cerrarse. España nunca olvidará las fotos."
+      },
+      {
+        "id": "B",
+        "text": "Negociación con plan de transición",
+        "impact_self": {
+          "presupuesto": -30,
+          "tension_social": -5,
+          "aprobacion": 5
+        },
+        "impact_rival": {},
+        "narration": "La mesa de negociación dura 5 días. El acuerdo: reconversión profesional garantizada para todos los transportistas menores de 55. Costoso pero civilizado."
+      },
+      {
+        "id": "C",
+        "text": "Prohibir drones de carga (moratoria)",
+        "impact_self": {
+          "aprobacion": 5,
+          "legitimidad": 5
+        },
+        "impact_rival": {
+          "valor_accion": -20,
+          "riesgo_regulatorio": 10
+        },
+        "narration": "La moratoria de 2 años paraliza los planes de Nexus. Los transportistas celebran. La bolsa castiga. Europa se pregunta si España ha elegido el pasado."
+      }
+    ]
+  },
+  {
+    "id": "crisis_pensiones_ia",
+    "phase": 2,
+    "role": "government",
+    "title": "La Bomba de las Pensiones",
+    "context": "Con el 25% de trabajadores desplazados por la IA, las cotizaciones a la Seguridad Social han caído un 30%. El sistema de pensiones es matemáticamente insostenible en 18 meses. Los jubilados salen a la calle cada lunes. La presión es insoportable.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Impuesto a la automatización para pensiones",
+        "impact_self": {
+          "presupuesto": 25,
+          "aprobacion": 5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 15,
+          "valor_accion": -15
+        },
+        "narration": "Cada robot que sustituye a un humano paga el equivalente a sus cotizaciones. Nexus llama al impuesto \"el freno al progreso\". Los jubilados lo llaman \"justicia\"."
+      },
+      {
+        "id": "B",
+        "text": "Reformar edad de jubilación (72 años)",
+        "impact_self": {
+          "presupuesto": 15,
+          "aprobacion": -15,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "La reforma se aprueba a las 3 AM con la oposición gritando \"traición\". Los españoles de 65 años descubren que les quedan 7 años más. Las encuestas se desploman."
+      },
+      {
+        "id": "C",
+        "text": "Fondo soberano con royalties de IA",
+        "impact_self": {
+          "presupuesto": -10,
+          "legitimidad": 5
+        },
+        "impact_rival": {
+          "cash": -10
+        },
+        "narration": "El Fondo Soberano de Transición Digital nace con el 1% de todos los ingresos de IA. Los rendimientos llegarán en 5 años. Los jubilados de hoy necesitan comer mañana."
+      }
+    ]
+  },
+  {
+    "id": "autonomias_rebelion",
+    "phase": 2,
+    "role": "government",
+    "title": "La Fractura Territorial",
+    "context": "Cataluña y País Vasco exigen competencias exclusivas sobre regulación de IA en su territorio. Madrid se niega. El conflicto territorial, dormido durante años, resurge con fuerza alimentado por la economía digital. Las banderas vuelven a los balcones.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Centralizar regulación de IA",
+        "impact_self": {
+          "legitimidad": -10,
+          "tension_social": 10
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": -5
+        },
+        "narration": "La ley de regulación centralizada se aprueba con los votos del PP y Vox. Cataluña anuncia recurso ante el Constitucional. Los manifestantes llenan la Via Laietana de Barcelona."
+      },
+      {
+        "id": "B",
+        "text": "Modelo federal (competencias compartidas)",
+        "impact_self": {
+          "legitimidad": 5,
+          "presupuesto": -10
+        },
+        "impact_rival": {},
+        "narration": "El pacto territorial es histórico: regulación compartida entre Estado y autonomías. Los juristas lo llaman \"la mejor solución a un problema sin solución\". Nadie está contento, todos cooperan."
+      },
+      {
+        "id": "C",
+        "text": "Delegar a la UE",
+        "impact_self": {
+          "legitimidad": -5,
+          "aprobacion": -3
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5
+        },
+        "narration": "España remite la cuestión a Bruselas. Las autonomías acusan al gobierno de cobardía. La UE tarda 2 años en responder. Mientras tanto, la regulación es tierra de nadie."
+      }
+    ]
+  },
+  {
+    "id": "referendum_ia_gobernanza",
+    "phase": 3,
+    "role": "government",
+    "title": "La Democracia Digital",
+    "context": "Un movimiento ciudadano con 3 millones de firmas exige un referéndum: ¿debe la IA participar en la toma de decisiones políticas? Las encuestas están divididas al 50%. Los constitucionalistas advierten que es una línea roja democrática.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Convocar el referéndum",
+        "impact_self": {
+          "legitimidad": 10,
+          "tension_social": -5
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 10
+        },
+        "narration": "El referéndum se convoca para el 15 de octubre. La campaña divide familias, amigos y partidos. Por primera vez, la humanidad decide formalmente si quiere compartir el poder con las máquinas."
+      },
+      {
+        "id": "B",
+        "text": "Comisión técnica (no vinculante)",
+        "impact_self": {
+          "legitimidad": -5,
+          "aprobacion": -5
+        },
+        "impact_rival": {},
+        "narration": "La comisión de 30 expertos se reúne durante 6 meses. El informe de 500 páginas dice \"depende\". Los movimientos ciudadanos hablan de \"secuestro democrático\"."
+      },
+      {
+        "id": "C",
+        "text": "Prohibir constitucionalmente la IA en gobierno",
+        "impact_self": {
+          "legitimidad": 5,
+          "tension_social": -3
+        },
+        "impact_rival": {
+          "riesgo_regulatorio": 5,
+          "imagen": -5
+        },
+        "narration": "La enmienda constitucional se aprueba con el 80% de los votos: \"Ninguna inteligencia no humana ejercerá funciones de gobierno.\" Los abogados debaten durante décadas qué significa exactamente \"funciones de gobierno\"."
+      }
+    ]
+  },
+  {
+    "id": "colapso_sistema_educativo",
+    "phase": 3,
+    "role": "government",
+    "title": "La Escuela Obsoleta",
+    "context": "El 70% de las carreras universitarias ya no tienen salida laboral gracias a la IA. Los estudiantes dejan las aulas masivamente. Las universidades piden rescate público. El sistema educativo diseñado en el siglo XIX agoniza frente a la realidad del siglo XXI.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Rediseñar todo el sistema educativo",
+        "impact_self": {
+          "presupuesto": -40,
+          "aprobacion": 5,
+          "legitimidad": 10
+        },
+        "impact_rival": {},
+        "narration": "La \"Revolución Educativa\" es el proyecto más ambicioso del gobierno. Nuevos curriculums, formación en IA desde primaria, y 200.000 profesores reciclados. El coste es astronómico pero el futuro lo exige."
+      },
+      {
+        "id": "B",
+        "text": "Alianza público-privada con Nexus",
+        "impact_self": {
+          "presupuesto": -10,
+          "aprobacion": 3
+        },
+        "impact_rival": {
+          "imagen": 10,
+          "cash": -10
+        },
+        "narration": "Nexus Academy forma a 50.000 estudiantes al año con curriculums diseñados por IA. Los críticos lo llaman adoctrinamiento corporativo. Los padres lo llaman oportunidades para sus hijos."
+      },
+      {
+        "id": "C",
+        "text": "Cerrar universidades no viables",
+        "impact_self": {
+          "presupuesto": 20,
+          "aprobacion": -10,
+          "tension_social": 10
+        },
+        "impact_rival": {},
+        "narration": "Quince universidades cierran en un año. 40.000 profesores quedan sin trabajo. Las ciudades universitarias agonizan. Pero los presupuestos respiran y el sistema que sobrevive es más eficiente."
+      }
+    ]
+  },
+  {
+    "id": "migracion_climatica_ia",
+    "phase": 3,
+    "role": "government",
+    "title": "Los Refugiados del Algoritmo",
+    "context": "Una combinación de crisis climática y automatización provoca una ola migratoria sin precedentes: 2 millones de personas del norte de África llegan a las costas españolas en 6 meses. Los centros de acogida están desbordados. La IA de Nexus podría gestionar la crisis pero a qué precio humano.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Acogida masiva con gestión por IA",
+        "impact_self": {
+          "presupuesto": -35,
+          "aprobacion": -5,
+          "legitimidad": 10
+        },
+        "impact_rival": {
+          "imagen": 5
+        },
+        "narration": "La IA de Nexus gestiona la distribución de refugiados por municipios. Es eficiente, impersonal y estadísticamente óptima. Los alcaldes obedecen al algoritmo. Los refugiados son números en una base de datos que les salva la vida."
+      },
+      {
+        "id": "B",
+        "text": "Cuotas controladas",
+        "impact_self": {
+          "presupuesto": -15,
+          "aprobacion": 3
+        },
+        "impact_rival": {},
+        "narration": "El sistema de cuotas mensualiza la llegada. Es ordenado, predecible y cruel con los que esperan al otro lado del Estrecho. Un compromiso que no satisface a nadie pero funciona."
+      },
+      {
+        "id": "C",
+        "text": "Muro tecnológico (vigilancia fronteriza)",
+        "impact_self": {
+          "aprobacion": 5,
+          "legitimidad": -15,
+          "tension_social": 5
+        },
+        "impact_rival": {
+          "cash": -5
+        },
+        "narration": "Drones, sensores y IA de reconocimiento facial sellan la frontera. Las imágenes de familias repelidas circulan por las redes. Amnistía Internacional emite un informe demoledor. La UE mira hacia otro lado."
+      }
+    ]
+  }
+]
