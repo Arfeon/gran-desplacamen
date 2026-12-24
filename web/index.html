@@ -6,13 +6,21 @@
   <title>El Gran Desplaçament · El barri del Vapor</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="simulation.js"></script>
+  <script defer src="conversations.js"></script>
+  <script defer src="lives.js"></script>
+  <script defer src="story.js"></script>
   <script defer src="game.js"></script>
 </head>
 <body>
   <header>
     <h1>El Gran Desplaçament</h1>
     <span id="turn"></span>
-    <strong id="role"></strong>
+    <select id="role" aria-label="Punt de vista">
+      <option value="">Tria un rol</option>
+      <option>Laia</option>
+      <option>Direcció</option>
+      <option>Govern</option>
+    </select>
     <button id="restart">Reinicia</button>
   </header>
   <main>
@@ -29,14 +37,26 @@
       <div id="info" aria-live="polite"></div>
     </section>
     <aside>
+      <div id="manifest">
+        <blockquote><em>El Gran Desplaçament</em> podria ser, al capdavall, una obra sobre una persona que té por de deixar de ser necessària i que, malgrat aquesta por, continua creant.</blockquote>
+        <details>
+          <summary>Per què he fet aquest joc</summary>
+          <p>Hi ha dies que obro l’ordinador amb ganes de fer alguna cosa meva i acabo passant l’estona intentant esbrinar si d’aquí a un any encara tindré feina.</p>
+          <p>No estic en contra de la IA. La faig servir per crear aquest joc i també per fer música al meu canal. Hi ha una certa ironia a fer servir la mateixa eina que em fa por per poder explicar aquesta por.</p>
+          <p>El que em preocupa és qui decideix què passa amb el temps que ens estalviem. Si demà puc fer la meva feina en la meitat de temps, tindré una tarda lliure o em quedaré sense feina?</p>
+          <p>No sé què passarà. Sé com em sento avui. A vegades em costa dir-ho en veu alta i em surt més fàcil fer-ne una cançó o un joc. Compartir-ho m’ajuda una mica.</p>
+        </details>
+      </div>
       <div id="metrics"></div>
       <article aria-live="polite">
         <small id="label"></small>
         <h2 id="title" tabindex="-1"></h2>
         <p id="story"></p>
+        <div id="echo"></div>
+        <blockquote id="voice"></blockquote>
+        <div id="endings"></div>
         <div id="actions"></div>
       </article>
-      <blockquote id="voice"></blockquote>
       <details>
         <summary>Diari del barri</summary>
         <ol id="journal"></ol>

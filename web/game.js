@@ -1,7 +1,9 @@
 const el = id => document.getElementById(id)
 const percent = n => Math.round(n * 100) + '%'
 let state = initialState()
-let selected = 'factory'
+let selected = 'office'
+let scene = null
+let role = ''
 let previous = null
 
 function showMap(s, e) {
@@ -21,8 +23,8 @@ function showMap(s, e) {
     ? s.course.pipes + ' de llauneria i ' + s.course.wood + ' de fusteria. Acaben al torn ' + s.course.due + '.'
     : 'Cursos acabats. Tenir un títol no garanteix tenir clients.')
   pin('office', 'Oficines', s.office + ' llocs', 'De 100 llocs en queden ' + s.office + '. Menys sous al barri vol dir menys reformes als tallers.', s.office < 100)
-  pin('factory', 'Fàbrica', s.factory + ' llocs', s.privateGate ? 'Accés restringit. La direcció té vigilància privada.' :
-    'Toca els rètols per explorar el barri. Cada decisió avança un torn. La fàbrica va començar amb 100 llocs.')
+  pin('factory', 'Fàbrica', s.factory + ' llocs', s.privateGate ? 'La reixa del Vapor impedeix arribar al tauler. L’assemblea es reuneix al carrer.' :
+    s.turn > 7 ? 'El taller del pati dona 12 jornades de llauneria. El tauler continua obert.' : 'Al pati del Vapor, la cooperativa comparteix eines i penja encàrrecs al tauler de la nau.')
   pin('square', 'Plaça', s.waiting + ' en atur', 'Sense feina: ' + s.waiting + '. Estudiant: ' + e.pupils +
     '. Amb ofici però sense prou ingressos: ' + (e.total - e.living - s.waiting - e.pupils) + '.', s.waiting > 0)
   function workshop(id, name) {
@@ -54,20 +56,15 @@ function showMetrics(s, e) {
   metric('Fons públics', s.funds, 80, 'gold', ' M€')
   metric('Sou suficient', e.living, e.total, 'mint', ' / ' + e.total)
   metric('Tensió social', e.tension, 100, 'red', '%')
-}
-
-function voice(s, e) {
-  if (s.turn < 3) return '«Abans programava. Ara estudio llauneria. El lloguer no espera que acabi el curs.»'
-  if (s.sharing) return '«Ens repartim els encàrrecs. Amb el complement cobro el ' + percent(e.pipes.income) + ' del sou de referència.»'
-  if (e.pipes.orders < 100) return '«Soc la vintena de la promoció. Aquesta setmana només m’han trucat per fer un pressupost.»'
-  if (e.pipes.people > e.pipes.orders) return '«Jo ja tinc clients. Als del curs següent els van prometre el mateix que a mi.»'
-  return s.turn === 3 ? '«Avui he cobrat la primera factura. Potser sí que me’n sortiré.»' :
-    '«Aquesta setmana tinc l’agenda plena. Ja no em fa por mirar el compte.»'
+  metric(s.balance < 0 ? 'Deute' : 'Estalvis', Math.abs(s.balance), 5400, s.balance < 0 ? 'red' : 'mint', ' €')
+  metric('Estrès de la Laia', s.stress, 100, 'red', '%')
 }
 
 function reset() {
+  role = ''
   state = initialState()
-  selected = 'factory'
+  scene = null
+  selected = 'office'
   render()
 }
 
@@ -75,11 +72,19 @@ function render() {
   const s = state
   const e = economy(s)
   const done = s.turn > 12
-  el('role').textContent = done ? 'Balanç' : s.turn % 2 ? 'CEO' : 'Govern'
-  el('turn').textContent = 'Torn ' + Math.min(s.turn, 12) + ' / 12'
+  el('manifest').hidden = !!role
+  el('metrics').hidden = !role
+  el('role').value = role
+  el('role').disabled = !!scene || done
+  el('role').options[0].disabled = true
+  el('turn').textContent = scene?.voting && done ? 'Gener següent' :
+    'Mes ' + (scene && !scene.pending && !scene.voting ? s.turn - 1 : Math.min(s.turn, 12)) + ' / 12'
   showMap(s, e)
   showMetrics(s, e)
-  el('voice').textContent = 'La Laia · ' + voice(s, e)
+  el('voice').textContent = ''
+  el('echo').textContent = ''
+  el('endings').replaceChildren()
+  document.body.classList.toggle('street', !!scene)
   el('journal').replaceChildren(...s.history.map(entry => {
     const li = document.createElement('li')
     li.textContent = entry
@@ -90,31 +95,116 @@ function render() {
   function action(label, handler) {
     const button = document.createElement('button')
     button.textContent = label
-    button.onclick = handler
+    button.onclick = event => {
+      if (event.detail > 1) return
+      handler()
+      el('title').focus({ preventScroll: true })
+      if (window.innerWidth <= 760) el('label').scrollIntoView({ block: 'start' })
+      else window.scrollTo(0, 0)
+    }
     actions.append(button)
   }
-  if (done) {
-    el('label').textContent = 'El barri del Vapor · Final'
-    el('title').textContent = (e.total - e.living) + ' persones sense prou ingressos'
-    el('story').textContent = 'Al principi, 330 de 350 vivien del sou. Ara, ' + e.living + ' de ' + e.total +
-      '. El benefici ha passat de 20 a ' + s.margin + ' M€.\n\n' +
-      (previous ? 'Partida anterior: ' + previous : 'Qui ha pogut decidir com ens adaptem i qui n’ha pagat el preu?')
-    previous = e.living + '/' + e.total + ' amb sou suficient i ' + s.margin + ' M€ de benefici.'
+  function page(label, title, story, voice = '') {
+    el('label').textContent = label
+    el('title').textContent = title
+    el('story').textContent = story
+    el('voice').textContent = voice
+  }
+  function choose(index, voting = false) {
+    scene = resolveTurn(s, role, index, voting)
+    state = scene.next
+    selected = ['office','pipes','factory','school','wood','pipes','factory','square','factory','wood','office','pipes'][s.turn - 1]
+    if (s.turn === 5 || s.turn === 6) selected = state.trade
+    if (s.turn === 7) selected = 'factory'
+    else if (state.repairs > s.repairs) selected = 'pipes'
+    if (s.turn !== 5 && state.furniture > s.furniture) selected = 'wood'
+    render()
+  }
+  if (!role) {
+    page('El barri del Vapor · 12 mesos', 'Qui vols ser?', 'La Laia i en Pau surten del mateix bloc cada matí i travessen el pati del Vapor per anar a treballar. Ella programa la línia de muntatge. Ell tramita comandes. Aquesta nit en Pau ha rebut una convocatòria de recursos humans.',
+      'Tria una mirada. Els altres actuaran pel seu compte. Pots canviar de rol al menú superior abans de cada decisió.')
+    const descriptions = ['Laia · Arribar a final de mes', 'Direcció · Gestionar l’empresa', 'Govern · Decidir les polítiques']
+    roles.forEach((name, i) => action(descriptions[i], () => {
+      role = name
+      render()
+    }))
+  } else if (scene?.talk) {
+    const talk = scene.talk
+    page('Conversa · ' + talk.from + ' → ' + talk.to, talk.title, talk.question,
+      scene.response || 'Respon com a ' + talk.to + '. La conversa no consumeix cap mes.')
+    if (scene.response) {
+      action('Continua →', () => {
+        scene = null
+        render()
+      })
+    } else {
+      talk.answers.forEach(([label, response], i) => action(label, () => {
+        state = answerConversation(s, talk, i)
+        scene = { ...scene, response: talk.to + ' · ' + label + '\n\n' + talk.from + ' · ' + response }
+        render()
+      }))
+    }
+  } else if (scene?.pending) {
+    page('Parlament · Pendent de votació', scene.headline, scene.line, scene.bill)
+    action('Mes següent · Veure la votació', () => choose(scene.index, true))
+  } else if (scene) {
+    el('info').textContent = scene.impact
+    el('echo').textContent = scene.echo
+    page((scene.voting ? 'Votació' : 'Conseqüències') + ' · ' + (scene.actor === role ? 'La teva decisió' : 'Decisió automàtica'),
+      scene.headline, scene.line, scene.bill)
+    const talk = conversation(s, role)
+    action(talk ? 'Missatge · ' + talk.from + ' →' : done ? 'Veure el balanç' : scene.voting ? 'Continua →' : 'Mes següent →', () => {
+      scene = talk ? { talk, voting: scene.voting } : null
+      render()
+    })
+  } else if (done) {
+    const result = e.living + '/' + e.total + ' amb sou suficient · ' + s.margin + ' M€ de resultat · Laia: ' + s.balance + ' € i estrès ' + s.stress + '%'
+    page('El barri del Vapor · Un any després', (e.total - e.living) + ' persones sense prou ingressos',
+      'Abans: 330/350 amb sou suficient · 20 M€ de benefici · Laia: 1.800 € i estrès 22%.\n\nAra: ' + result +
+      (previous ? '\n\nPartida anterior: ' + previous : ''),
+      (s.game ? 'Encara guardo la captura del joc que em va enviar en Pau.' : 'Fa mesos que no obro el joc que feia per gust.') +
+      (s.stress >= 60 ? ' Cada notificació em torna a aquella reunió.' : ' Avui he deixat el mòbil en una altra habitació.'))
+    const heading = document.createElement('h2')
+    heading.textContent = 'Què se n’ha fet, de cadascú?'
+    el('endings').append(heading)
+    const letters = lastWords(s)
+    for (const [i, [name, text]] of epilogues(s, e).entries()) {
+      const card = document.createElement('section')
+      const title = document.createElement('h3')
+      title.textContent = name
+      card.append(title, text)
+      if (letters[i]) {
+        const note = document.createElement('p')
+        note.textContent = letters[i]
+        card.append(note)
+      }
+      el('endings').append(card)
+    }
+    previous = result
     action('Torna a jugar', reset)
   } else {
-    const [title, text, ...choices] = decisions(s)
-    el('label').textContent = 'El barri del Vapor · ' + (s.turn <= 4 ? 'La bretxa' : s.turn <= 8 ? 'La reconversió' : 'El repartiment')
-    el('title').textContent = title
-    const graduates = s.turn === 3 ? 'Primera promoció: ' + (e.pipes.living - 80) + ' de 20 amb feina. ' : ''
-    el('story').textContent = graduates + text
-    for (const choice of choices) action(choice[0], () => {
-      state = advance(s, title, choice)
-      selected = state.course ? 'school' : state.turn === 9 ? 'factory' : 'pipes'
-      render()
-      el('title').focus({ preventScroll: true })
-      window.scrollTo(0, 0)
-    })
+    const actor = institution(s.turn)
+    const worker = role === 'Laia'
+    const auto = !worker && role !== actor
+    const [, , ...responses] = personalChoice(s)
+    const employee = responses[automaticWorker(s)]
+    const [title, text, ...choices] = worker ? personalChoice(s) : decisions({ ...s, ...employee[1] })
+    const last = s.history.at(-1)?.split('\n')[1]
+    page((worker ? 'Laia · ' + jobName(s) : actor + (auto ? ' · Decisió automàtica' : ' · Tu decideixes')),
+      title, text, perspective(s, role) || (last ? 'Fins ara · ' + last : ''))
+    if (auto) action('Veure què decideix ' + (actor === 'Govern' ? 'el Govern' : 'la direcció'), () => choose(null))
+    else choices.forEach(([label], i) => action(label, () => choose(i)))
   }
+}
+
+function jobName(s) {
+  return { factory: 'Programadora', office: 'Suport tècnic', waiting: 'A l’atur',
+    course: 'En formació', pipes: 'Llaunera', wood: 'Fustera' }[s.job]
+}
+
+el('role').onchange = event => {
+  role = event.target.value
+  render()
 }
 
 el('restart').onclick = () => {
