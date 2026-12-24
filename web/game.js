@@ -16,14 +16,16 @@ function showMap(s, e) {
     button.onclick = () => {
       selected = id
       showMap(s, e)
+      if (id === 'factory') openFactory(s, role)
+      if (id === 'office') openOffice(s, role)
     }
   }
   el('map').classList.toggle('strained', e.tension >= 45)
   pin('school', 'Escola', e.pupils + ' alumnes', s.course
     ? s.course.pipes + ' de llauneria i ' + s.course.wood + ' de fusteria. Acaben al torn ' + s.course.due + '.'
     : 'Cursos acabats. Tenir un títol no garanteix tenir clients.')
-  pin('office', 'Oficines', s.office + ' llocs', 'De 100 llocs en queden ' + s.office + '. Menys sous al barri vol dir menys reformes als tallers.', s.office < 100)
-  pin('factory', 'Fàbrica', s.factory + ' llocs', s.privateGate ? 'La reixa del Vapor impedeix arribar al tauler. L’assemblea es reuneix al carrer.' :
+  pin('office', 'Oficines ↗', s.office + ' llocs', 'De 100 llocs en queden ' + s.office + '. Menys sous al barri vol dir menys reformes als tallers.', s.office < 100)
+  pin('factory', 'Fàbrica ↗', s.factory + ' llocs', s.privateGate ? 'La reixa del Vapor impedeix arribar al tauler. L’assemblea es reuneix al carrer.' :
     s.turn > 7 ? 'El taller del pati dona 12 jornades de llauneria. El tauler continua obert.' : 'Al pati del Vapor, la cooperativa comparteix eines i penja encàrrecs al tauler de la nau.')
   pin('square', 'Plaça', s.waiting + ' en atur', 'Sense feina: ' + s.waiting + '. Estudiant: ' + e.pupils +
     '. Amb ofici però sense prou ingressos: ' + (e.total - e.living - s.waiting - e.pupils) + '.', s.waiting > 0)

@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>El Gran Desplaçament · El barri del Vapor</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="factory.css">
+  <link rel="stylesheet" href="office.css">
   <script defer src="simulation.js"></script>
   <script defer src="conversations.js"></script>
   <script defer src="lives.js"></script>
   <script defer src="story.js"></script>
+  <script defer src="factory.js"></script>
+  <script defer src="office.js"></script>
   <script defer src="game.js"></script>
 </head>
 <body>
@@ -28,8 +32,8 @@
       <div id="map">
         <img src="barri.png" alt="L’escola i les oficines, la fàbrica i la plaça entre dos tallers">
         <button id="school">Escola</button>
-        <button id="office">Oficines</button>
-        <button id="factory">Fàbrica</button>
+        <button id="office" aria-haspopup="dialog">Oficines</button>
+        <button id="factory" aria-haspopup="dialog">Fàbrica</button>
         <button id="square">Plaça</button>
         <button id="pipes">Llauners</button>
         <button id="wood">Fusters</button>
@@ -64,6 +68,41 @@
       <footer>Humanforged.dev · Simulació fictícia</footer>
     </aside>
   </main>
+  <dialog id="plant" aria-labelledby="plant-title">
+    <form method="dialog">
+      <button autofocus>← Barri</button>
+      <strong id="plant-title">El Vapor · Fàbrica</strong>
+      <span id="plant-time"></span>
+      <button type="button" id="motion"></button>
+    </form>
+    <div class="floor" id="production">
+      <img src="factory.png" loading="lazy" alt="La nau del Vapor, amb les oficines sobre la cadena de muntatge i el comitè a peu de planta">
+      <div id="crew" aria-hidden="true" class="occupants"></div>
+      <button data-zone="control">Sala de control</button>
+      <button data-zone="line">Línia de muntatge</button>
+      <button data-zone="break">Descans</button>
+      <button data-zone="union">Comitè</button>
+    </div>
+    <div class="floor" id="administration" hidden>
+      <img src="office.png" loading="lazy" alt="Les oficines del Vapor, amb els servidors entre el despatx de direcció i la cafetera">
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <filter id="desk-alpha">
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="25" intercept="-23.2"/>
+          </feComponentTransfer>
+        </filter>
+      </svg>
+      <div id="desks" aria-hidden="true" class="occupants"></div>
+      <button data-zone="board">Direcció</button>
+      <button data-zone="assistant">Assistent IA</button>
+      <button data-zone="coffee">Cafetera</button>
+      <button data-zone="orders">Comandes</button>
+    </div>
+    <div class="plant-note" aria-live="polite">
+      <strong id="zone-title"></strong>
+      <p id="zone-story"></p>
+    </div>
+  </dialog>
   <dialog id="confirm">
     <form method="dialog">
       <h2>Vols tornar al primer torn?</h2>

@@ -1,0 +1,94 @@
+#administration { container-type: inline-size }
+[data-zone=board] { left: 24%; top: 12% }
+[data-zone=assistant] { left: 51%; top: 10% }
+[data-zone=coffee] { left: 77%; top: 12% }
+[data-zone=orders] { left: 13%; top: 32% }
+.desk {
+  position: absolute;
+  width: 16%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  image-rendering: pixelated;
+  filter: drop-shadow(0 .55cqw .22cqw #351e435e);
+}
+.desk::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(desks.png) 0 0 / 300% 200%;
+  background-position: inherit;
+  filter: url(#desk-alpha);
+}
+.monitor {
+  position: absolute;
+  top: 30%;
+  width: 21%;
+  height: 20%;
+  transform: skewY(-30deg);
+  background: linear-gradient(#5c6078 8%, #393c52 8% 85%, #242036 85%);
+  border: .22cqw solid #18172c;
+  box-shadow: -.55cqw 0 1.2cqw #87dfff66;
+}
+.monitor::before {
+  content: '';
+  position: absolute;
+  inset: 25% 16% 46%;
+  background: repeating-linear-gradient(90deg, #17162a 0 12%, transparent 12% 21%);
+}
+.monitor::after {
+  content: '';
+  position: absolute;
+  right: 9%;
+  bottom: 11%;
+  width: 12%;
+  height: 11%;
+  background: #89daff;
+  animation: activity 2s steps(2) infinite;
+}
+.desk::after {
+  content: '';
+  position: absolute;
+  inset: 17% 44% 50% 33%;
+  background: radial-gradient(ellipse at right, #86dcff55, transparent 72%);
+}
+.desk::after, .monitor, .monitor::after {
+  animation-delay: inherit;
+}
+@keyframes activity { 60%, 85% { opacity: .3 } }
+.automatic .monitor::after { background: var(--mint); animation-duration: .8s }
+.automatic::after {
+  content: 'IA';
+  inset: 0 15% auto auto;
+  padding: .1em .3em;
+  color: #093e46;
+  font: bold max(8px, 1.65cqw) monospace;
+  text-align: center;
+  background: #64ffdf;
+  box-shadow: 0 0 1.8cqw .6cqw #0effe6;
+  animation: processing 2s steps(5) infinite;
+}
+@keyframes processing { 50% { box-shadow: 0 0 .4cqw #0effe6 } }
+.anxious span {
+  position: absolute;
+  bottom: 93%;
+  left: 34%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: bold clamp(10px, 1.6cqw, 18px) monospace;
+  background: #28182f;
+  border: 2px solid #ff8e77;
+  padding: .3em;
+  animation: worry 8s steps(3) infinite;
+  animation-delay: inherit;
+}
+@keyframes worry {
+  0%, 40%, 100% { opacity: 0 }
+  46%, 92% { opacity: 1 }
+  51%, 55% { margin-left: .23cqw }
+  53%, 57% { margin-left: -.23cqw }
+}
+#plant.still #desks *, #plant.still .desk::after, #plant.still .monitor::after { animation-play-state: paused }
+#plant.still .anxious span { animation: none }
+@media (max-width: 600px) {
+  .anxious span { font-size: 2.45cqw }
+}

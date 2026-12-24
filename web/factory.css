@@ -1,0 +1,90 @@
+#plant {
+  padding: 0;
+  color: #fff8df;
+  border: 2px solid #676786;
+  width: min(96vw, 1440px, max(620px, calc(175dvh - 310px)));
+  max-width: 98vw;
+  max-height: 96dvh;
+  overscroll-behavior: contain;
+}
+#plant form {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 9px;
+  position: sticky;
+  top: 0;
+  background: var(--ink);
+  z-index: 3;
+}
+#plant-time { margin-left: auto; color: var(--mint) }
+.floor { position: relative; aspect-ratio: 1672 / 941; overflow: hidden }
+.floor img { height: 100% }
+.floor button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #10152b;
+  color: var(--gold);
+  border-color: currentColor;
+  white-space: nowrap;
+  font-size: clamp(12px, 1.35vw, 19px);
+}
+.floor button::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 7px);
+  border: 7px solid transparent;
+  border-top-color: var(--gold);
+}
+.floor [aria-pressed=true] { background: var(--gold); color: var(--ink) }
+[data-zone=control] { left: 18%; top: 11% }
+[data-zone=line] { left: 51%; top: 30% }
+[data-zone=break] { left: 84%; top: 12% }
+[data-zone=union] { left: 83%; top: 69% }
+.plant-note { padding: 10px 18px; min-height: 96px; border-left: 4px solid var(--mint) }
+.plant-note p { margin: 4px 0; line-height: 1.4 }
+.worker, .machine { position: absolute; transform: translateX(-50%); aspect-ratio: 1 }
+.worker::before {
+  content: '';
+  position: absolute;
+  inset: 84% 22% 3%;
+  border-radius: 50%;
+  background: #180e2f70;
+}
+.worker div {
+  height: 100%;
+  background: url(workers.png) var(--frame, 0%) 100% / 400% 200%;
+  image-rendering: pixelated;
+  transform-origin: 50% 94%;
+  animation: breathe 2s steps(6) var(--delay) infinite alternate;
+}
+@keyframes breathe { to { transform: skewX(2deg) scaleY(.97) } }
+.walking { animation: patrol 5s linear var(--delay) infinite alternate }
+.walking div {
+  background-position: 0 0;
+  animation: stride .72s steps(4) infinite, face 10s steps(1) var(--delay) infinite;
+}
+@keyframes stride { to { background-position: 133.33333% 0 } }
+@keyframes patrol { to { transform: translate(170%, -38%) } }
+@keyframes face { 50% { transform: scaleX(-1) } }
+.machine { aspect-ratio: 230/215; transform: translateX(-20%) }
+.machine svg { width: 100%; overflow: visible }
+.machine.reverse { transform: translateX(-80%) scaleX(-1) }
+.shoulder, .wrist, .spark { animation: reach 4s steps(20) var(--delay) infinite }
+.shoulder { transform-origin: 42px 149px }
+.wrist { transform-origin: 85px 50px; animation-name: lower }
+.spark { animation-name: weld; opacity: 0 }
+@keyframes reach { 0%,100% { transform: rotate(-17deg) } 48%,72% { transform: rotate(4deg) } }
+@keyframes lower { 0%,100% { transform: rotate(-12deg) } 48%,72% { transform: rotate(10deg) } }
+@keyframes weld { 50%,60%,70% { opacity: 0 } 55%,65% { opacity: 1 } }
+#plant.still #crew * { animation-play-state: paused }
+@media (max-width: 600px) {
+  #plant form { font-size: 13px; gap: 6px }
+  #plant button { padding: 6px 4px }
+  #plant-title { display: none }
+  [data-zone=control] { left: 21%; top: 14% }
+  [data-zone=line] { top: 36% }
+  [data-zone=break] { top: 14% }
+  .plant-note { font-size: 15px; padding: 10px }
+}
