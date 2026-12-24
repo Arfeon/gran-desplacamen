@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Gran Desplaçament · El barri del Vapor</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="simulation.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header>
+    <h1>El Gran Desplaçament</h1>
+    <span id="turn"></span>
+    <strong id="role"></strong>
+    <button id="restart">Reinicia</button>
+  </header>
+  <main>
+    <section aria-label="Mapa interactiu del barri del Vapor">
+      <div id="map">
+        <img src="barri.png" alt="L’escola i les oficines, la fàbrica i la plaça entre dos tallers">
+        <button id="school">Escola</button>
+        <button id="office">Oficines</button>
+        <button id="factory">Fàbrica</button>
+        <button id="square">Plaça</button>
+        <button id="pipes">Llauners</button>
+        <button id="wood">Fusters</button>
+      </div>
+      <div id="info" aria-live="polite"></div>
+    </section>
+    <aside>
+      <div id="metrics"></div>
+      <article aria-live="polite">
+        <small id="label"></small>
+        <h2 id="title" tabindex="-1"></h2>
+        <p id="story"></p>
+        <div id="actions"></div>
+      </article>
+      <blockquote id="voice"></blockquote>
+      <details>
+        <summary>Diari del barri</summary>
+        <ol id="journal"></ol>
+      </details>
+      <footer>Humanforged.dev · Simulació fictícia</footer>
+    </aside>
+  </main>
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2>Vols tornar al primer torn?</h2>
+      <p>Perdràs les decisions d’aquesta partida.</p>
+      <button value="cancel">Continua jugant</button>
+      <button value="reset">Reinicia</button>
+    </form>
+  </dialog>
+</body>
+</html>
