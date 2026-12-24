@@ -175,11 +175,11 @@ function reaction(s, n, e) {
       'Quan acabi el curs hi haurà ' + (t.people + n.course[n.trade]) + ' professionals per a les ' + t.orders + ' jornades que hi ha avui. «I les eines, qui les paga?», em pregunta en Pau.'
     case 5: return (n.member ? 'Recollim les eines compartides a la nau.' : 'Surto de la botiga amb 240 € menys.') +
       (n.furniture ? ' El Vapor encarrega les taules al barri: vint jornades més de fusteria.' : ' Les taules arriben en un camió de fora. Els fusters perden l’encàrrec que esperaven.') +
-      ' El dia dels diplomes, a ' + job + ' hi ha ' + t.people + ' professionals per a ' + t.orders + ' jornades. ' +
+      ' En començar el mes 6 es gradua la segona promoció. A ' + job + ' hi ha ' + t.people + ' professionals per a ' + t.orders + ' jornades. ' +
       (n.job === 'factory' ? 'En Pau em pregunta on ha de deixar el currículum.' : 'Ja no cobro la prestació. Aquest mes facturo ' + n.pay + ' €.')
     case 6: return (n.campaign ? 'Llegeixo les tarifes al ple.' : 'La cooperativa presenta les tarifes sense mi.') +
       (n.sharing ? ' A partir d’ara es reparteixen les hores amb un complement del 25 %.' : ' Els veterans conserven els clients. A la resta ens queda el tauler de la nau.') +
-      ' A ' + job + ', ' + (t.people - t.living) + ' professionals no arriben al mínim. A la porta hi ha un avís: el Vapor vol recuperar el pati.'
+      ' A ' + job + ', ' + t.living + ' de ' + t.people + ' professionals arriben al mínim. A la porta hi ha un avís: el Vapor vol recuperar el pati.'
     case 7: return (n.game ? 'En Pau em torna una captura del nivell que he acabat. A sota hi ha la foto de la nau.' : 'Després de dues hores de vídeos, obro la foto que m’ha enviat en Pau.') +
       (n.privateGate ? ' Una reixa talla el pas al pati del Vapor. La direcció ha gastat 3 M€ en vigilància. Ja no podem consultar el tauler i les 12 jornades de llauneria del taller es queden en un projecte. Demà ens trobarem al carrer.' :
         ' El Vapor obre el taller al pati. Conservem el tauler i els llauners guanyen 12 jornades. Hi quedem demà amb la plantilla.') +

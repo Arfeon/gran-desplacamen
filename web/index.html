@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="factory.css">
   <link rel="stylesheet" href="office.css">
   <link rel="stylesheet" href="street.css">
+  <link rel="stylesheet" href="trades.css">
   <script defer src="simulation.js"></script>
   <script defer src="conversations.js"></script>
   <script defer src="lives.js"></script>
@@ -15,6 +16,7 @@
   <script defer src="factory.js"></script>
   <script defer src="office.js"></script>
   <script defer src="street.js"></script>
+  <script defer src="trades.js"></script>
   <script defer src="game.js"></script>
 </head>
 <body>
@@ -35,12 +37,12 @@
         <img src="barri.png" alt="L’escola i les oficines, la fàbrica i la plaça entre dos tallers">
         <div id="streets" aria-hidden="true"></div>
         <button id="street-motion" aria-label="Pausa el moviment del barri">Ⅱ</button>
-        <button id="school">Escola</button>
+        <button id="school" aria-haspopup="dialog">Escola</button>
         <button id="office" aria-haspopup="dialog">Oficines</button>
         <button id="factory" aria-haspopup="dialog">Fàbrica</button>
         <button id="square" aria-haspopup="dialog">Plaça</button>
-        <button id="pipes">Llauners</button>
-        <button id="wood">Fusters</button>
+        <button id="pipes" aria-haspopup="dialog">Llauners</button>
+        <button id="wood" aria-haspopup="dialog">Fusters</button>
       </div>
       <div id="info" aria-live="polite"></div>
     </section>
@@ -109,6 +111,14 @@
       <button data-zone="shift">Canvi de torn</button>
       <button data-zone="cafe">Cafè</button>
       <button data-zone="rally">Assemblea</button>
+    </div>
+    <div class="floor" id="trades" hidden>
+      <img alt="">
+      <div class="occupants" id="trainees" aria-hidden="true"></div>
+      <button data-zone="bench"></button>
+      <button data-zone="boardJobs"></button>
+      <button data-zone="intake"></button>
+      <button data-zone="voices"></button>
     </div>
     <div class="plant-note" aria-live="polite">
       <strong id="zone-title"></strong>

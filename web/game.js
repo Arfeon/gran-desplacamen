@@ -19,11 +19,12 @@ function showMap(s, e) {
       if (id === 'factory') openFactory(s, role)
       if (id === 'office') openOffice(s, role)
       if (id === 'square') openSquare(s, e, role)
+      if (['school', 'pipes', 'wood'].includes(id)) openTrades(id, s, e, role)
     }
   }
   el('map').classList.toggle('strained', e.tension >= 45)
   showStreets(s, e)
-  pin('school', 'Escola', e.pupils + ' alumnes', s.course
+  pin('school', 'Escola ↗', e.pupils + ' alumnes', s.course
     ? s.course.pipes + ' de llauneria i ' + s.course.wood + ' de fusteria. Acaben al torn ' + s.course.due + '.'
     : 'Cursos acabats. Tenir un títol no garanteix tenir clients.')
   pin('office', 'Oficines ↗', s.office + ' llocs', 'De 100 llocs en queden ' + s.office + '. Menys sous al barri vol dir menys reformes als tallers.', s.office < 100)
@@ -33,7 +34,7 @@ function showMap(s, e) {
     '. Amb ofici però sense prou ingressos: ' + (e.total - e.living - s.waiting - e.pupils) + '.', s.waiting > 0)
   function workshop(id, name) {
     const t = e[id]
-    pin(id, name, t.people + ' / ' + t.orders, t.people + ' professionals per a ' + t.orders +
+    pin(id, name + ' ↗', t.people + ' / ' + t.orders, t.people + ' professionals per a ' + t.orders +
       ' jornades. Ocupació mitjana: ' + percent(t.hours) + '. En poden viure ' + t.living +
       (s.sharing ? '. Comandes compartides.' : '. Els veterans tenen prioritat.'), t.people > t.orders)
   }
@@ -81,8 +82,10 @@ function render() {
   el('role').value = role
   el('role').disabled = !!scene || done
   el('role').options[0].disabled = true
+  const graduating = s.lives.graduation?.month === s.turn
+  const priorMonth = scene && !scene.pending && !scene.voting && !graduating
   el('turn').textContent = scene?.voting && done ? 'Gener següent' :
-    'Mes ' + (scene && !scene.pending && !scene.voting ? s.turn - 1 : Math.min(s.turn, 12)) + ' / 12'
+    'Mes ' + (priorMonth ? s.turn - 1 : Math.min(s.turn, 12)) + ' / 12'
   showMap(s, e)
   showMetrics(s, e)
   el('voice').textContent = ''
@@ -157,7 +160,7 @@ function render() {
     page((scene.voting ? 'Votació' : 'Conseqüències') + ' · ' + (scene.actor === role ? 'La teva decisió' : 'Decisió automàtica'),
       scene.headline, scene.line, scene.bill)
     const talk = conversation(s, role)
-    action(talk ? 'Missatge · ' + talk.from + ' →' : done ? 'Veure el balanç' : scene.voting ? 'Continua →' : 'Mes següent →', () => {
+    action(talk ? 'Missatge · ' + talk.from + ' →' : done ? 'Veure el balanç' : scene.voting || graduating ? 'Continua →' : 'Mes següent →', () => {
       scene = talk ? { talk, voting: scene.voting } : null
       render()
     })

@@ -18,7 +18,7 @@ img { display: block; width: 100%; transition: filter .6s }
 button, summary { cursor: pointer }
 button { font-size: inherit; background: #19213b; color: inherit; border: 2px solid #83869a; padding: 7px 10px; box-shadow: 0 3px #040612 }
 button:hover, button:focus-visible, #map [aria-pressed=true] { outline: 2px solid var(--gold); outline-offset: 2px; color: white; z-index: 1 }
-#map button { position: absolute; transform: translate(-50%,-50%); white-space: pre-line; background: #0b1128f5; border-color: currentColor; padding: .35em .6em }
+#map button { position: absolute; transform: translate(-50%,-50%); white-space: pre; background: #0b1128f5; border-color: currentColor; padding: .35em .6em }
 #map button::after { content: ''; position: absolute; top: 100%; left: calc(50% - 6px); border: 6px solid transparent; border-top-color: currentColor }
 #school { left: 23%; top: 18% }
 #office { left: 78%; top: 15% }
@@ -72,7 +72,7 @@ blockquote { margin: 0 0 15px; border-top: 0 }
 footer { margin-top: 18px; color: #a7aec6; font-size: 13px }
 dialog::backdrop { background: #040612bf }
 @media(max-width: 760px) {
-  header { grid-template-columns: 1fr auto auto; gap: 6px; padding: 10px 14px }
+  header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; padding: 10px 14px }
   h1 { grid-column: 1/-1; font-size: 22px }
   main { display: block }
   main:has(#metrics[hidden]) { display: flex; flex-direction: column-reverse }
@@ -81,4 +81,6 @@ dialog::backdrop { background: #040612bf }
   aside { border: none }
   #metrics { font-size: 15px; gap: 1px }
   #map button { min-height: 32px }
+  #turn { font-size: 13px; white-space: nowrap }
+  #role { min-width: 0; width: 100% }
 }

@@ -26,6 +26,16 @@ function perspective(s, role) {
 function rememberMonth(before, s, e, ballot) {
   const month = before.turn
   const life = { ...before.lives }
+  if (before.course && !s.course) {
+    // Keep the graduation-day figures even when demand or employment changes later.
+    life.graduation = { month: before.course.due }
+    for (const id of ['pipes', 'wood']) {
+      life.graduation[id] = {
+        graduates: before.course[id], previous: before[id],
+        people: e[id].people, orders: e[id].orders
+      }
+    }
+  }
   if (ballot) life.votes = [...life.votes, { month, approved: ballot.approved }]
   if (s.stress >= 75) life.difficultMonths++
   if (month === 1) life.firstCuts = s.waiting

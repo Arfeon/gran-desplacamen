@@ -1,0 +1,53 @@
+#trainees {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1672 / 941;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+[data-zone=bench] { left: 19%; top: 14% }
+[data-zone=boardJobs] { left: 81%; top: 14% }
+[data-zone=intake] { left: 41%; top: 9% }
+[data-zone=voices] { left: 60%; top: 23% }
+#trainees .at-work > div { background-image: url(workers.png) }
+.trade-group::after {
+  content: '';
+  position: absolute;
+  inset: 102% 18% auto;
+  height: 5%;
+  background: linear-gradient(to right, var(--mint) var(--covered), var(--red) var(--covered));
+  box-shadow: 0 0 0 .24cqw var(--ink);
+}
+.trade-label {
+  position: absolute;
+  bottom: 1.5%;
+  padding: .3em .6em;
+  font: bold clamp(9px, 2.8cqw, 20px) monospace;
+  color: #b4e8ff;
+  background: #0c1022ef;
+  border-bottom: .35cqw solid currentColor;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.promotion {
+  position: absolute;
+  top: 67%;
+  transform: translate(-50%, -50%);
+  width: 43%;
+  text-align: center;
+  white-space: pre-line;
+  color: #fff0cf;
+  background: #10152bee;
+  border: 2px solid #83869a;
+  box-shadow: 0 .45cqw #040612;
+  font: bold clamp(10px, 3cqw, 21px)/1.35 monospace;
+  padding: .35em 0;
+}
+.promotion::first-line { color: var(--mint) }
+.promotion.pipes, .trade-label.pipes, .trade-label.paid { left: 25% }
+.promotion.wood, .trade-label.wood, .trade-label.unpaid { left: 75% }
+.trade-label.wood { color: var(--gold) }
+.trade-label.paid { color: var(--mint) }
+.trade-label.unpaid { color: var(--red) }
+#plant.still #trainees * { animation-play-state: paused }
