@@ -1,0 +1,110 @@
+#map #street-motion {
+  top: 8px;
+  left: 8px;
+  transform: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--mint);
+}
+#map #street-motion::after { display: none }
+#streets, #neighbours {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+#plaza img {
+  filter: saturate(calc(1 - var(--pressure) * .55)) brightness(calc(1 - var(--pressure) * .26));
+}
+[data-zone=queue] { left: 17%; top: 14% }
+[data-zone=shift] { left: 54%; top: 12% }
+[data-zone=cafe] { left: 89%; top: 15% }
+[data-zone=rally] { left: 37%; top: 23% }
+.pedestrian {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -100%);
+}
+.pedestrian::before {
+  content: '';
+  position: absolute;
+  inset: 89% 21% 0;
+  border-radius: 50%;
+  background: #28194275;
+  transform: skew(-40deg);
+}
+.pedestrian > div {
+  height: 100%;
+  background: url(people.png) var(--frame) 100% / 400% 200%;
+  image-rendering: pixelated;
+  transform-origin: 50% 95%;
+  animation: breathe 2s steps(6) var(--delay) infinite alternate;
+}
+.commuter { animation: commute var(--duration) linear var(--delay) infinite }
+.commuter > div {
+  background-position: 0 0;
+  animation: stride .75s steps(4) var(--delay) infinite;
+}
+.toolbox > div { background-image: url(workers.png) }
+@keyframes commute {
+  0%, 100% { opacity: 0 }
+  7%, 93% { opacity: 1 }
+  to { transform: translate(calc(-50% + var(--dx)), calc(-100% + var(--dy))) }
+}
+.pedestrian span {
+  position: absolute;
+  left: 50%;
+  bottom: 103%;
+  transform: translateX(-50%);
+  background: #a42135;
+  border: .22cqw solid #fff3cc;
+  box-shadow: 0 .25cqw #300c27;
+  color: white;
+  padding: .36cqw .65cqw;
+  white-space: nowrap;
+  font: bold 1.65cqw monospace;
+  animation: placard 2s steps(6) var(--delay) infinite alternate;
+}
+.pedestrian span::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 1.4cqw);
+  width: .32cqw;
+  height: 4.5cqw;
+  background: #713524;
+}
+#streets span { font-size: 1.9cqw }
+#streets span::after { height: 2cqw }
+@keyframes placard { to { transform: translate(-50%, -10%) rotate(-4deg) } }
+#streets.still *, body:has(dialog[open]) #streets *,
+#plant.still #neighbours * { animation-play-state: paused }
+@media (max-width: 600px) {
+  #plant :is(#plaza, #administration, #trades):not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    aspect-ratio: auto;
+    padding-bottom: 5px;
+  }
+  :is(#plaza, #administration, #trades) img {
+    grid-column: 1 / -1;
+    height: auto;
+    aspect-ratio: 1672 / 941;
+  }
+  #neighbours, #desks, #trainees {
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 1672 / 941;
+  }
+  #plant :is(#plaza, #administration, #trades) button {
+    position: static;
+    transform: none;
+    min-height: 40px;
+    font-size: 14px;
+    outline-offset: -4px;
+  }
+  :is(#plaza, #administration, #trades) button::after { display: none }
+}

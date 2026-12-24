@@ -7,12 +7,14 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="factory.css">
   <link rel="stylesheet" href="office.css">
+  <link rel="stylesheet" href="street.css">
   <script defer src="simulation.js"></script>
   <script defer src="conversations.js"></script>
   <script defer src="lives.js"></script>
   <script defer src="story.js"></script>
   <script defer src="factory.js"></script>
   <script defer src="office.js"></script>
+  <script defer src="street.js"></script>
   <script defer src="game.js"></script>
 </head>
 <body>
@@ -31,10 +33,12 @@
     <section aria-label="Mapa interactiu del barri del Vapor">
       <div id="map">
         <img src="barri.png" alt="L’escola i les oficines, la fàbrica i la plaça entre dos tallers">
+        <div id="streets" aria-hidden="true"></div>
+        <button id="street-motion" aria-label="Pausa el moviment del barri">Ⅱ</button>
         <button id="school">Escola</button>
         <button id="office" aria-haspopup="dialog">Oficines</button>
         <button id="factory" aria-haspopup="dialog">Fàbrica</button>
-        <button id="square">Plaça</button>
+        <button id="square" aria-haspopup="dialog">Plaça</button>
         <button id="pipes">Llauners</button>
         <button id="wood">Fusters</button>
       </div>
@@ -97,6 +101,14 @@
       <button data-zone="assistant">Assistent IA</button>
       <button data-zone="coffee">Cafetera</button>
       <button data-zone="orders">Comandes</button>
+    </div>
+    <div class="floor" id="plaza" hidden>
+      <img src="square.png" loading="lazy" alt="La plaça del Vapor entre l’oficina d’ocupació, la fàbrica i el cafè">
+      <div id="neighbours" class="occupants" aria-hidden="true"></div>
+      <button data-zone="queue">Atur</button>
+      <button data-zone="shift">Canvi de torn</button>
+      <button data-zone="cafe">Cafè</button>
+      <button data-zone="rally">Assemblea</button>
     </div>
     <div class="plant-note" aria-live="polite">
       <strong id="zone-title"></strong>
