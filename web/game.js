@@ -35,7 +35,8 @@ function showMap(s, e) {
     '. Amb ofici però sense prou ingressos: ' + (e.total - e.living - s.waiting - e.pupils) + '.', s.waiting > 0)
   function workshop(id, name) {
     const t = e[id]
-    pin(id, name + ' ↗', t.people + ' prof.\n' + t.orders + ' jorn.', t.people + ' professionals per a ' + t.orders +
+    const count = streetPlan(s, id).open
+    pin(id, name + ' ↗', count === 1 ? '1 local' : count + ' locals', t.people + ' professionals per a ' + t.orders +
       ' jornades. Ocupació mitjana: ' + percent(t.hours) + '. En poden viure ' + t.living +
       (s.sharing ? '. Comandes compartides.' : '. Els veterans tenen prioritat.'), t.people > t.orders)
   }

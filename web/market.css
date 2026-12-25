@@ -1,24 +1,41 @@
-#market { background: #10172b; border-top: 2px solid var(--line); font-size: 14px }
-.avenue { position: static; padding: 10px 14px; --awning: var(--mint) }
-.avenue.wood button::before { border-radius: 12px 12px 0 0; border-top-color: #b56842 }
-.avenue button.risk::after { content: '!'; position: absolute; top: 0; right: 0; padding: 1px 5px; background: #951c37; color: white }
+#market { background: #10172b; border-top: 2px solid var(--line); font-size: 14px; padding: 10px 14px }
+#shop-detail { margin-bottom: 6px }
+#market-summary { font: bold 13px/1.6 monospace }
+#market-summary .pipes { color: var(--mint) }
+#market-summary .wood { color: var(--gold) }
 @media (max-height: 920px) { main > section { position: static } }
-.avenue.wood { --awning: var(--gold) }
-.avenue strong { color: var(--awning) }
-.avenue > div:first-of-type {
-  display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0;
-  border-bottom: 4px double #727c94; padding-bottom: 6px;
+#map #pipes, #map #wood { top: 61%; font-size: .9em }
+#shopfronts { position: absolute; inset: 0; pointer-events: none; container-type: size }
+#pavement { position: absolute; bottom: 0; width: 100%; left: 0; pointer-events: none }
+.strained #pavement, .strained #shopfronts { filter: saturate(.8) brightness(.9) }
+#map .premises {
+  width: 10%; aspect-ratio: 1; min-height: 0; padding: 0; border: 0;
+  background: none; box-shadow: none; pointer-events: auto; --paint: #21cbb3;
 }
-.avenue button {
-  position: relative; width: 52px; padding: 31px 0 2px; font-size: 12px;
-  background: #222c49; border: 0; color: white;
+#map .premises::after { display: none }
+#map .premises.wood { --paint: #fa9825 }
+.premises svg { display: block; width: 100%; filter: drop-shadow(1px 2px 0 #26142888) }
+.premises.wood svg { transform: scaleX(-1) }
+.premises .blind { transform: scaleY(var(--shut)); transform-origin: 0 4px }
+.premises.quiet .light { fill: #988676 }
+.premises.quiet .clients { display: none }
+#map .premises.vacant { --paint: #737582 }
+.premises.vacant svg { filter: grayscale(.85) brightness(.75) }
+.premises span:not(:empty) {
+  position: absolute; right: 0; top: 0; font: bold max(12px,2.4cqw)/1 monospace;
+  color: white; background: #96263d; border: 1px solid #fff0cf; padding: 1px 3px;
 }
-.avenue button::before {
-  content: ''; position: absolute; inset: 3px 4px auto; height: 21px;
-  background: repeating-linear-gradient(90deg, var(--awning) 0 6px, #fff4d5 6px 12px) top / 100% 7px no-repeat,
-    linear-gradient(90deg, #ab7767 10%, #ffe1a3 10% 55%, #ab7767 55% 65%, #392e47 65% 90%, #ab7767 90%);
-  border-top: 4px solid #774f53; box-shadow: 2px 2px #090e21;
+.premises.vacant span:not(:empty) { background: #26283b }
+#map .premises:is(:hover,:focus-visible,[aria-pressed=true]) {
+  outline: 2px solid var(--paint); outline-offset: -1px; z-index: 2;
 }
-.avenue button.risk { --awning: var(--red); color: var(--red) }
-.avenue button.vacant { color: #a4acc0; text-decoration: line-through }
-.avenue button.vacant::before { background: repeating-linear-gradient(#464f66 0 3px, #232d46 3px 5px); border-color: #363b53 }
+@media (prefers-reduced-motion: no-preference) {
+  #streets:not(.still) ~ #shopfronts .blind { transition: transform 1s steps(6) }
+  #streets:not(.still) ~ #shopfronts .premises { animation: opening .65s steps(6) }
+  @keyframes opening { from { opacity: 0; translate: 0 -12% } to { opacity: 1; translate: 0 0 } }
+}
+@media (max-width: 480px) {
+  #map #pipes, #map #wood { font-size: 10px; top: 61%; padding: 2px 4px }
+  #map #pipes { left: 13% }
+  #map #wood { left: 87% }
+}
