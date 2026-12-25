@@ -24,6 +24,7 @@ function showMap(s, e) {
   }
   el('map').classList.toggle('strained', e.tension >= 45)
   showStreets(s, e)
+  showMarket(s, e)
   pin('school', 'Escola ↗', e.pupils + ' alumnes', s.course
     ? s.course.pipes + ' de llauneria i ' + s.course.wood + ' de fusteria. Acaben al torn ' + s.course.due + '.'
     : 'Cursos acabats. Tenir un títol no garanteix tenir clients.')
@@ -34,7 +35,7 @@ function showMap(s, e) {
     '. Amb ofici però sense prou ingressos: ' + (e.total - e.living - s.waiting - e.pupils) + '.', s.waiting > 0)
   function workshop(id, name) {
     const t = e[id]
-    pin(id, name + ' ↗', t.people + ' / ' + t.orders, t.people + ' professionals per a ' + t.orders +
+    pin(id, name + ' ↗', t.people + ' prof.\n' + t.orders + ' jorn.', t.people + ' professionals per a ' + t.orders +
       ' jornades. Ocupació mitjana: ' + percent(t.hours) + '. En poden viure ' + t.living +
       (s.sharing ? '. Comandes compartides.' : '. Els veterans tenen prioritat.'), t.people > t.orders)
   }
@@ -76,7 +77,7 @@ function reset() {
 function render() {
   const s = state
   const e = economy(s)
-  const done = s.turn > 12
+  const done = s.turn > campaignMonths
   el('manifest').hidden = !!role
   el('metrics').hidden = !role
   el('role').value = role
@@ -84,8 +85,8 @@ function render() {
   el('role').options[0].disabled = true
   const graduating = s.lives.graduation?.month === s.turn
   const priorMonth = scene && !scene.pending && !scene.voting && !graduating
-  el('turn').textContent = scene?.voting && done ? 'Gener següent' :
-    'Mes ' + (priorMonth ? s.turn - 1 : Math.min(s.turn, 12)) + ' / 12'
+  const month = Math.min(campaignMonths, priorMonth ? s.turn - 1 : s.turn)
+  el('turn').textContent = 'Mes ' + month + ' / ' + campaignMonths
   showMap(s, e)
   showMetrics(s, e)
   el('voice').textContent = ''
@@ -118,8 +119,19 @@ function render() {
     el('voice').textContent = voice
   }
   function choose(index, voting = false) {
-    scene = resolveTurn(s, role, index, voting)
+    scene = (s.turn > 12 ? futureTurn : resolveTurn)(s, role, index, voting)
     state = scene.next
+    if (!scene.pending) {
+      updateMarket(s, state)
+      const notices = Object.entries(state.market).filter(([, street]) => street.notice)
+        .map(([id, street]) => avenues[id][0] + ' · ' + street.notice)
+      if (notices.length) scene.echo = [scene.echo, ...notices].filter(Boolean).join('\n')
+    }
+    if (s.turn > 12) {
+      selected = futureChoices(s).field === 'repairs' ? 'pipes' : 'wood'
+      render()
+      return
+    }
     selected = ['office','pipes','factory','school','wood','pipes','factory','square','factory','wood','office','pipes'][s.turn - 1]
     if (s.turn === 5 || s.turn === 6) selected = state.trade
     if (s.turn === 7) selected = 'factory'
@@ -128,7 +140,7 @@ function render() {
     render()
   }
   if (!role) {
-    page('El barri del Vapor · 12 mesos', 'Qui vols ser?', 'La Laia i en Pau surten del mateix bloc cada matí i travessen el pati del Vapor per anar a treballar. Ella programa la línia de muntatge. Ell tramita comandes. Aquesta nit en Pau ha rebut una convocatòria de recursos humans.',
+    page('El barri del Vapor · 36 mesos', 'Qui vols ser?', 'Fa onze anys que la Laia programa la línia de muntatge del Vapor. En Pau, el veí del replà, hi tramita comandes. Els dissabtes fan un videojoc sobre el barri. Hi han dibuixat fins i tot el revolt on s’esperen per anar a treballar.\n\nAquest dissabte havien de posar-hi la música. Aquesta nit en Pau ha rebut una convocatòria de recursos humans.',
       'Tria una mirada. Els altres actuaran pel seu compte. Pots canviar de rol al menú superior abans de cada decisió.')
     const descriptions = ['Laia · Arribar a final de mes', 'Direcció · Gestionar l’empresa', 'Govern · Decidir les polítiques']
     roles.forEach((name, i) => action(descriptions[i], () => {
@@ -153,24 +165,26 @@ function render() {
     }
   } else if (scene?.pending) {
     page('Parlament · Pendent de votació', scene.headline, scene.line, scene.bill)
-    action('Mes següent · Veure la votació', () => choose(scene.index, true))
+    action(s.turn === campaignMonths ? 'Veure la votació final' : 'Mes següent · Veure la votació', () => choose(scene.index, true))
   } else if (scene) {
     el('info').textContent = scene.impact
     el('echo').textContent = scene.echo
     page((scene.voting ? 'Votació' : 'Conseqüències') + ' · ' + (scene.actor === role ? 'La teva decisió' : 'Decisió automàtica'),
       scene.headline, scene.line, scene.bill)
-    const talk = conversation(s, role)
+    const talk = s.turn <= 13 && conversation(s, role)
     action(talk ? 'Missatge · ' + talk.from + ' →' : done ? 'Veure el balanç' : scene.voting || graduating ? 'Continua →' : 'Mes següent →', () => {
       scene = talk ? { talk, voting: scene.voting } : null
       render()
     })
   } else if (done) {
     const result = e.living + '/' + e.total + ' amb sou suficient · ' + s.margin + ' M€ de resultat · Laia: ' + s.balance + ' € i estrès ' + s.stress + '%'
-    page('El barri del Vapor · Un any després', (e.total - e.living) + ' persones sense prou ingressos',
+    page('El barri del Vapor · Tres anys després', (e.total - e.living) + ' persones sense prou ingressos',
       'Abans: 330/350 amb sou suficient · 20 M€ de benefici · Laia: 1.800 € i estrès 22%.\n\nAra: ' + result +
       (previous ? '\n\nPartida anterior: ' + previous : ''),
-      (s.game ? 'Encara guardo la captura del joc que em va enviar en Pau.' : 'Fa mesos que no obro el joc que feia per gust.') +
-      (s.stress >= 60 ? ' Cada notificació em torna a aquella reunió.' : ' Avui he deixat el mòbil en una altra habitació.'))
+      'En aquests dos últims anys he dedicat ' + s.lostTime + ' vespres a guanyar un extra o mirar cursos. ' +
+      (s.nights ? 'En tota la partida n’he reservat ' + s.nights + ' per al nostre joc.' : 'No he tornat a tocar el nostre joc.') +
+      (s.keptSaturday ? '\n\nDissabte en Pau m’espera al revolt. Aquest cop no anem a treballar.' : '\n\nDissabte, de camí a la feina, passo pel revolt. En Pau no hi és.') +
+      '\n\nNo em fa por haver d’aprendre coses noves. Em fa por passar-me la vida aprenent a sobreviure sense tenir temps de viure.')
     const heading = document.createElement('h2')
     heading.textContent = 'Què se n’ha fet, de cadascú?'
     el('endings').append(heading)
@@ -189,6 +203,14 @@ function render() {
     }
     previous = result
     action('Torna a jugar', reset)
+  } else if (s.turn > 12) {
+    const c = futureChoices(s)
+    const actor = institution(s.turn)
+    const worker = role === 'Laia'
+    page(role + ' · Any ' + Math.ceil(s.turn / 12) + (worker ? ' · ' + jobName(s) : ''),
+      c.title, c.text, actor + ' · ' + c.contract)
+    if (!worker && role !== actor) action('Veure la decisió · ' + actor, () => choose(null))
+    else (worker ? c.personal : c.policies).forEach(([label], i) => action(label, () => choose(i)))
   } else {
     const actor = institution(s.turn)
     const worker = role === 'Laia'

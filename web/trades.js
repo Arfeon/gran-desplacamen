@@ -46,7 +46,7 @@ function workshopStories(s, e, id) {
   const base = wood ? 60 : 100
   const lost = base + extra - t.orders
   const orders = 'Al gener hi havia ' + base + ' jornades.' +
-    (extra ? ' Les inversions n’han afegit ' + extra + '.' : '') +
+    (extra ? ' Balanç de comandes locals i automatització: ' + (extra > 0 ? '+' : '') + extra + ' jornades.' : '') +
     (lost ? ' Amb menys sous al Vapor, les famílies han ajornat ' + lost + ' jornades de feina.' : '')
   const pay = Math.round(t.income * 1500)
   const split = s.sharing

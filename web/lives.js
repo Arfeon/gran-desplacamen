@@ -125,10 +125,10 @@ function neighbourhoodNews(month, before, s, e) {
         'El consell confirma en Bernat al càrrec.') + (m.martaBack ? ' La Marta rep una de les deu ofertes de suport.' : m.pauBack ? ' Una de les deu trucades és per a en Pau.' : ''))
       break
     case 12:
-      lines.push('Núria · Nit electoral\n' + (e.tension >= 60 ? 'La plaça s’omple de llibretes buides. Els socis de govern retiren el suport a la Núria.' :
+      lines.push('Núria · Balanç del primer any\n' + (e.tension >= 60 ? 'La plaça s’omple de llibretes buides. Els socis de govern amenacen de retirar el suport a la Núria.' :
         'Els socis renoven el pacte. La Núria porta al despatx les llibretes que li van deixar al ple.'))
   }
-  if (s.pay < before.pay) {
+  if (month <= 12 && s.pay < before.pay) {
     const reason = s.job === 'waiting' || s.job === 'course' ? 'Ara depenc de la prestació.' :
       before.job === 'course' ? 'El diploma no incloïa clients.' : 'Han caigut els encàrrecs del meu ofici.'
     lines.push(reason + ' Passo de ' + before.pay + ' a ' + s.pay + ' € al mes.')

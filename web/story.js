@@ -10,8 +10,11 @@ function personalChoice(s) {
       ['Comprar el curs d’IA · 180 €', { training: true, cost: 180, strain: 8 }], ['Ajudar en Pau a recollir signatures', { petition: true, strain: -5 }]],
     ['La demostració', 'A les oficines han estalviat sous. Ara el consell vol fer el mateix a la fàbrica. El programa que he escrit ens estalvia tres hores de feina al dia, però de vegades atura la línia per error.\n\nEl director em demana una demostració. A la primera fila hi ha els dinou companys del meu equip.',
       ['Ensenyar només la prova que surt bé', { demo: true, strain: 6 }], ['Documentar les fallades amb la plantilla', { report: true, strain: 3 }]],
-    ['La nova promesa', (working ? 'En Pau m’ensenya la carta de l’oficina d’ocupació i em demana quin ofici triaria jo.' : 'Quan vaig a demanar la prestació, la tècnica em dona el mateix fullet que a en Pau.') + ' L’escola que va formar els llauners del barri obre matrícula per a persones acomiadades. Té deu places de cada ofici i demana diners per canviar l’oferta.\n\n«Marqueu una preferència. No us podem garantir ni la plaça ni la feina.»',
-      ['Demanar llauneria', { wish: 'pipes', strain: 4 }], ['Demanar fusteria', { wish: 'wood', strain: 4 }]],
+    ['El telèfon de secretaria', 'Pau · «Recordes els nois dels baixants? He trucat a la seva escola. Obren deu places de cada ofici per als acomiadats. Demà hi vaig. Vens?»\n\n' +
+      (working ? 'Jo encara tinc feina. L’acompanyo a fer la preinscripció. Em pregunta què triaria jo.' :
+        'Des que em van fer fora he enviat vint currículums. Cap resposta. A la cua de matrícula reconec mitja línia de muntatge. Jo també porto el DNI.'),
+      [working ? 'Recomanar-li llauneria' : 'Preinscriure’m a llauneria', { wish: 'pipes', strain: 4 }],
+      [working ? 'Recomanar-li fusteria' : 'Preinscriure’m a fusteria', { wish: 'wood', strain: 4 }]],
     ['El primer encàrrec', (working ? 'En Pau m’ha demanat que li avanci diners per a les eines del curs.' : 'Per acabar el curs necessito eines. He de pagar-les abans de cobrar la primera factura.') + ' Els tallers esperen una comanda de taules per a les oficines del Vapor. Si compren aquí, hi haurà vint jornades de fusteria.\n\nA la nau vella, al pati de la fàbrica, la cooperativa deixa compartir eines i penja les ofertes en un tauler.',
       ['Compartir eines amb la cooperativa · 90 €', { member: true, cost: 90, strain: -4 }], ['Comprar el lot · 240 €', { cost: 240, strain: 7 }]],
     ['La primera oferta', (working ? 'En Pau m’envia una foto del tauler de la nau.' : 'Torno a la nau amb el diploma a la motxilla.') + ' Una jornada a meitat de preu. Nou noms apuntats.\n\nLa cooperativa vol repartir les hores i que les empreses hi afegeixin un 25 %. Per defensar-ho al ple ens demanen que fem públiques les tarifes.',
@@ -120,10 +123,7 @@ function resolveTurn(s, role, index, voting = false) {
   if (s.turn === 9 && next.factory < s.factory && s.job === 'factory') next.job = 'waiting'
   if (s.turn === 11 && next.office > s.office && person.applied && s.job === 'waiting') next.job = 'office'
   const e = economy(next)
-  const trade = e[next.job]
-  const ratio = trade ? (next.sharing ? trade.income : Math.max(0, 1 - (trade.people - trade.living) / 20)) :
-    ['factory', 'office'].includes(next.job) ? 1 : .45
-  next.pay = Math.round(1500 * ratio)
+  next.pay = monthlyPay(next, e)
   next.balance = s.balance + next.pay - 1200 - (person.cost || 0)
   next.stress = Math.max(0, Math.min(100, s.stress + person.strain + (next.pay < 1200 ? 8 : -2)))
   const news = reaction(s, next, e)
@@ -136,6 +136,13 @@ function resolveTurn(s, role, index, voting = false) {
   const impact = (gain ? 'Resultat empresarial ' + (gain > 0 ? '+' : '') + gain + ' M€. ' : '') + displacement(next, e)
   next.history[s.turn - 1] = chapter + '\n' + headline + '\nLaia · ' + reply + '\n' + line + '\n' + echo + (tally ? '\n' + tally : '') + '\n' + bill + '\n' + impact
   return { next, headline, line, echo, bill, actor, impact, voting }
+}
+
+function monthlyPay(s, e) {
+  const trade = e[s.job]
+  if (!trade) return ['factory', 'office'].includes(s.job) ? 1500 : 675
+  const ratio = s.sharing ? trade.income : Math.max(0, 1 - (trade.people - trade.living) / 20)
+  return Math.round(1500 * ratio)
 }
 
 function displacement(s, e) {

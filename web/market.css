@@ -1,0 +1,24 @@
+#market { background: #10172b; border-top: 2px solid var(--line); font-size: 14px }
+.avenue { position: static; padding: 10px 14px; --awning: var(--mint) }
+.avenue.wood button::before { border-radius: 12px 12px 0 0; border-top-color: #b56842 }
+.avenue button.risk::after { content: '!'; position: absolute; top: 0; right: 0; padding: 1px 5px; background: #951c37; color: white }
+@media (max-height: 920px) { main > section { position: static } }
+.avenue.wood { --awning: var(--gold) }
+.avenue strong { color: var(--awning) }
+.avenue > div:first-of-type {
+  display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0;
+  border-bottom: 4px double #727c94; padding-bottom: 6px;
+}
+.avenue button {
+  position: relative; width: 52px; padding: 31px 0 2px; font-size: 12px;
+  background: #222c49; border: 0; color: white;
+}
+.avenue button::before {
+  content: ''; position: absolute; inset: 3px 4px auto; height: 21px;
+  background: repeating-linear-gradient(90deg, var(--awning) 0 6px, #fff4d5 6px 12px) top / 100% 7px no-repeat,
+    linear-gradient(90deg, #ab7767 10%, #ffe1a3 10% 55%, #ab7767 55% 65%, #392e47 65% 90%, #ab7767 90%);
+  border-top: 4px solid #774f53; box-shadow: 2px 2px #090e21;
+}
+.avenue button.risk { --awning: var(--red); color: var(--red) }
+.avenue button.vacant { color: #a4acc0; text-decoration: line-through }
+.avenue button.vacant::before { background: repeating-linear-gradient(#464f66 0 3px, #232d46 3px 5px); border-color: #363b53 }
