@@ -13,6 +13,9 @@ select { padding: 6px; color: var(--ink); background: var(--gold); font: bold 16
 main { grid-template-columns: minmax(0,1fr) clamp(350px,33%,430px); gap: 0 }
 section { align-self: start; position: sticky; top: 0 }
 #map { position: relative; font-size: clamp(12px,1.15vw,17px) }
+#map > img { height: auto }
+.missing { max-width: 34rem; padding: 10vh 24px; margin: auto }
+.missing a { color: var(--mint) }
 img { display: block; width: 100%; transition: filter .6s }
 .strained img { filter: saturate(.72) brightness(.83) }
 button, summary { cursor: pointer }

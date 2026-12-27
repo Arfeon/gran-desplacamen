@@ -4,6 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>El Gran Desplaçament · El barri del Vapor</title>
+  <meta name="description" content="Tres anys al barri del Vapor. Com vius quan la feina que t’havia de donar un futur deixa de ser segura?">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://desplacament.humanforged.dev/">
+  <meta property="og:url" content="https://desplacament.humanforged.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ca_ES">
+  <meta property="og:title" content="El Gran Desplaçament · Humanforged">
+  <meta property="og:description" content="Una simulació sobre la por de deixar de ser necessari. Tria entre la Laia, la direcció i el govern.">
+  <meta property="og:image" content="https://desplacament.humanforged.dev/barri.png">
+  <meta property="og:image:alt" content="El barri del Vapor, amb la fàbrica i els tallers al voltant de la plaça">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="factory.css">
   <link rel="stylesheet" href="office.css">
@@ -37,7 +48,7 @@
   <main>
     <section aria-label="Mapa interactiu del barri del Vapor">
       <div id="map">
-        <img src="barri.png" alt="L’escola i les oficines, la fàbrica i la plaça entre dos tallers">
+        <img src="barri.png" width="1254" height="1254" fetchpriority="high" alt="L’escola i les oficines, la fàbrica i la plaça entre dos tallers">
         <div id="streets" aria-hidden="true"></div>
         <svg id="pavement" viewBox="0 0 560 100" aria-hidden="true" shape-rendering="crispEdges">
           <defs>
@@ -94,7 +105,9 @@
         <summary>Diari del barri</summary>
         <ol id="journal"></ol>
       </details>
-      <footer>Humanforged.dev · Simulació fictícia</footer>
+      <footer>Humanforged.dev · Beta 0.2 · Simulació fictícia<br>
+        Les xifres i els escenaris no són prediccions. El joc tracta l’atur, el deute i l’ansietat.
+        La partida no es desa: si actualitzes la pàgina, tornaràs a començar.</footer>
     </aside>
   </main>
   <dialog id="plant" aria-labelledby="plant-title">
@@ -114,7 +127,7 @@
     </div>
     <div class="floor" id="administration" hidden>
       <img src="office.png" loading="lazy" alt="Les oficines del Vapor, amb els servidors entre el despatx de direcció i la cafetera">
-      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <svg class="desk-filter" width="0" height="0" aria-hidden="true">
         <filter id="desk-alpha">
           <feComponentTransfer>
             <feFuncA type="linear" slope="25" intercept="-23.2"/>

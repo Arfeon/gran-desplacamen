@@ -113,7 +113,7 @@ function openTrades(id, s, e, role) {
   const [name, alt] = tradeRooms[id]
   const image = floor.querySelector('img')
   image.alt = alt
-  image.src = id + '.png'
+  image.src = new URL(id + '.png', el('map').querySelector('img').src).href
   const school = id === 'school'
   const stories = school ? schoolStories(s, e) : workshopStories(s, e, id)
   for (const button of floor.querySelectorAll('[data-zone]')) {
