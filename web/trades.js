@@ -1,7 +1,7 @@
 const tradeRooms = {
-  school: ['Escola d’oficis', 'Aules de llauneria i fusteria separades per un passadís'],
-  pipes: ['Llauneria', 'Taller amb canonades, una caldera i un tauler d’encàrrecs'],
-  wood: ['Fusteria', 'Taller amb una cadira a mig fer i un tauler d’encàrrecs']
+  school: [tr('Escola d’oficis'), tr('Aules de llauneria i fusteria separades per un passadís')],
+  pipes: [tr('Llauneria'), tr('Taller amb canonades, una caldera i un tauler d’encàrrecs')],
+  wood: [tr('Fusteria'), tr('Taller amb una cadira a mig fer i un tauler d’encàrrecs')]
 }
 
 function prospects(s, e, id) {
@@ -9,31 +9,31 @@ function prospects(s, e, id) {
   const { people, orders } = e[id]
   const last = s.lives.graduation?.[id]
   if (!count && !s.course && last?.graduates) {
-    const change = last.previous + ' professionals + ' + last.graduates + ' titulats = ' + last.people + ' per a ' + last.orders + ' jornades.'
-    return 'Mes ' + s.lives.graduation.month + ' · ' + change +
-      (people === last.people && orders === last.orders ? '' : ' Ara són ' + people + ' per a ' + orders + ' jornades.')
+    const change = last.previous + tr(' professionals + ') + last.graduates + tr(' titulats = ') + last.people + tr(' per a ') + last.orders + tr(' jornades.')
+    return tr('Mes ') + s.lives.graduation.month + ' · ' + change +
+      (people === last.people && orders === last.orders ? '' : tr(' Ara són ') + people + tr(' per a ') + orders + tr(' jornades.'))
   }
-  if (!count) return 'Aquesta promoció no té alumnes d’aquest ofici. Al barri hi ha ' + people + ' professionals per a ' + orders + ' jornades.'
+  if (!count) return tr('Aquesta promoció no té alumnes d’aquest ofici. Al barri hi ha ') + people + tr(' professionals per a ') + orders + tr(' jornades.')
   const gap = people + count - orders
-  return 'En començar el mes ' + s.course.due + ' hi haurà ' + (people + count) + ' professionals: els ' + people + ' actuals i ' + count + ' titulats nous. Amb les ' + orders + ' jornades d’avui, ' +
-    (gap > 0 ? 'en faltaran ' + gap + ' perquè tothom en tingui una.' : 'n’hi haurà almenys una per persona.')
+  return tr('En començar el mes ') + s.course.due + tr(' hi haurà ') + (people + count) + tr(' professionals: els ') + people + tr(' actuals i ') + count + tr(' titulats nous. Amb les ') + orders + tr(' jornades d’avui, ') +
+    (gap > 0 ? tr('en faltaran ') + gap + tr(' perquè tothom en tingui una.') : tr('n’hi haurà almenys una per persona.'))
 }
 
 function schoolStories(s, e) {
   const vote = s.lives.votes.find(v => v.month === 4)
-  const admissions = s.turn < 3 ? 'La primera promoció de llauneria acaba al mes 3. Abans de donar-los el diploma, la mestra els demana qui té un primer client.'
-    : s.turn < 5 ? 'Els vint llauners ja han sortit a buscar feina. Per al pròxim curs hi ha vint persones acomiadades i quaranta joves que esperen plaça. De moment només n’hi ha deu per ofici.'
-      : (vote?.approved ? 'El Parlament ha aprovat el finançament.' : 'La proposta no ha arribat als 51 vots. Han quedat deu places per ofici.') +
-        (s.course ? ' Hi entren 20 persones de la cua de l’atur' + (e.pupils > 20 ? ' i ' + (e.pupils - 20) + ' joves de la llista d’espera' : '') + '. Cap plaça garanteix un contracte.' : ' La segona promoció ja ha sortit. Tria un ofici per comparar el dia dels diplomes amb la situació actual.')
-  const voice = !s.lives.pauTrade ? 'A la pissarra hi ha dibuixat com es canvia un colze de coure. Al marge algú ha escrit: «Quant es cobra la primera visita?»'
-    : s.lives.pauBack ? 'Pau · He tornat al Vapor a resoldre incidències. Encara tinc la caixa d’eines sota el llit.'
-      : s.lives.firstDismissal && s.lives.pauTrade === s.trade ? 'Laia · En Pau em va guardar lloc el primer dia. Ens vam deixar els apunts. Ara, quan sona un telèfon, tots dos mirem si és el nostre.'
-        : 'Pau · Vaig triar ' + s.lives.pauCourse + '. El primer dia ens van donar una llista d’eines. Jo esperava que al darrere hi hagués una llista de clients.'
+  const admissions = s.turn < 3 ? tr('La primera promoció de llauneria acaba al mes 3. Abans de donar-los el diploma, la mestra els demana qui té un primer client.')
+    : s.turn < 5 ? tr('Els vint llauners ja han sortit a buscar feina. Per al pròxim curs hi ha vint persones acomiadades i quaranta joves que esperen plaça. De moment només n’hi ha deu per ofici.')
+      : (vote?.approved ? tr('El Parlament ha aprovat el finançament.') : tr('La proposta no ha arribat als 51 vots. Han quedat deu places per ofici.')) +
+        (s.course ? tr(' Hi entren 20 persones de la cua de l’atur') + (e.pupils > 20 ? tr(' i ') + (e.pupils - 20) + tr(' joves de la llista d’espera') : '') + tr('. Cap plaça garanteix un contracte.') : tr(' La segona promoció ja ha sortit. Tria un ofici per comparar el dia dels diplomes amb la situació actual.'))
+  const voice = !s.lives.pauTrade ? tr('A la pissarra hi ha dibuixat com es canvia un colze de coure. Al marge algú ha escrit: «Quant es cobra la primera visita?»')
+    : s.lives.pauBack ? tr('Pau · He tornat al Vapor a resoldre incidències. Encara tinc la caixa d’eines sota el llit.')
+      : s.lives.firstDismissal && s.lives.pauTrade === s.trade ? tr('Laia · En Pau em va guardar lloc el primer dia. Ens vam deixar els apunts. Ara, quan sona un telèfon, tots dos mirem si és el nostre.')
+        : tr('Pau · Vaig triar ') + tr(s.lives.pauCourse) + tr('. El primer dia ens van donar una llista d’eines. Jo esperava que al darrere hi hagués una llista de clients.')
   return {
-    bench: ['Llauneria', s.course ? s.course.pipes + ' alumnes de llauneria' : 'Llauneria · Després del curs', prospects(s, e, 'pipes')],
-    boardJobs: ['Fusteria', s.course ? s.course.wood + ' alumnes de fusteria' : 'Fusteria · Després del curs', prospects(s, e, 'wood')],
-    intake: [s.course ? 'Matrícula' : 'Promoció', s.course ? e.pupils + ' alumnes · Cada figura representa 5 alumnes' : 'Aules buides · Promoció del mes ' + s.lives.graduation.month, admissions],
-    voices: ['Passadís', 'Entre classes', voice]
+    bench: [tr('Llauneria'), s.course ? s.course.pipes + tr(' alumnes de llauneria') : tr('Llauneria · Després del curs'), prospects(s, e, 'pipes')],
+    boardJobs: [tr('Fusteria'), s.course ? s.course.wood + tr(' alumnes de fusteria') : tr('Fusteria · Després del curs'), prospects(s, e, 'wood')],
+    intake: [s.course ? tr('Matrícula') : tr('Promoció'), s.course ? e.pupils + tr(' alumnes · Cada figura representa 5 alumnes') : tr('Aules buides · Promoció del mes ') + s.lives.graduation.month, admissions],
+    voices: [tr('Passadís'), tr('Entre classes'), voice]
   }
 }
 
@@ -45,23 +45,23 @@ function workshopStories(s, e, id) {
   const extra = wood ? s.furniture : s.repairs
   const base = wood ? 60 : 100
   const lost = base + extra - t.orders
-  const orders = 'Al gener hi havia ' + base + ' jornades.' +
-    (extra ? ' Balanç de comandes locals i automatització: ' + (extra > 0 ? '+' : '') + extra + ' jornades.' : '') +
-    (lost ? ' Amb menys sous al Vapor, les famílies han ajornat ' + lost + ' jornades de feina.' : '')
+  const orders = tr('Al gener hi havia ') + base + tr(' jornades.') +
+    (extra ? tr(' Balanç de comandes locals i automatització: ') + (extra > 0 ? '+' : '') + extra + tr(' jornades.') : '') +
+    (lost ? tr(' Amb menys sous al Vapor, les famílies han ajornat ') + lost + tr(' jornades de feina.') : '')
   const pay = Math.round(t.income * 1500)
   const split = s.sharing
-    ? (s.supplementEnded ? 'Amb les hores repartides i sense el complement, cadascú cobra ' : 'Amb les hores repartides i el complement del 25 %, cadascú cobra ') + pay + ' € dels 1.500 € de referència. ' + (below ? 'Falten ' + (1200 - pay) + ' € per arribar al mínim de 1.200 €.' : 'Tothom arriba al mínim de 1.200 €.')
-    : 'Els veterans tenen prioritat perquè conserven la clientela. ' + (below ? 'Qui acaba de sortir de l’escola és qui més nota que falten encàrrecs.' : 'Avui hi ha prou jornades per a tothom.')
+    ? (s.supplementEnded ? tr('Amb les hores repartides i sense el complement, cadascú cobra ') : tr('Amb les hores repartides i el complement del 25 %, cadascú cobra ')) + pay + tr(' € dels 1.500 € de referència. ') + (below ? tr('Falten ') + (1200 - pay) + tr(' € per arribar al mínim de 1.200 €.') : tr('Tothom arriba al mínim de 1.200 €.'))
+    : tr('Els veterans tenen prioritat perquè conserven la clientela. ') + (below ? tr('Qui acaba de sortir de l’escola és qui més nota que falten encàrrecs.') : tr('Avui hi ha prou jornades per a tothom.'))
   const voice = s.lives.pauTrade === id && !s.course && !s.lives.pauBack
-    ? 'Pau · ' + (s.lives.pauSecure ? 'Avui m’han tornat a trucar. No era per demanar preu. Era per dir-me quan podia començar.' : s.sharing ? 'Per fi tinc hores al taller. He fet els números dos cops. Encara em falten ' + (1200 - pay) + ' € per cobrir les despeses.' : 'M’he passat el matí fent pressupostos. A la llibreta hi ha feina per a tres setmanes. De signats, cap.')
-    : s.job === id ? 'Laia · ' + (below ? 'He reconegut la lletra del company que em va ensenyar a fer el primer pressupost. El seu era al costat del meu.' : 'He pogut cobrar la feina. Feia dies que no obria la llibreta sense por.')
-      : wood ? 'Al taulell hi ha una cadira per reparar. «Abans em preguntaven quan la tindria. Ara em pregunten si els sortiria més a compte esperar.»'
-        : 'Una veïna ha deixat una foto de la taca d’humitat. «Em pots fer dos preus? Un per arreglar-ho i un per aguantar fins al mes que ve.»'
+    ? 'Pau · ' + (s.lives.pauSecure ? tr('Avui m’han tornat a trucar. No era per demanar preu. Era per dir-me quan podia començar.') : s.sharing ? tr('Per fi tinc hores al taller. He fet els números dos cops. Encara em falten ') + (1200 - pay) + tr(' € per cobrir les despeses.') : tr('M’he passat el matí fent pressupostos. A la llibreta hi ha feina per a tres setmanes. De signats, cap.'))
+    : s.job === id ? 'Laia · ' + (below ? tr('He reconegut la lletra del company que em va ensenyar a fer el primer pressupost. El seu era al costat del meu.') : tr('He pogut cobrar la feina. Feia dies que no obria la llibreta sense por.'))
+      : wood ? tr('Al taulell hi ha una cadira per reparar. «Abans em preguntaven quan la tindria. Ara em pregunten si els sortiria més a compte esperar.»')
+        : tr('Una veïna ha deixat una foto de la taca d’humitat. «Em pots fer dos preus? Un per arreglar-ho i un per aguantar fins al mes que ve.»')
   return {
-    bench: ['Repartiment', t.living + ' de ' + t.people + ' amb sou suficient · Ocupació mitjana: ' + percent(t.hours), split],
-    boardJobs: ['Encàrrecs', t.people + ' professionals · ' + t.orders + ' jornades', 'Cada barra representa 10 persones. En verd, les que arriben a 1.200 €. ' + orders],
-    intake: ['Diplomes', 'De l’aula al taller', prospects(s, e, id)],
-    voices: ['Taulell', shortfall ? 'Falten ' + shortfall + ' jornades per tenir-ne una per persona' : 'Hi ha prou jornades per a tothom', voice]
+    bench: [tr('Repartiment'), t.living + tr(' de ') + t.people + tr(' amb sou suficient · Ocupació mitjana: ') + percent(t.hours), split],
+    boardJobs: [tr('Encàrrecs'), t.people + tr(' professionals · ') + t.orders + tr(' jornades'), tr('Cada barra representa 10 persones. En verd, les que arriben a 1.200 €. ') + orders],
+    intake: [tr('Diplomes'), tr('De l’aula al taller'), prospects(s, e, id)],
+    voices: [tr('Taulell'), shortfall ? tr('Falten ', 2) + shortfall + tr(' jornades per tenir-ne una per persona') : tr('Hi ha prou jornades per a tothom'), voice]
   }
 }
 
@@ -79,8 +79,8 @@ function fillClassrooms(layer, s) {
       const { graduates, people, orders } = s.lives.graduation[id]
       const card = document.createElement('div')
       card.className = 'promotion ' + id
-      card.textContent = (graduates ? '+' + graduates + ' titulats' : 'Sense titulats nous') +
-        '\n' + people + ' professionals\n' + orders + ' jornades'
+      card.textContent = (graduates ? '+' + graduates + tr(' titulats') : tr('Sense titulats nous')) +
+        '\n' + people + tr(' professionals\n') + orders + tr(' jornades')
       layer.append(card)
     }
     for (let i = 0; i < pupils / 5; i++) {
@@ -88,7 +88,7 @@ function fillClassrooms(layer, s) {
       const pupil = citizen(layer, 10 + index * 50 + i % 4 * 9 + row * 1.5, 53 + row * 16, 16, (i + row + index) % 4)
       if (!index) pupil.firstChild.style.scale = '-1 1'
     }
-    tradeLabel(layer, tradeRooms[id][0] + (s.course ? ' · ' + pupils : ' · Mes ' + s.lives.graduation.month), id)
+    tradeLabel(layer, tradeRooms[id][0] + (s.course ? ' · ' + pupils : tr(' · Mes ') + s.lives.graduation.month), id)
   }
 }
 
@@ -103,8 +103,8 @@ function fillWorkshop(layer, trade) {
     actor.classList.add('trade-group')
     actor.style.setProperty('--covered', covered * 10 + '%')
   }
-  tradeLabel(layer, trade.living + ' amb sou suficient', 'paid')
-  tradeLabel(layer, (trade.people - trade.living) + ' per sota del mínim', 'unpaid')
+  tradeLabel(layer, trade.living + tr(' amb sou suficient'), 'paid')
+  tradeLabel(layer, (trade.people - trade.living) + tr(' per sota del mínim'), 'unpaid')
 }
 
 function openTrades(id, s, e, role) {

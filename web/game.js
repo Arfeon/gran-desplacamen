@@ -1,6 +1,6 @@
 const el = id => document.getElementById(id)
 const percent = n => Math.round(n * 100) + '%'
-const deciders = { Direcció: 'la direcció', Govern: 'el Govern' }
+const deciders = { Direcció: tr('la direcció'), Govern: tr('el Govern') }
 let state = initialState()
 let selected = 'office'
 let scene = null
@@ -29,23 +29,23 @@ function showMap(s, e) {
   el('map').classList.toggle('strained', e.tension >= 45)
   showStreets(s, e)
   showMarket(s, e)
-  pin('school', 'Escola ↗', e.pupils + ' alumnes', s.course
-    ? s.course.pipes + ' de llauneria i ' + s.course.wood + ' de fusteria. Acaben al torn ' + s.course.due + '.'
-    : 'Cursos acabats. Tenir un títol no garanteix tenir clients.')
-  pin('office', 'Oficines ↗', s.office + ' llocs', 'De 100 llocs en queden ' + s.office + '. Menys sous al barri vol dir menys reformes als tallers.', s.office < 100)
-  pin('factory', 'Fàbrica ↗', s.factory + ' llocs', s.privateGate ? 'La reixa del Vapor impedeix arribar al tauler. L’assemblea es reuneix al carrer.' :
-    s.turn > 7 ? 'El taller del pati dona 12 jornades de llauneria. El tauler continua obert.' : 'Al pati del Vapor, la cooperativa comparteix eines i penja encàrrecs al tauler de la nau.')
-  pin('square', 'Plaça ↗', s.waiting + ' en atur', 'Sense feina: ' + s.waiting + '. Estudiant: ' + e.pupils +
-    '. Amb ofici però sense prou ingressos: ' + (e.total - e.living - s.waiting - e.pupils) + '.', s.waiting > 0)
+  pin('school', tr('Escola ↗'), e.pupils + tr(' alumnes'), s.course
+    ? s.course.pipes + tr(' de llauneria i ') + s.course.wood + tr(' de fusteria. Acaben al torn ') + s.course.due + '.'
+    : tr('Cursos acabats. Tenir un títol no garanteix tenir clients.'))
+  pin('office', tr('Oficines ↗'), s.office + tr(' llocs'), tr('De 100 llocs en queden ') + s.office + tr('. Menys sous al barri vol dir menys reformes als tallers.'), s.office < 100)
+  pin('factory', tr('Fàbrica ↗'), s.factory + tr(' llocs'), s.privateGate ? tr('La reixa del Vapor impedeix arribar al tauler. L’assemblea es reuneix al carrer.') :
+    s.turn > 7 ? tr('El taller del pati dona 12 jornades de llauneria. El tauler continua obert.') : tr('Al pati del Vapor, la cooperativa comparteix eines i penja encàrrecs al tauler de la nau.'))
+  pin('square', tr('Plaça ↗'), s.waiting + tr(' en atur'), tr('Sense feina: ') + s.waiting + tr('. Estudiant: ') + e.pupils +
+    tr('. Amb ofici però sense prou ingressos: ') + (e.total - e.living - s.waiting - e.pupils) + '.', s.waiting > 0)
   function workshop(id, name) {
     const t = e[id]
     const count = streetPlan(s, id).open
-    pin(id, name + ' ↗', count === 1 ? '1 local' : count + ' locals', t.people + ' professionals per a ' + t.orders +
-      ' jornades. Ocupació mitjana: ' + percent(t.hours) + '. En poden viure ' + t.living +
-      (s.sharing ? '. Comandes compartides.' : '. Els veterans tenen prioritat.'), t.people > t.orders)
+    pin(id, name + ' ↗', count === 1 ? tr('1 local') : count + tr(' locals'), t.people + tr(' professionals per a ') + t.orders +
+      tr(' jornades. Ocupació mitjana: ') + percent(t.hours) + tr('. En poden viure ') + t.living +
+      (s.sharing ? tr('. Comandes compartides.') : tr('. Els veterans tenen prioritat.')), t.people > t.orders)
   }
-  workshop('pipes', 'Llauners')
-  workshop('wood', 'Fusters')
+  workshop('pipes', tr('Llauners'))
+  workshop('wood', tr('Fusters'))
 }
 
 function showMetrics(s, e) {
@@ -54,7 +54,7 @@ function showMetrics(s, e) {
     const name = document.createElement('span')
     name.textContent = label
     const number = document.createElement('b')
-    number.textContent = value + unit
+    number.textContent = unit.replace('{0}', value)
     number.style.color = 'var(--' + tone + ')'
     const bar = document.createElement('meter')
     bar.setAttribute('aria-label', label)
@@ -63,12 +63,12 @@ function showMetrics(s, e) {
     bar.value = value
     el('metrics').append(name, number, bar)
   }
-  metric(s.margin < 0 ? 'Pèrdues' : 'Benefici empresarial', Math.abs(s.margin), 100, s.margin < 0 ? 'red' : 'mint', ' M€')
-  metric('Fons públics', s.funds, 80, 'gold', ' M€')
-  metric('Sou suficient', e.living, e.total, 'mint', ' / ' + e.total)
-  metric('Tensió social', e.tension, 100, 'red', '%')
-  metric(s.balance < 0 ? 'Deute de la Laia' : 'Estalvis de la Laia', Math.abs(s.balance), 5400, s.balance < 0 ? 'red' : 'mint', ' €')
-  metric('Estrès de la Laia', s.stress, 100, 'red', '%')
+  metric(s.margin < 0 ? tr('Pèrdues') : tr('Benefici empresarial'), Math.abs(s.margin), 100, s.margin < 0 ? 'red' : 'mint', tr('{0} M€'))
+  metric(tr('Fons públics'), s.funds, 80, 'gold', tr('{0} M€'))
+  metric(tr('Sou suficient'), e.living, e.total, 'mint', '{0} / ' + e.total)
+  metric(tr('Tensió social'), e.tension, 100, 'red', '{0}%')
+  metric(s.balance < 0 ? tr('Deute de la Laia') : tr('Estalvis de la Laia'), Math.abs(s.balance), 5400, s.balance < 0 ? 'red' : 'mint', tr('{0} €'))
+  metric(tr('Estrès de la Laia'), s.stress, 100, 'red', '{0}%')
 }
 
 function reset() {
@@ -100,8 +100,8 @@ function perform(move) {
 function save() {
   el('resumed').textContent = ''
   el('saving').textContent = writeSave(moves, state)
-    ? 'La partida es desa automàticament en aquest navegador. No s’envia enlloc.'
-    : 'Aquest navegador no permet desar la partida. Si tanques la pàgina, la perdràs.'
+    ? tr('La partida es desa automàticament en aquest navegador. No s’envia enlloc.')
+    : tr('Aquest navegador no permet desar la partida. Si tanques la pàgina, la perdràs.')
 }
 
 function replay(saved) {
@@ -120,10 +120,10 @@ function resume() {
   previous = null
   reset()
   if (!saved) return
-  let notice = 'No s’ha pogut recuperar la partida desada. Comences de nou.'
+  let notice = tr('No s’ha pogut recuperar la partida desada. Comences de nou.')
   if (!saved.invalid && replay(saved)) {
-    notice = fingerprint(state) === saved.check ? 'Partida recuperada. Continues on ho vas deixar.' :
-      'El joc ha canviat des de l’última visita. Hem aplicat les teves decisions a la versió nova.'
+    notice = fingerprint(state) === saved.check ? tr('Partida recuperada. Continues on ho vas deixar.') :
+      tr('El joc ha canviat des de l’última visita. Hem aplicat les teves decisions a la versió nova.')
     render()
   } else reset()
   el('resumed').textContent = notice
@@ -141,7 +141,7 @@ function render() {
   const graduating = s.lives.graduation?.month === s.turn
   const priorMonth = scene && !scene.pending && !scene.voting && !graduating
   const month = Math.min(campaignMonths, priorMonth ? s.turn - 1 : s.turn)
-  el('turn').textContent = 'Mes ' + month + ' / ' + campaignMonths
+  el('turn').textContent = tr('Mes ') + month + ' / ' + campaignMonths
   if (!replaying) {
     showMap(s, e)
     showMetrics(s, e)
@@ -201,19 +201,19 @@ function render() {
     render()
   }
   if (!role) {
-    page('El barri del Vapor · 36 mesos', 'Qui vols ser?', 'Dilluns entra en servei l’assistent de comandes del Vapor. En Bernat, el director, té dues llistes de personal damunt la taula. A la conselleria, la Núria prepara un discurs sobre les feines que crearà la inversió. Encara no ha vist cap de les dues llistes.\n\nLa Laia programa la línia de muntatge. En Pau, el seu veí, tramita comandes a les oficines. Els dissabtes fan un videojoc sobre el barri. Avui, mentre dibuixaven el camí de casa a la fàbrica, a en Pau li ha arribat una convocatòria de recursos humans.',
-      'Tria una mirada. Els altres actuaran pel seu compte. Pots canviar de rol al menú superior abans de cada decisió.')
-    const descriptions = ['Laia · Arribar a final de mes', 'Direcció · Gestionar l’empresa', 'Govern · Decidir les polítiques']
+    page(tr('El barri del Vapor · 36 mesos'), tr('Qui vols ser?'), tr('Dilluns entra en servei l’assistent de comandes del Vapor. En Bernat, el director, té dues llistes de personal damunt la taula. A la conselleria, la Núria prepara un discurs sobre les feines que crearà la inversió. Encara no ha vist cap de les dues llistes.\n\nLa Laia programa la línia de muntatge. En Pau, el seu veí, tramita comandes a les oficines. Els dissabtes fan un videojoc sobre el barri. Avui, mentre dibuixaven el camí de casa a la fàbrica, a en Pau li ha arribat una convocatòria de recursos humans.'),
+      tr('Tria una mirada. Els altres actuaran pel seu compte. Pots canviar de rol al menú superior abans de cada decisió.'))
+    const descriptions = [tr('Laia · Arribar a final de mes'), tr('Direcció · Gestionar l’empresa'), tr('Govern · Decidir les polítiques')]
     roles.forEach((name, i) => action(descriptions[i], () => {
       role = name
       render()
     }))
   } else if (scene?.talk) {
     const talk = scene.talk
-    page('Conversa · ' + talk.from + ' → ' + (talk.to === 'Laia' ? me : talk.to), talk.title, talk.question,
-      scene.response || 'Respon com a ' + talk.to + '. La conversa no consumeix cap mes.')
+    page(tr('Conversa · ') + talk.from + ' → ' + (talk.to === 'Laia' ? me : talk.to), talk.title, talk.question,
+      scene.response || tr('Respon com a ') + talk.to + tr('. La conversa no consumeix cap mes.'))
     if (scene.response) {
-      action('Continua →', () => {
+      action(tr('Continua →'), () => {
         scene = null
         render()
       })
@@ -225,15 +225,15 @@ function render() {
       }))
     }
   } else if (scene?.pending) {
-    page('Parlament · Pendent de votació' + (role === 'Laia' ? ' · ' + me : ''), scene.headline, scene.line, scene.bill)
-    action(s.turn === campaignMonths ? 'Veure la votació final' : 'Mes següent · Veure la votació', () => choose(scene.index, true))
+    page(tr('Parlament · Pendent de votació') + (role === 'Laia' ? ' · ' + me : ''), scene.headline, scene.line, scene.bill)
+    action(s.turn === campaignMonths ? tr('Veure la votació final') : tr('Mes següent · Veure la votació'), () => choose(scene.index, true))
   } else if (scene) {
     el('info').textContent = scene.impact
     el('echo').textContent = scene.echo
-    page((scene.voting ? 'Votació' : 'Conseqüències') + ' · ' + (scene.actor === role ? 'La teva decisió' : me + ' · Decideix ' + deciders[scene.actor]),
+    page((scene.voting ? tr('Votació') : tr('Conseqüències')) + ' · ' + (scene.actor === role ? tr('La teva decisió') : me + tr(' · Decideix ') + deciders[scene.actor]),
       scene.headline, scene.line, scene.bill)
     const talk = s.turn <= 13 && conversation(s, role)
-    action(talk ? 'Missatge · ' + talk.from + ' →' : done ? 'Veure el balanç' : scene.voting || graduating ? 'Continua →' : 'Mes següent →', () => {
+    action(talk ? tr('Missatge · ') + talk.from + ' →' : done ? tr('Veure el balanç') : scene.voting || graduating ? tr('Continua →') : tr('Mes següent →'), () => {
       scene = talk ? { talk, voting: scene.voting } : null
       render()
     })
@@ -241,13 +241,13 @@ function render() {
     // The final render, after the replay, shows the ending once.
     return
   } else if (done) {
-    const result = e.living + '/' + e.total + ' amb sou suficient · ' + s.margin + ' M€ de resultat · Laia: ' + s.balance + ' € i estrès ' + s.stress + '%'
-    page('El barri del Vapor · Tres anys després', (e.total - e.living) + ' persones sense prou ingressos',
-      'Abans: 330/350 amb sou suficient · 20 M€ de benefici · Laia: 1.800 € i estrès 22%.\n\nAra: ' + result +
-      (previous ? '\n\nPartida anterior: ' + previous : ''),
+    const result = e.living + '/' + e.total + tr(' amb sou suficient · ') + s.margin + tr(' M€ de resultat · Laia: ') + s.balance + tr(' € i estrès ') + s.stress + '%'
+    page(tr('El barri del Vapor · Tres anys després'), (e.total - e.living) + tr(' persones sense prou ingressos'),
+      tr('Abans: 330/350 amb sou suficient · 20 M€ de benefici · Laia: 1.800 € i estrès 22%.\n\nAra: ') + result +
+      (previous ? tr('\n\nPartida anterior: ') + previous : ''),
       closingVoice(s, role, e))
     const heading = document.createElement('h2')
-    heading.textContent = 'Què se n’ha fet, de cadascú?'
+    heading.textContent = tr('Què se n’ha fet, de cadascú?')
     el('endings').append(heading)
     const letters = lastWords(s)
     for (const [i, [name, text]] of epilogues(s, e).entries()) {
@@ -263,14 +263,14 @@ function render() {
       el('endings').append(card)
     }
     previous = result
-    action('Torna a jugar', reset)
+    action(tr('Torna a jugar'), reset)
   } else if (s.turn > 12) {
     const c = futureChoices(s, role)
     const actor = institution(s.turn)
     const worker = role === 'Laia'
-    page(role + ' · Any ' + Math.ceil(s.turn / 12) + (worker ? ' · ' + jobName(s) : ''),
-      c.title, c.text, actor + ' · ' + c.contract)
-    if (!worker && role !== actor) action('Veure la decisió · ' + actor, () => choose(null))
+    page(tr(role) + tr(' · Any ') + Math.ceil(s.turn / 12) + (worker ? ' · ' + jobName(s) : ''),
+      c.title, c.text, tr(actor) + ' · ' + c.contract)
+    if (!worker && role !== actor) action(tr('Veure la decisió · ') + tr(actor), () => choose(null))
     else (worker ? c.personal : c.policies).forEach(([label], i) => action(label, () => choose(i)))
   } else {
     const actor = institution(s.turn)
@@ -280,9 +280,9 @@ function render() {
     const employee = responses[automaticWorker(s)]
     const [title, text, ...choices] = worker ? personalChoice(s) : decisions({ ...s, ...employee[1] })
     const last = s.history.at(-1)?.split('\n')[1]
-    page(worker ? 'Laia · ' + jobName(s) : speakers[role] + (auto ? ' · Decideix ' + deciders[actor] : ' · Tu decideixes'),
-      title, worker ? text : perspective(s, role) + '\n\n' + text, worker ? perspective(s, role) : (last ? 'Fins ara · ' + last : ''))
-    if (auto) action('Veure què decideix ' + deciders[actor], () => choose(null))
+    page(worker ? 'Laia · ' + jobName(s) : speakers[role] + (auto ? tr(' · Decideix ') + deciders[actor] : tr(' · Tu decideixes')),
+      title, worker ? text : perspective(s, role) + '\n\n' + text, worker ? perspective(s, role) : (last ? tr('Fins ara · ') + last : ''))
+    if (auto) action(tr('Veure què decideix ') + deciders[actor], () => choose(null))
     else choices.forEach(([label], i) => action(label, () => choose(i)))
   }
 }
@@ -301,12 +301,12 @@ function journalEntry(entry, i, entries) {
 }
 
 function jobName(s) {
-  return { factory: 'Programadora', office: 'Suport tècnic', waiting: 'A l’atur',
-    course: 'En formació', pipes: 'Llaunera', wood: 'Fustera' }[s.job]
+  return { factory: tr('Programadora'), office: tr('Suport tècnic'), waiting: tr('A l’atur'),
+    course: tr('En formació'), pipes: tr('Llaunera'), wood: tr('Fustera') }[s.job]
 }
 
 function monthLabel(month) {
-  return 'Mes ' + month
+  return tr('Mes ') + month
 }
 
 el('role').onchange = event => {

@@ -1,36 +1,36 @@
 function factoryStories(s) {
   const life = s.lives
   const control = life.firstDismissal
-    ? 'El programa de la Laia continua funcionant. Quan van suprimir vint llocs, el seu era a la llista. A la pantalla encara hi surt el seu nom.'
+    ? tr('El programa de la Laia continua funcionant. Quan van suprimir vint llocs, el seu era a la llista. A la pantalla encara hi surt el seu nom.')
     : s.lateCuts
-      ? 'El primer cop, la Laia va guanyar tres hores al dia. Amb la nova línia, ella i la Marta han perdut la feina. El programa continua en marxa.'
+      ? tr('El primer cop, la Laia va guanyar tres hores al dia. Amb la nova línia, ella i la Marta han perdut la feina. El programa continua en marxa.')
     : s.turn > 3
-      ? 'La direcció va convertir les tres hores que estalvia el programa en una jornada més curta. La Laia tanca el portàtil amb el mateix sou.'
-      : 'Laia · Quan el programa s’encalla, ho arreglo a mà. Si a la demostració només ensenyo la part que funciona, qui comptarà aquestes hores?'
+      ? tr('La direcció va convertir les tres hores que estalvia el programa en una jornada més curta. La Laia tanca el portàtil amb el mateix sou.')
+      : tr('Laia · Quan el programa s’encalla, ho arreglo a mà. Si a la demostració només ensenyo la part que funciona, qui comptarà aquestes hores?')
   const line = s.lateCuts
-    ? 'La nova línia ha entrat sense conveni. La direcció ha suprimit trenta llocs i ha guanyat 20 M€. El banc d’eines de la Marta ha quedat buit.'
+    ? tr('La nova línia ha entrat sense conveni. La direcció ha suprimit trenta llocs i ha guanyat 20 M€. El banc d’eines de la Marta ha quedat buit.')
     : s.turn > 9
-      ? (s.protection ? 'El conveni ha protegit trenta llocs.' : 'Tot i no tenir conveni, el consell ha triat reformar el taller en lloc de fer fora trenta persones.') + ' La Marta continua al torn de tarda.'
+      ? (s.protection ? tr('El conveni ha protegit trenta llocs.') : tr('Tot i no tenir conveni, el consell ha triat reformar el taller en lloc de fer fora trenta persones.')) + tr(' La Marta continua al torn de tarda.')
       : s.turn > 3
-        ? (life.firstDismissal ? 'La demostració de la Laia va acabar amb vint acomiadaments i 15 M€ més de benefici.' : 'La plantilla ha conservat els cent llocs. Avui, el torn plega tres hores abans.')
-        : 'La Marta ajusta les peces abans que passi el braç. Des de la sala de control, la Laia prova com escurçar el procés.'
+        ? (life.firstDismissal ? tr('La demostració de la Laia va acabar amb vint acomiadaments i 15 M€ més de benefici.') : tr('La plantilla ha conservat els cent llocs. Avui, el torn plega tres hores abans.'))
+        : tr('La Marta ajusta les peces abans que passi el braç. Des de la sala de control, la Laia prova com escurçar el procés.')
   const coffee = life.martaLostJob
-    ? (life.martaBack ? 'La Marta ha tornat al Vapor, però ara resol incidències a les oficines. A les cinc ja no coincideix amb el torn de tarda.'
-      : 'La targeta de la Marta ja no obre la porta. Ha anul·lat la reforma del pis. El fuster del barri també ha perdut una feina.')
+    ? (life.martaBack ? tr('La Marta ha tornat al Vapor, però ara resol incidències a les oficines. A les cinc ja no coincideix amb el torn de tarda.')
+      : tr('La targeta de la Marta ja no obre la porta. Ha anul·lat la reforma del pis. El fuster del barri també ha perdut una feina.'))
     : life.firstDismissal
-      ? 'Marta · Encara faig dos cafès per costum. El de la Laia se’m refreda abans que recordi que ja no baixa.'
-      : s.turn > 3 ? 'Marta · Avui hem plegat amb sol. La Laia i jo hem fet el cafè a la plaça, com dèiem que faríem quan tinguéssim temps.'
-        : 'Marta · La Laia em diu que el programa ens estalviarà tres hores cada dia. Li he preguntat si ja sap de qui seran.'
-  const access = s.privateGate ? 'La reixa del pati és tancada. L’assemblea s’ha traslladat al carrer.'
-    : s.turn > 7 ? 'El pati continua obert. El nou taller ha donat dotze jornades als llauners.'
-      : 'La cooperativa penja els encàrrecs al tauler del pati. Aquí es troben els del torn i els veïns que busquen feina.'
-  const vote = s.protection ? ' El Parlament ha blindat els trenta llocs en risc.'
-    : s.turn > 8 ? ' No es va aprovar el conveni.' : life.organised ? ' En Pau ha reunit dues signatures més per al conveni.' : ''
+      ? tr('Marta · Encara faig dos cafès per costum. El de la Laia se’m refreda abans que recordi que ja no baixa.')
+      : s.turn > 3 ? tr('Marta · Avui hem plegat amb sol. La Laia i jo hem fet el cafè a la plaça, com dèiem que faríem quan tinguéssim temps.')
+        : tr('Marta · La Laia em diu que el programa ens estalviarà tres hores cada dia. Li he preguntat si ja sap de qui seran.')
+  const access = s.privateGate ? tr('La reixa del pati és tancada. L’assemblea s’ha traslladat al carrer.')
+    : s.turn > 7 ? tr('El pati continua obert. El nou taller ha donat dotze jornades als llauners.')
+      : tr('La cooperativa penja els encàrrecs al tauler del pati. Aquí es troben els del torn i els veïns que busquen feina.')
+  const vote = s.protection ? tr(' El Parlament ha blindat els trenta llocs en risc.')
+    : s.turn > 8 ? tr(' No es va aprovar el conveni.') : life.organised ? tr(' En Pau ha reunit dues signatures més per al conveni.') : ''
   return {
-    control: [s.job === 'factory' ? 'Laia · Programació' : 'La cadira de la Laia', control],
-    line: [s.factory + ' de 100 llocs · ' + (100 - s.factory) + ' perduts', line],
-    break: ['Descans · El cafè de les cinc', coffee],
-    union: [s.privateGate ? 'Comitè · Sala buida' : 'Comitè · Tauler del pati', access + vote]
+    control: [s.job === 'factory' ? tr('Laia · Programació') : tr('La cadira de la Laia'), control],
+    line: [s.factory + tr(' de 100 llocs · ') + (100 - s.factory) + tr(' perduts'), line],
+    break: [tr('Descans · El cafè de les cinc'), coffee],
+    union: [s.privateGate ? tr('Comitè · Sala buida') : tr('Comitè · Tauler del pati'), access + vote]
   }
 }
 
@@ -99,7 +99,7 @@ function populateFactory(s) {
 
 function openFactory(s, role) {
   populateFactory(s)
-  openInterior(role, 'Fàbrica', el('production'), factoryStories(s), 'line')
+  openInterior(role, tr('Fàbrica'), el('production'), factoryStories(s), 'line')
 }
 
 function openInterior(role, name, floor, stories, initialZone) {
@@ -113,10 +113,10 @@ function openInterior(role, name, floor, stories, initialZone) {
     el('zone-story').textContent = stories[zone][1]
   }
   for (const button of buttons) button.onclick = () => select(button.dataset.zone)
-  el('plant-time').textContent = el('turn').textContent + (role ? ' · ' + role : '')
+  el('plant-time').textContent = el('turn').textContent + (role ? ' · ' + tr(role) : '')
   function pause(still) {
     plant.classList.toggle('still', still)
-    el('motion').textContent = still ? 'Reprèn' : 'Pausa'
+    el('motion').textContent = still ? tr('Reprèn') : tr('Pausa')
   }
   pause(matchMedia('(prefers-reduced-motion: reduce)').matches)
   el('motion').onclick = () => pause(!plant.classList.contains('still'))

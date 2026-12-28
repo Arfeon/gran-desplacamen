@@ -1,6 +1,6 @@
 function streetScene(s, e) {
   const rally = s.turn === 8 || s.turn === 9 || s.lateCuts
-  const slogan = s.lateCuts ? '30 ACOMIADATS' : s.protection ? 'CONVENI!' : 'NI UN MENYS'
+  const slogan = s.lateCuts ? tr('30 ACOMIADATS') : s.protection ? tr('CONVENI!') : tr('NI UN MENYS')
   return {
     rally, slogan,
     crowd: rally ? 7 + Number(!!s.strike) * 2 + Number(!!s.lives.organised) * 2
@@ -47,7 +47,7 @@ const mapMotion = document.getElementById('street-motion')
 function pauseStreets(paused) {
   document.getElementById('streets').classList.toggle('still', paused)
   mapMotion.textContent = paused ? '▶' : 'Ⅱ'
-  mapMotion.setAttribute('aria-label', (paused ? 'Reprèn' : 'Pausa') + ' el moviment del barri')
+  mapMotion.setAttribute('aria-label', (paused ? tr('Reprèn') : tr('Pausa', 2)) + tr(' el moviment del barri'))
 }
 pauseStreets(matchMedia('(prefers-reduced-motion: reduce)').matches)
 mapMotion.onclick = () => pauseStreets(!el('streets').classList.contains('still'))
@@ -90,7 +90,7 @@ function fillSquare(s, scene) {
     const row = Math.floor(i / 6)
     const actor = citizen(layer, 47 + (i % 6) * 5 + row * 2, 65 + row * 9 + i % 2, 14, (i + 1) % 4)
     if (scene.rally && i === 1) banner(actor, scene.slogan)
-    if (scene.rally && i === 5) banner(actor, 'FEINA DIGNA')
+    if (scene.rally && i === 5) banner(actor, tr('FEINA DIGNA'))
   }
   const patrons = scene.pressure > .8 ? 1 : scene.pressure > .4 ? 2 : 4
   for (let i = 0; i < patrons; i++) {
@@ -103,36 +103,36 @@ function fillSquare(s, scene) {
 
 function assemblyStory(s) {
   if (s.turn < 8) return s.petition
-    ? 'La Laia i en Pau han portat les signatures del bloc al ple. A la plaça encara hi ha qui s’atura a preguntar si arreglaran els baixants.'
-    : 'Al banc de la font, en Pau desplega la llibreta. És on els veïns queden per parlar del bloc abans d’anar al ple.'
-  const meeting = s.privateGate ? 'Amb el pati tancat, l’assemblea ha sortit al carrer. ' : 'Des del taller del pati han baixat a la plaça. '
-  if (s.turn === 8) return meeting + 'La nova línia posa trenta llocs en risc. Demanen a la Laia que expliqui què va passar amb el seu programa.'
-  const voice = s.strike ? 'La Laia ha parlat al piquet. ' : 'La vaga ha arribat al Parlament sense el testimoni de la Laia. '
-  if (s.turn === 9) return voice + (s.protection ? 'Han aprovat el conveni. La Marta pot tornar a casa sabent que demà tindrà torn.' : 'No hi ha conveni. En Bernat encara pot aturar els acomiadaments.')
-  if (s.lateCuts) return voice + 'El consell ha suprimit trenta llocs. La pancarta que demanava que no marxés ningú ara porta la xifra dels qui falten.'
-  return (s.protection ? 'El conveni ha protegit els trenta llocs.' : 'La direcció ha reformat el taller en lloc d’acomiadar trenta persones.') +
-    (s.lives.organised ? ' El grup d’en Pau encara es troba aquí els dijous.' : ' Han plegat les pancartes. La Marta torna al torn de tarda.')
+    ? tr('La Laia i en Pau han portat les signatures del bloc al ple. A la plaça encara hi ha qui s’atura a preguntar si arreglaran els baixants.')
+    : tr('Al banc de la font, en Pau desplega la llibreta. És on els veïns queden per parlar del bloc abans d’anar al ple.')
+  const meeting = s.privateGate ? tr('Amb el pati tancat, l’assemblea ha sortit al carrer. ') : tr('Des del taller del pati han baixat a la plaça. ')
+  if (s.turn === 8) return meeting + tr('La nova línia posa trenta llocs en risc. Demanen a la Laia que expliqui què va passar amb el seu programa.')
+  const voice = s.strike ? tr('La Laia ha parlat al piquet. ') : tr('La vaga ha arribat al Parlament sense el testimoni de la Laia. ')
+  if (s.turn === 9) return voice + (s.protection ? tr('Han aprovat el conveni. La Marta pot tornar a casa sabent que demà tindrà torn.') : tr('No hi ha conveni. En Bernat encara pot aturar els acomiadaments.'))
+  if (s.lateCuts) return voice + tr('El consell ha suprimit trenta llocs. La pancarta que demanava que no marxés ningú ara porta la xifra dels qui falten.')
+  return (s.protection ? tr('El conveni ha protegit els trenta llocs.') : tr('La direcció ha reformat el taller en lloc d’acomiadar trenta persones.')) +
+    (s.lives.organised ? tr(' El grup d’en Pau encara es troba aquí els dijous.') : tr(' Han plegat les pancartes. La Marta torna al torn de tarda.'))
 }
 
 function openSquare(s, e, role) {
   const scene = streetScene(s, e)
   fillSquare(s, scene)
   const below = e.total - e.living - s.waiting - e.pupils
-  const queue = s.rehired ? 'Han recuperat deu llocs de suport a les oficines.'
-    : s.course && s.turn >= 5 ? 'Vint persones han canviat la cua per l’aula. Han deixat de comptar com a aturades, però encara no tenen cap contracte.'
-      : s.lateCuts ? 'Després del segon acomiadament col·lectiu, trenta persones més han vingut a demanar hora.'
-        : s.waiting ? 'A la cua es reconeixen pel cordó de la targeta del Vapor. Alguns encara el porten posat.'
-          : 'Avui no hi ha cua. Això no vol dir que tothom arribi a final de mes.'
+  const queue = s.rehired ? tr('Han recuperat deu llocs de suport a les oficines.')
+    : s.course && s.turn >= 5 ? tr('Vint persones han canviat la cua per l’aula. Han deixat de comptar com a aturades, però encara no tenen cap contracte.')
+      : s.lateCuts ? tr('Després del segon acomiadament col·lectiu, trenta persones més han vingut a demanar hora.')
+        : s.waiting ? tr('A la cua es reconeixen pel cordó de la targeta del Vapor. Alguns encara el porten posat.')
+          : tr('Avui no hi ha cua. Això no vol dir que tothom arribi a final de mes.')
   const lost = 200 - s.office - s.factory
   const stories = {
-    queue: [s.waiting + ' a l’atur · ' + e.pupils + ' en formació', queue + ' Cada figura de la cua representa deu persones.'],
-    shift: [s.factory + ' llocs a la fàbrica · ' + s.office + ' a les oficines',
-      lost ? 'Al Vapor hi ha ' + lost + ' llocs menys que al gener. ' + (s.lives.pauBack ? 'En Pau torna a entrar al Vapor, ara per resoldre incidències.' : 'En Pau ja no travessa la plaça amb la Laia per anar a tramitar comandes.')
-        : 'Cada matí en Pau i la Laia es troben al portal. Travessen la plaça junts. Al rellotge del Vapor, ell gira cap a les oficines i ella entra a la fàbrica.'],
-    cafe: ['Tensió social · ' + e.tension + '%', below
-      ? 'Hi ha ' + below + ' persones amb ofici però sense prou ingressos. Al cafè, una parella comparteix un tallat i repassa els pressupostos que ningú no ha signat.'
-      : 'A la terrassa se senten culleretes i converses de torn. «Un cafè per a mi i un altre per a qui arribi tard.»'],
-    rally: [scene.rally ? 'Manifestació · Davant del Vapor' : 'El banc de la font', assemblyStory(s)]
+    queue: [s.waiting + tr(' a l’atur · ') + e.pupils + tr(' en formació'), queue + tr(' Cada figura de la cua representa deu persones.')],
+    shift: [s.factory + tr(' llocs a la fàbrica · ') + s.office + tr(' a les oficines'),
+      lost ? tr('Al Vapor hi ha ') + lost + tr(' llocs menys que al gener. ') + (s.lives.pauBack ? tr('En Pau torna a entrar al Vapor, ara per resoldre incidències.') : tr('En Pau ja no travessa la plaça amb la Laia per anar a tramitar comandes.'))
+        : tr('Cada matí en Pau i la Laia es troben al portal. Travessen la plaça junts. Al rellotge del Vapor, ell gira cap a les oficines i ella entra a la fàbrica.')],
+    cafe: [tr('Tensió social · ') + e.tension + '%', below
+      ? tr('Hi ha ') + below + tr(' persones amb ofici però sense prou ingressos. Al cafè, una parella comparteix un tallat i repassa els pressupostos que ningú no ha signat.')
+      : tr('A la terrassa se senten culleretes i converses de torn. «Un cafè per a mi i un altre per a qui arribi tard.»')],
+    rally: [scene.rally ? tr('Manifestació · Davant del Vapor') : tr('El banc de la font'), assemblyStory(s)]
   }
-  openInterior(role, 'Plaça', el('plaza'), stories, scene.rally ? 'rally' : s.waiting ? 'queue' : 'shift')
+  openInterior(role, tr('Plaça'), el('plaza'), stories, scene.rally ? 'rally' : s.waiting ? 'queue' : 'shift')
 }

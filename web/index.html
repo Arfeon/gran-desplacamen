@@ -15,34 +15,41 @@
   <meta property="og:image" content="https://desplacament.humanforged.dev/barri.png">
   <meta property="og:image:alt" content="El barri del Vapor, amb la fàbrica i els tallers al voltant de la plaça">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <link rel="stylesheet" href="factory.css">
   <link rel="stylesheet" href="office.css">
   <link rel="stylesheet" href="street.css">
   <link rel="stylesheet" href="trades.css">
   <link rel="stylesheet" href="market.css?v=8">
-  <script defer src="simulation.js?v=2"></script>
-  <script defer src="conversations.js?v=2"></script>
-  <script defer src="lives.js?v=2"></script>
-  <script defer src="story.js?v=3"></script>
-  <script defer src="factory.js"></script>
-  <script defer src="office.js"></script>
-  <script defer src="street.js"></script>
-  <script defer src="trades.js?v=2"></script>
-  <script defer src="future.js?v=3"></script>
-  <script defer src="market.js?v=10"></script>
+  <script defer src="translations.js"></script>
+  <script defer src="i18n.js"></script>
+  <script defer src="simulation.js?v=3"></script>
+  <script defer src="conversations.js?v=3"></script>
+  <script defer src="lives.js?v=3"></script>
+  <script defer src="story.js?v=4"></script>
+  <script defer src="factory.js?v=2"></script>
+  <script defer src="office.js?v=2"></script>
+  <script defer src="street.js?v=2"></script>
+  <script defer src="trades.js?v=3"></script>
+  <script defer src="future.js?v=4"></script>
+  <script defer src="market.js?v=11"></script>
   <script defer src="save.js"></script>
-  <script defer src="game.js?v=6"></script>
+  <script defer src="game.js?v=7"></script>
 </head>
 <body>
   <header>
     <h1>El Gran Desplaçament</h1>
     <span id="turn"></span>
+    <select id="language" aria-label="Idioma">
+      <option value="ca" lang="ca">CA</option>
+      <option value="es" lang="es">ES</option>
+      <option value="en" lang="en">EN</option>
+    </select>
     <select id="role" aria-label="Punt de vista">
       <option value="">Tria un rol</option>
-      <option>Laia</option>
-      <option>Direcció</option>
-      <option>Govern</option>
+      <option value="Laia">Laia</option>
+      <option value="Direcció">Direcció</option>
+      <option value="Govern">Govern</option>
     </select>
     <button id="restart">Reinicia</button>
   </header>
