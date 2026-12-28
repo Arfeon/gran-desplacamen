@@ -63,7 +63,7 @@ function showMetrics(s, e) {
   metric('Fons públics', s.funds, 80, 'gold', ' M€')
   metric('Sou suficient', e.living, e.total, 'mint', ' / ' + e.total)
   metric('Tensió social', e.tension, 100, 'red', '%')
-  metric(s.balance < 0 ? 'Deute' : 'Estalvis', Math.abs(s.balance), 5400, s.balance < 0 ? 'red' : 'mint', ' €')
+  metric(s.balance < 0 ? 'Deute de la Laia' : 'Estalvis de la Laia', Math.abs(s.balance), 5400, s.balance < 0 ? 'red' : 'mint', ' €')
   metric('Estrès de la Laia', s.stress, 100, 'red', '%')
 }
 
@@ -141,7 +141,7 @@ function render() {
     render()
   }
   if (!role) {
-    page('El barri del Vapor · 36 mesos', 'Qui vols ser?', 'Fa onze anys que la Laia programa la línia de muntatge del Vapor. En Pau, el veí del replà, hi tramita comandes. Els dissabtes fan un videojoc sobre el barri. Hi han dibuixat fins i tot el revolt on s’esperen per anar a treballar.\n\nAquest dissabte havien de posar-hi la música. Aquesta nit en Pau ha rebut una convocatòria de recursos humans.',
+    page('El barri del Vapor · 36 mesos', 'Qui vols ser?', 'Dilluns entra en servei l’assistent de comandes del Vapor. En Bernat, el director, té dues llistes de personal damunt la taula. A la conselleria, la Núria prepara un discurs sobre les feines que crearà la inversió. Encara no ha vist cap de les dues llistes.\n\nLa Laia programa la línia de muntatge. En Pau, el seu veí, tramita comandes a les oficines. Els dissabtes fan un videojoc sobre el barri. Avui, mentre dibuixaven el camí de casa a la fàbrica, a en Pau li ha arribat una convocatòria de recursos humans.',
       'Tria una mirada. Els altres actuaran pel seu compte. Pots canviar de rol al menú superior abans de cada decisió.')
     const descriptions = ['Laia · Arribar a final de mes', 'Direcció · Gestionar l’empresa', 'Govern · Decidir les polítiques']
     roles.forEach((name, i) => action(descriptions[i], () => {
@@ -170,7 +170,7 @@ function render() {
   } else if (scene) {
     el('info').textContent = scene.impact
     el('echo').textContent = scene.echo
-    page((scene.voting ? 'Votació' : 'Conseqüències') + ' · ' + (scene.actor === role ? 'La teva decisió' : 'Decisió automàtica'),
+    page((scene.voting ? 'Votació' : 'Conseqüències') + ' · ' + (scene.actor === role ? 'La teva decisió' : role === 'Laia' ? 'Laia · Decideix ' + scene.actor : speakers[role] + ' · Decideix ' + scene.actor),
       scene.headline, scene.line, scene.bill)
     const talk = s.turn <= 13 && conversation(s, role)
     action(talk ? 'Missatge · ' + talk.from + ' →' : done ? 'Veure el balanç' : scene.voting || graduating ? 'Continua →' : 'Mes següent →', () => {
@@ -182,10 +182,7 @@ function render() {
     page('El barri del Vapor · Tres anys després', (e.total - e.living) + ' persones sense prou ingressos',
       'Abans: 330/350 amb sou suficient · 20 M€ de benefici · Laia: 1.800 € i estrès 22%.\n\nAra: ' + result +
       (previous ? '\n\nPartida anterior: ' + previous : ''),
-      'En aquests dos últims anys he dedicat ' + s.lostTime + ' vespres a guanyar un extra o mirar cursos. ' +
-      (s.nights ? 'En tota la partida n’he reservat ' + s.nights + ' per al nostre joc.' : 'No he tornat a tocar el nostre joc.') +
-      (s.keptSaturday ? '\n\nDissabte en Pau m’espera al revolt. Aquest cop no anem a treballar.' : '\n\nDissabte, de camí a la feina, passo pel revolt. En Pau no hi és.') +
-      '\n\nNo em fa por haver d’aprendre coses noves. Em fa por passar-me la vida aprenent a sobreviure sense tenir temps de viure.')
+      closingVoice(s, role, e))
     const heading = document.createElement('h2')
     heading.textContent = 'Què se n’ha fet, de cadascú?'
     el('endings').append(heading)
@@ -205,7 +202,7 @@ function render() {
     previous = result
     action('Torna a jugar', reset)
   } else if (s.turn > 12) {
-    const c = futureChoices(s)
+    const c = futureChoices(s, role)
     const actor = institution(s.turn)
     const worker = role === 'Laia'
     page(role + ' · Any ' + Math.ceil(s.turn / 12) + (worker ? ' · ' + jobName(s) : ''),
@@ -220,8 +217,8 @@ function render() {
     const employee = responses[automaticWorker(s)]
     const [title, text, ...choices] = worker ? personalChoice(s) : decisions({ ...s, ...employee[1] })
     const last = s.history.at(-1)?.split('\n')[1]
-    page((worker ? 'Laia · ' + jobName(s) : actor + (auto ? ' · Decisió automàtica' : ' · Tu decideixes')),
-      title, text, perspective(s, role) || (last ? 'Fins ara · ' + last : ''))
+    page(worker ? 'Laia · ' + jobName(s) : speakers[role] + (auto ? ' · Decideix ' + actor : ' · Tu decideixes'),
+      title, worker ? text : perspective(s, role) + '\n\n' + text, worker ? perspective(s, role) : (last ? 'Fins ara · ' + last : ''))
     if (auto) action('Veure què decideix ' + (actor === 'Govern' ? 'el Govern' : 'la direcció'), () => choose(null))
     else choices.forEach(([label], i) => action(label, () => choose(i)))
   }
