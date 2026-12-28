@@ -15,13 +15,13 @@
   <meta property="og:image" content="https://desplacament.humanforged.dev/barri.png">
   <meta property="og:image:alt" content="El barri del Vapor, amb la fàbrica i els tallers al voltant de la plaça">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="stylesheet" href="factory.css">
   <link rel="stylesheet" href="office.css">
   <link rel="stylesheet" href="street.css">
   <link rel="stylesheet" href="trades.css">
   <link rel="stylesheet" href="market.css?v=8">
-  <script defer src="translations.js"></script>
+  <script defer src="translations.js?v=2"></script>
   <script defer src="i18n.js"></script>
   <script defer src="simulation.js?v=3"></script>
   <script defer src="conversations.js?v=3"></script>
@@ -31,10 +31,11 @@
   <script defer src="office.js?v=2"></script>
   <script defer src="street.js?v=2"></script>
   <script defer src="trades.js?v=3"></script>
-  <script defer src="future.js?v=4"></script>
+  <script defer src="future.js?v=5"></script>
   <script defer src="market.js?v=11"></script>
+  <script defer src="signals.js"></script>
   <script defer src="save.js"></script>
-  <script defer src="game.js?v=7"></script>
+  <script defer src="game.js?v=8"></script>
 </head>
 <body>
   <header>
@@ -289,6 +290,10 @@
         <small id="label"></small>
         <h2 id="title" tabindex="-1"></h2>
         <p id="story"></p>
+        <section id="changes" hidden>
+          <h3>Què ha canviat aquest mes</h3>
+          <ul></ul>
+        </section>
         <div id="echo"></div>
         <blockquote id="voice"></blockquote>
         <div id="endings"></div>

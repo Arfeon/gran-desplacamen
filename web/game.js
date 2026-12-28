@@ -49,26 +49,43 @@ function showMap(s, e) {
 }
 
 function showMetrics(s, e) {
-  el('metrics').replaceChildren()
-  function metric(label, value, max, tone, unit) {
+  el('metrics').replaceChildren(...indicators(s, e).map(({ label, value, max, tone, unit, marks, alert, note }) => {
+    const item = document.createElement('div')
     const name = document.createElement('span')
     name.textContent = label
     const number = document.createElement('b')
     number.textContent = unit.replace('{0}', value)
     number.style.color = 'var(--' + tone + ')'
+    const track = document.createElement('div')
+    track.className = 'track'
     const bar = document.createElement('meter')
     bar.setAttribute('aria-label', label)
     bar.style.setProperty('--tone', number.style.color)
     bar.max = max
     bar.value = value
-    el('metrics').append(name, number, bar)
-  }
-  metric(s.margin < 0 ? tr('Pèrdues') : tr('Benefici empresarial'), Math.abs(s.margin), 100, s.margin < 0 ? 'red' : 'mint', tr('{0} M€'))
-  metric(tr('Fons públics'), s.funds, 80, 'gold', tr('{0} M€'))
-  metric(tr('Sou suficient'), e.living, e.total, 'mint', '{0} / ' + e.total)
-  metric(tr('Tensió social'), e.tension, 100, 'red', '{0}%')
-  metric(s.balance < 0 ? tr('Deute de la Laia') : tr('Estalvis de la Laia'), Math.abs(s.balance), 5400, s.balance < 0 ? 'red' : 'mint', tr('{0} €'))
-  metric(tr('Estrès de la Laia'), s.stress, 100, 'red', '{0}%')
+    track.append(bar, ...marks.map(mark => {
+      const limit = document.createElement('i')
+      limit.style.left = mark / max * 100 + '%'
+      return limit
+    }))
+    const hint = document.createElement('small')
+    hint.textContent = note
+    if (alert) hint.className = 'alert'
+    item.append(name, number, track, hint)
+    return item
+  }))
+}
+
+function showChanges(changes) {
+  el('changes').hidden = !changes.length
+  el('changes').querySelector('ul').replaceChildren(...changes.map(({ text, good, reason }) => {
+    const item = document.createElement('li')
+    const change = document.createElement('b')
+    change.textContent = text
+    change.className = good ? 'better' : 'worse'
+    item.append(change, ' · ' + reason)
+    return item
+  }))
 }
 
 function reset() {
@@ -145,6 +162,7 @@ function render() {
   if (!replaying) {
     showMap(s, e)
     showMetrics(s, e)
+    showChanges(scene?.changes || [])
   }
   el('voice').textContent = ''
   el('echo').textContent = ''
@@ -154,10 +172,15 @@ function render() {
   const actions = el('actions')
   actions.replaceChildren()
   handlers = []
-  function action(label, handler) {
+  function action(label, handler, warnings = []) {
     const move = String(handlers.push(handler) - 1)
     const button = document.createElement('button')
     button.textContent = label
+    for (const warning of warnings) {
+      const line = document.createElement('small')
+      line.textContent = warning
+      button.append(line)
+    }
     button.onclick = event => {
       if (event.detail > 1) return
       perform(move)
@@ -187,6 +210,7 @@ function render() {
         scene.echo = [scene.echo, ...notices].filter(Boolean).join('\n')
         state.history[state.history.length - 1] += '\n' + notices.join('\n')
       }
+      scene.changes = monthChanges(s, state)
     }
     if (s.turn > 12) {
       selected = futureChoices(s).field === 'repairs' ? 'pipes' : 'wood'
@@ -199,6 +223,10 @@ function render() {
     else if (state.repairs > s.repairs) selected = 'pipes'
     if (s.turn !== 5 && state.furniture > s.furniture) selected = 'wood'
     render()
+  }
+  function options(choices) {
+    const warnings = replaying ? [] : optionWarnings(s, role, choices.length)
+    choices.forEach(([label], i) => action(label, () => choose(i), warnings[i]))
   }
   if (!role) {
     page(tr('El barri del Vapor · 36 mesos'), tr('Qui vols ser?'), tr('Dilluns entra en servei l’assistent de comandes del Vapor. En Bernat, el director, té dues llistes de personal damunt la taula. A la conselleria, la Núria prepara un discurs sobre les feines que crearà la inversió. Encara no ha vist cap de les dues llistes.\n\nLa Laia programa la línia de muntatge. En Pau, el seu veí, tramita comandes a les oficines. Els dissabtes fan un videojoc sobre el barri. Avui, mentre dibuixaven el camí de casa a la fàbrica, a en Pau li ha arribat una convocatòria de recursos humans.'),
@@ -271,7 +299,7 @@ function render() {
     page(tr(role) + tr(' · Any ') + Math.ceil(s.turn / 12) + (worker ? ' · ' + jobName(s) : ''),
       c.title, c.text, tr(actor) + ' · ' + c.contract)
     if (!worker && role !== actor) action(tr('Veure la decisió · ') + tr(actor), () => choose(null))
-    else (worker ? c.personal : c.policies).forEach(([label], i) => action(label, () => choose(i)))
+    else options(worker ? c.personal : c.policies)
   } else {
     const actor = institution(s.turn)
     const worker = role === 'Laia'
@@ -283,7 +311,7 @@ function render() {
     page(worker ? 'Laia · ' + jobName(s) : speakers[role] + (auto ? tr(' · Decideix ') + deciders[actor] : tr(' · Tu decideixes')),
       title, worker ? text : perspective(s, role) + '\n\n' + text, worker ? perspective(s, role) : (last ? tr('Fins ara · ') + last : ''))
     if (auto) action(tr('Veure què decideix ') + deciders[actor], () => choose(null))
-    else choices.forEach(([label], i) => action(label, () => choose(i)))
+    else options(choices)
   }
 }
 

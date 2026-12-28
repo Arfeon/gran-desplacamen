@@ -220,9 +220,10 @@ function welcomeNewcomers(s, next) {
 // The cooperative's 25 % supplement is renewed yearly, only while the company stays above its required profit.
 const supplementCost = 12
 const requiredProfit = 20
+const supplementMonths = [18, 30]
 
 function renewSupplement(s, next) {
-  if (!s.sharing || s.supplementEnded || ![18, 30].includes(s.turn)) return ''
+  if (!s.sharing || s.supplementEnded || !supplementMonths.includes(s.turn)) return ''
   if (next.margin - supplementCost < requiredProfit) {
     next.supplementEnded = true
     return tr(' El Vapor deixa de pagar el complement del 25 %: el consell no accepta baixar dels 20 M€ de benefici. La cooperativa continua repartint les hores, però cada jornada val menys.')

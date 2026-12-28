@@ -15,7 +15,7 @@ SOURCE = ROOT / "web"
 OUTPUT = ROOT / "dist"
 BACKGROUNDS = "barri factory office square school pipes wood".split()
 SPRITES = "desks people workers".split()
-SCRIPTS = "translations i18n simulation conversations lives story factory office street trades future market save game".split()
+SCRIPTS = "translations i18n simulation conversations lives story factory office street trades future market signals save game".split()
 STYLES = "style factory office street trades market".split()
 
 
