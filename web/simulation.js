@@ -35,17 +35,17 @@ function decisions(s) {
     course: { pipes, wood, due: 6 }, waiting: s.waiting - 20, funds: s.funds - (pipes + wood) / 2
   })
   const rounds = [
-    ['El primer acomiadament', 'Al Vapor, en Pau ha ensenyat a l’assistent d’IA a tramitar comandes. Ara fa la feina de quaranta persones. El consell vol estalviar 20 M€ en sous. Recol·locar-ne vint salvaria la meitat dels llocs, però l’estalvi baixaria a 8 M€.',
+    ['El primer acomiadament', 'Al Vapor, en Pau ha ensenyat a l’assistent d’IA a tramitar comandes. Ara fa la feina de quaranta persones. El consell vol estalviar 20 M€ en sous i exigeix un benefici mínim de 20 M€ per renovar el director. Recol·locar-ne vint salvaria la meitat dels llocs, però l’estalvi baixaria a 8 M€.',
       ['Retallar 40 llocs', cuts('office', 40, 20)], ['Recol·locar-ne 20 · perdre’n 20', cuts('office', 20, 8)]],
     ['Una factura pendent', (s.petition ? 'La Laia i en Pau presenten al ple les signatures del bloc.' : 'Des que l’han acomiadat, en Pau recull signatures per arreglar els baixants del bloc.') + ' L’escola d’oficis té vint llauners a punt de graduar-se. Les obres els donarien deu jornades.',
       ['Contractar 10 jornades · −10 M€', { repairs: 10, funds: s.funds - 10 }], ['Reservar el pressupost', {}]],
-    ['La demostració de la Laia', 'Després de retallar a les oficines, el consell es fixa en la fàbrica. L’eina de la Laia estalvia tres hores de feina diària a la fàbrica. El consell inclou el seu lloc entre els vint que considera prescindibles. Què en fas, del temps estalviat?',
+    ['La demostració de la Laia', 'Després de retallar a les oficines, el consell es fixa en la fàbrica. L’eina de la Laia estalvia tres hores de feina diària a la fàbrica. El consell inclou el seu lloc entre els vint que considera prescindibles. La decisió sobre les hores estalviades és d’en Bernat.',
       ['Suprimir 20 llocs', cuts('factory', 20, 15)], ['Reduir hores sense abaixar sous', { margin: s.margin - 5 }]],
-    ['Un ofici amb futur', 'En Pau ha fet córrer el telèfon de l’escola entre els acomiadats. Hi ha 20 sol·licituds i 40 joves en espera. L’escola ja té 10 places de llauneria i 10 de fusteria. Quina oferta proposes finançar? Cap plaça garanteix un contracte.',
+    ['Un ofici amb futur', 'En Pau ha fet córrer el telèfon de l’escola entre els acomiadats. Hi ha 20 sol·licituds i 40 joves en espera. L’escola ja té 10 places de llauneria i 10 de fusteria. La Núria ha de triar quina oferta porta al ple. Cap plaça garanteix un contracte.',
       ['60 de llauneria · −30 M€', course(60, 0)], ['30 per ofici · −30 M€', course(30, 30)], ['Només 20 de fusteria · −10 M€', course(0, 20)]],
     ['Comandes locals', 'Els alumnes han de comprar eines i compten amb les taules noves del Vapor. Encarregar-les als tallers del barri donaria vint jornades als fusters. El proveïdor de fora és més barat.',
       ['Comprar fora · +8 M€', { margin: s.margin + 8 }], ['Afegir 20 jornades de fusteria', { furniture: 20, margin: s.margin - 6 }]],
-    ['La segona promoció', (s.member ? 'La Laia defensa al ple la proposta de la cooperativa.' : 'La cooperativa de la nau del Vapor envia per escrit les tarifes que ofereixen als alumnes acabats de graduar.') + ' Repartir encàrrecs i pagar un 25 % més per hora a càrrec de les empreses. Per viure cal el 80 % del sou de referència.',
+    ['La segona promoció', (s.campaign ? 'La Laia defensa al ple la proposta de la cooperativa.' : 'La cooperativa de la nau del Vapor envia per escrit les tarifes que ofereixen als alumnes acabats de graduar.') + ' Repartir encàrrecs i pagar un 25 % més per hora a càrrec de les empreses. Per viure cal el 80 % del sou de referència.',
       ['Mantenir les carteres de clients', {}], ['Repartir i compensar · −12 M€', { sharing: true, margin: s.margin - 12 }]],
     ['Una ciutat dins la ciutat', 'La cooperativa penja els encàrrecs a la nau del pati del Vapor. Seguretat vol restringir-hi el pas per protegir la maquinària. Els veïns volen mantenir el tauler i obrir un taller que crearia dotze jornades de llauneria.',
       ['Tancar el pati del Vapor · −3 M€', { privateGate: true, margin: s.margin - 3 }], ['Obrir-hi un taller · −8 M€', { repairs: s.repairs + 12, margin: s.margin - 8 }]],
@@ -54,7 +54,7 @@ function decisions(s) {
     ['Arriba la nova línia', s.protection ? 'El conveni evita els acomiadaments. Queda per decidir el destí de l’estalvi.' : 'Sense conveni, el pla industrial preveu 30 acomiadaments. El consell encara pot aturar-los.',
       s.protection ? ['Repartir dividends', { margin: s.margin + 6 }] : ['Executar el pla', cuts('factory', 30, 20)],
       ['Reformar el taller · 15 jornades', { furniture: s.furniture + 15, margin: s.margin - 4 }]],
-    ['Persianes abaixades', 'La llibreta de la Laia i en Pau arriba al ple. Els habitatges públics necessiten manteniment. On destines 20 M€?',
+    ['Persianes abaixades', 'El bloc ha enviat dos pressupostos al ple. Els habitatges públics necessiten manteniment. La Núria pot destinar-hi 20 M€, però només a un dels dos.',
       ['Canonades · 25 jornades', { repairs: s.repairs + 25, funds: s.funds - 20 }], ['Finestres · 25 jornades', { furniture: s.furniture + 25, funds: s.funds - 20 }]],
     ['L’últim trimestre', 'L’assistent que va substituir en Pau acumula incidències. Recursos humans ja recull currículums, però el consell ha de triar entre recuperar deu llocs de suport i pagar una prima als accionistes.',
       ['Premiar els accionistes', { margin: s.margin + 10 }], ['Recuperar 10 llocs · −8 M€', {

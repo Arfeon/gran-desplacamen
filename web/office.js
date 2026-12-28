@@ -3,7 +3,7 @@ function officeStories(s) {
   const headcount = s.office + ' de 100 llocs · Cada taula representa 10 llocs'
   if (!firstCuts) return {
     orders: [headcount, 'Pau · He passat sis mesos ensenyant a l’assistent a tramitar comandes. Avui, per primer cop, he acabat abans de dinar. A les quatre tinc una reunió amb recursos humans.'],
-    board: ['Bernat · Abans de la reunió', 'L’assistent fa la feina de quaranta persones. Puc estalviar 20 M€ en sous o recol·locar-ne vint i estalviar-ne vuit. En Pau m’ha escrit per si cal preparar res.'],
+    board: ['Bernat · Abans de la reunió', 'L’assistent fa la feina de quaranta persones. Puc estalviar 20 M€ en sous o recol·locar-ne vint i estalviar-ne vuit. Personal m’ha deixat les llistes de baixes de cap per avall.'],
     assistant: ['Assistent IA · En proves', 'En Pau llegeix cada comanda abans d’enviar-la. Quan corregeix una adreça, la pantalla diu «Comanda completada». No hi diu qui l’ha corregida.'],
     coffee: ['Júlia · Dos cafès', 'En Pau i jo sempre fem una porra sobre qui acabarà primer. Avui ha guanyat ell. M’ha guardat la cadira del costat.']
   }
