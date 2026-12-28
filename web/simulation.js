@@ -18,7 +18,7 @@ function economy(s) {
   function trade(people, demand, postponed) {
     const orders = Math.max(0, demand - postponed)
     const hours = Math.min(1, orders / people)
-    const income = Math.min(1, hours * (s.sharing ? 1.25 : 1))
+    const income = Math.min(1, hours * (s.sharing && !s.supplementEnded ? 1.25 : 1))
     // Established workshops keep their clients unless the cooperative pools orders.
     const living = s.sharing ? (income >= .8 ? people : 0) : Math.min(people, orders)
     return { people, orders, hours, income, living, postponed: Math.min(Math.max(0, demand), postponed) }

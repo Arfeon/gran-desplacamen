@@ -192,10 +192,43 @@ function contractAftermath(role, c, delta, ballot, next, sector) {
 
 function expireContract(s) {
   const active = s.contracts || []
-  const ending = active.find(job => job.until === s.turn)
   const next = { ...s, contracts: active.filter(job => job.until > s.turn) }
-  if (ending) next[ending.field] -= ending.days
+  for (const job of active) if (job.until === s.turn) next[job.field] -= job.days
   return next
+}
+
+// Unmet demand draws people out of the unemployment queue and into new workshops.
+// The works that attracted them may end before their premises are paid for.
+function welcomeNewcomers(s, next) {
+  const arrivals = []
+  next.shortage = {}
+  for (const id of ['pipes', 'wood']) {
+    const trade = economy(next)[id]
+    const months = trade.orders >= trade.people + 10 ? (s.shortage?.[id] || 0) + 1 : 0
+    const vacancy = streetPlan(s, id).shops.length < blocks[id].length
+    const opens = months >= 3 && next.waiting >= 10 && vacancy
+    if (opens) {
+      next.waiting -= 10
+      next[id] += 10
+      arrivals.push(id)
+    }
+    next.shortage[id] = opens ? 0 : months
+  }
+  return arrivals
+}
+
+// The cooperative's 25 % supplement is renewed yearly, only while the company stays above its required profit.
+const supplementCost = 12
+const requiredProfit = 20
+
+function renewSupplement(s, next) {
+  if (!s.sharing || s.supplementEnded || ![18, 30].includes(s.turn)) return ''
+  if (next.margin - supplementCost < requiredProfit) {
+    next.supplementEnded = true
+    return ' El Vapor deixa de pagar el complement del 25 %: el consell no accepta baixar dels 20 M€ de benefici. La cooperativa continua repartint les hores, però cada jornada val menys.'
+  }
+  next.margin -= supplementCost
+  return ' El Vapor renova un any el complement del 25 % per 12 M€.'
 }
 
 function futureTurn(s, role, index, voting) {
@@ -213,7 +246,7 @@ function futureTurn(s, role, index, voting) {
   }
   const delta = ballot && !ballot.approved ? 0 : change
   const next = expireContract(s)
-  const ending = s.contracts?.find(job => job.until === s.turn)
+  const endings = (s.contracts || []).filter(job => job.until === s.turn)
   next.turn++
   next[c.field] += delta
   if (delta > 0) next.contracts.push({ field: c.field, days: delta, until: s.turn + 4, order: c.order })
@@ -223,6 +256,8 @@ function futureTurn(s, role, index, voting) {
   if (s.turn === 36) next.keptSaturday = kind === 'create'
   if (c.publicWorks) next.funds -= delta
   else next.margin += delta > 0 ? -2 : c.robot ? 6 : 3
+  const supplement = renewSupplement(s, next)
+  const arrivals = welcomeNewcomers(s, next)
   const e = economy(next)
   const extra = ['work', 'bid'].includes(kind) ? 140 : 0
   next.pay = monthlyPay(next, e) + extra
@@ -245,9 +280,10 @@ function futureTurn(s, role, index, voting) {
   const headline = actor + ' · ' + (ballot && !ballot.approved ? 'Proposta rebutjada' : policy)
   const line = 'Encàrrec: ' + c.order + '. ' + (ballot ? ballot.votes + '/100 vots. ' : '') +
     (pressure && c.robot && delta > 0 ? 'Després de sentir la Laia a l’institut, en Bernat ha reservat aquesta comanda per als tallers. ' : '') +
-    (ending ? 'S’acaba l’encàrrec de fa quatre mesos, ' + ending.order + ': −' + ending.days + ' jornades. ' : '') +
+    endings.map(job => 'S’acaba la feina (' + job.order + '): −' + job.days + ' jornades. ').join('') +
     (delta > 0 ? 'Entren ' + delta + ' jornades mensuals de ' + c.trade + ' durant quatre mesos.' :
       delta < 0 ? 'El robot assumeix vuit jornades mensuals de ' + c.trade + '. Ja no sortiran al tauler.' : 'No entra cap encàrrec nou.') +
+    arrivals.map(id => ' Fa tres mesos que falten mans. Deu persones deixen la cua de l’atur i obren un taller de ' + (id === 'pipes' ? 'llauneria' : 'fusteria') + '.').join('') + supplement +
     '\n\n' + (role === 'Laia' ? 'Laia · ' + voice : contractAftermath(role, c, delta, ballot, next, t))
   const bill = 'Laia · Ingressos ' + next.pay + ' € − 1.200 € · Estrès ' + next.stress + '% · ' + next.nights + ' vespres de joc'
   const base = monthlyPay(s, economy(s))

@@ -50,7 +50,7 @@ function workshopStories(s, e, id) {
     (lost ? ' Amb menys sous al Vapor, les famílies han ajornat ' + lost + ' jornades de feina.' : '')
   const pay = Math.round(t.income * 1500)
   const split = s.sharing
-    ? 'Amb les hores repartides i el complement del 25 %, cadascú cobra ' + pay + ' € dels 1.500 € de referència. ' + (below ? 'Falten ' + (1200 - pay) + ' € per arribar al mínim de 1.200 €.' : 'Tothom arriba al mínim de 1.200 €.')
+    ? (s.supplementEnded ? 'Amb les hores repartides i sense el complement, cadascú cobra ' : 'Amb les hores repartides i el complement del 25 %, cadascú cobra ') + pay + ' € dels 1.500 € de referència. ' + (below ? 'Falten ' + (1200 - pay) + ' € per arribar al mínim de 1.200 €.' : 'Tothom arriba al mínim de 1.200 €.')
     : 'Els veterans tenen prioritat perquè conserven la clientela. ' + (below ? 'Qui acaba de sortir de l’escola és qui més nota que falten encàrrecs.' : 'Avui hi ha prou jornades per a tothom.')
   const voice = s.lives.pauTrade === id && !s.course && !s.lives.pauBack
     ? 'Pau · ' + (s.lives.pauSecure ? 'Avui m’han tornat a trucar. No era per demanar preu. Era per dir-me quan podia començar.' : s.sharing ? 'Per fi tinc hores al taller. He fet els números dos cops. Encara em falten ' + (1200 - pay) + ' € per cobrir les despeses.' : 'M’he passat el matí fent pressupostos. A la llibreta hi ha feina per a tres setmanes. De signats, cap.')

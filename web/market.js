@@ -281,7 +281,20 @@ function advanceDistrict(previous = initialDistrict, economy, margin) {
   return { empty, trend, luxury, investment }
 }
 
+// Each closed workshop sends ten people back to the unemployment queue.
+function returnToQueue(streets, closing, next) {
+  let dismissed = 0
+  for (const id of Object.keys(streets)) {
+    const people = 10 * streets[id].shops.filter(shop => closing.has(shop.name)).length
+    next[id] -= people
+    dismissed += people
+  }
+  next.waiting += dismissed
+  return dismissed
+}
+
 function updateMarket(before, next) {
+  const people = { pipes: next.pipes, wood: next.wood }
   // Snapshot both streets first: a second insolvency can only spread next month.
   const prior = before.market || { pipes: streetPlan(before, 'pipes'), wood: streetPlan(before, 'wood') }
   const closing = new Set(Object.values(prior).flatMap(street => street.shops)
@@ -289,14 +302,16 @@ function updateMarket(before, next) {
   const lost = localOrders(prior, before.ripples).filter(order => closing.has(order.from) && !closing.has(order.to))
     .map(order => ({ ...order, month: before.turn }))
   next.ripples = [...(before.ripples || []), ...lost]
+  const dismissed = next.turn > 13 ? returnToQueue(prior, closing, next) : 0
   const e = economy(next)
   next.district = advanceDistrict(before.district, e, next.margin)
   next.market = {}
   for (const id of Object.keys(avenues)) {
-    const entrants = Math.ceil(Math.max(0, next[id] - before[id]) / 10)
+    const entrants = Math.ceil(Math.max(0, people[id] - before[id]) / 10)
     next.market[id] = settleStreet(prior[id], id, e[id], entrants, next.sharing, before.turn, lost)
   }
   const news = lost.map(rippleText)
+  if (dismissed) news.push(dismissed + ' persones dels tallers que tanquen tornen a la cua de l’atur.')
   const last = before.district || initialDistrict
   const { empty, luxury } = next.district
   if (luxury > last.luxury) news.push([
@@ -705,6 +720,14 @@ function showMarket(s, e) {
     warning.className = 'deficit'
     warning.textContent = recent.map(order => order.from + ' → ' + order.to + ' −' + order.cost + ' €').join(' · ')
     summary.append(warning)
+  }
+  const endings = (s.contracts || []).filter(job => job.until < s.turn + 4 && job.until <= campaignMonths)
+  if (endings.length) {
+    const forecast = document.createElement('div')
+    forecast.className = 'demand'
+    forecast.textContent = 'Obres que s’acaben aviat: ' + endings.sort((a, b) => a.until - b.until)
+      .map(job => job.order + ' −' + job.days + ' (mes ' + job.until + ')').join(' · ')
+    summary.append(forecast)
   }
   let selectedShop
   for (const id of Object.keys(avenues)) {

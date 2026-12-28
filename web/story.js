@@ -111,6 +111,7 @@ function resolveTurn(s, role, index, voting = false) {
   const next = advance(s, chapter, policy)
   next.relationships = { ...s.relationships }
   Object.assign(next, person)
+  startWorks(s, next)
   if (s.turn === 9) next.lateCuts = next.factory < s.factory
   if (s.turn === 11) next.rehired = next.office > s.office
   if (s.turn === 3 && next.factory < s.factory) next.job = 'waiting'
@@ -134,15 +135,31 @@ function resolveTurn(s, role, index, voting = false) {
   const bill = 'Laia · Ingressos ' + next.pay + ' € − 1.200 € de despeses' + (person.cost ? ' − ' + person.cost + ' € extra' : '') +
     ' · Estrès ' + (next.stress >= s.stress ? '+' : '') + (next.stress - s.stress)
   const gain = next.margin - s.margin
-  const impact = (gain ? 'Resultat empresarial ' + (gain > 0 ? '+' : '') + gain + ' M€. ' : '') + displacement(next, e)
+  const impact = (gain ? 'Resultat empresarial ' + (gain > 0 ? '+' : '') + gain + ' M€. ' : '') + worksNotice(s, next) + displacement(next, e)
   next.history[s.turn - 1] = chapter + '\n' + headline + '\nLaia · ' + reply + '\n' + line + '\n' + echo + (tally ? '\n' + tally : '') + '\n' + bill + '\n' + impact
   return { next, headline, line, echo, bill, actor, impact, voting }
+}
+
+// Part of each first-year commission is building work that ends after a year; the rest is maintenance.
+const temporaryShare = .4
+const firstYearWorks = {
+  2: { repairs: 'baixants del bloc' }, 5: { furniture: 'taules del Vapor' }, 9: { furniture: 'reforma del taller de la fàbrica' },
+  10: { repairs: 'canonades dels pisos públics', furniture: 'finestres dels pisos públics' },
+  12: { repairs: 'brigada de llauneria', furniture: 'brigada de fusteria' }
+}
+
+function startWorks(s, next) {
+  for (const [field, order] of Object.entries(firstYearWorks[s.turn] || {})) {
+    const days = Math.round((next[field] - s[field]) * temporaryShare)
+    if (days > 0) next.contracts = [...(next.contracts || []), { field, days, until: s.turn + 12, order }]
+  }
 }
 
 function monthlyPay(s, e) {
   const trade = e[s.job]
   if (!trade) return ['factory', 'office'].includes(s.job) ? 1500 : 675
-  const ratio = s.sharing ? trade.income : Math.max(0, 1 - (trade.people - trade.living) / 20)
+  // Odd jobs still bring in a little when a new workshop has no regular orders.
+  const ratio = s.sharing ? trade.income : Math.max(.3, 1 - (trade.people - trade.living) / 20)
   return Math.round(1500 * ratio)
 }
 
@@ -160,6 +177,11 @@ function effectOnLaia(s, n) {
   if (ownOrder) return 'Soc ' + name + ' i l’encàrrec és del meu ofici' +
     (n.pay > s.pay ? ': ' : n.pay >= 1500 ? ', però ja tenia el mes ple: ' : ', però encara som massa gent per a tan poca feina: ') + pay
   return 'Jo soc ' + name + (otherOrder ? ' i aquest encàrrec és per als ' + others : '') + ': ' + pay
+}
+
+function worksNotice(s, next) {
+  const started = (next.contracts || []).filter(job => job.until === s.turn + 12)
+  return started.map(job => job.days + ' de les jornades noves són d’obra i s’acaben el mes ' + job.until + '. La resta queda com a manteniment. ').join('')
 }
 
 function displacement(s, e) {
