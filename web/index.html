@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="office.css">
   <link rel="stylesheet" href="street.css">
   <link rel="stylesheet" href="trades.css">
-  <link rel="stylesheet" href="market.css?v=3">
+  <link rel="stylesheet" href="market.css?v=8">
   <script defer src="simulation.js"></script>
   <script defer src="conversations.js"></script>
   <script defer src="lives.js"></script>
@@ -30,8 +30,9 @@
   <script defer src="street.js"></script>
   <script defer src="trades.js"></script>
   <script defer src="future.js"></script>
-  <script defer src="market.js?v=4"></script>
-  <script defer src="game.js?v=3"></script>
+  <script defer src="market.js?v=9"></script>
+  <script defer src="save.js"></script>
+  <script defer src="game.js?v=5"></script>
 </head>
 <body>
   <header>
@@ -47,6 +48,10 @@
   </header>
   <main>
     <section aria-label="Mapa interactiu del barri del Vapor">
+      <div class="map-switch">
+        <button id="street-view" aria-pressed="true" aria-controls="map">Carrer</button>
+        <button id="district-view" aria-pressed="false" aria-controls="map">Vista aèria · Tallers</button>
+      </div>
       <div id="map">
         <img src="barri.png" width="1254" height="1254" fetchpriority="high" alt="L’escola i les oficines, la fàbrica i la plaça entre dos tallers">
         <div id="streets" aria-hidden="true"></div>
@@ -65,6 +70,184 @@
           <path fill="none" stroke="#f5c99a" stroke-dasharray="9 3" stroke-width="3" d="M0 106 140 56 280 108 420 56 560 106"/>
           <path fill="none" stroke="#cda389" stroke-dasharray="14 12" stroke-width="2" d="M0 129 140 79 280 131 420 79 560 129"/>
         </svg>
+        <svg id="district" viewBox="0 -100 500 600" aria-hidden="true" shape-rendering="crispEdges">
+          <defs>
+            <g id="tree">
+              <path fill="#42384a" d="M-2 0h4v11h-4z"/>
+              <path fill="#294a41" d="M-8 -5h4v-5h9v4h4v10h-4v3h-10v-3h-3z"/>
+              <path fill="#64945a" d="M-7 -6h3v-4h8v4h3v6h-4v3h-9z"/>
+              <path fill="#b9c769" d="M-6 -5h3v-4h5v4h-5v3h-3z"/>
+            </g>
+            <pattern id="tiles" width="12" height="8" patternUnits="userSpaceOnUse">
+              <path fill="#c49d86" d="M0 0h12v8H0z"/>
+              <path stroke="#b48b7a" fill="none" d="M0 0h12M0 4h12M3 0v4M9 4v4"/>
+            </pattern>
+            <pattern id="balconies" width="12" height="12" patternUnits="userSpaceOnUse">
+              <path fill="#53394a" d="M1 0h9v10H1z"/>
+              <path fill="var(--glass,#ffd585)" d="M2 2h3v5H2zm4 0h2v5H6z"/>
+              <path fill="#ffdb9c" d="M0 8h11v2H0z"/>
+              <path fill="#668247" d="M6 6h4v3H6z"/>
+            </pattern>
+            <g id="flats">
+              <path fill="#50384c" d="M0 0h43v38H0z"/>
+              <path fill="currentColor" d="M1 2h36v34H1z"/>
+              <path fill="#6a4650" d="M37 5h5v31h-5z"/>
+              <path fill="url(#balconies)" d="M1 12h35v23H1z"/>
+              <path fill="#aa5041" stroke="#573342" d="M-1 10V7h3V4h3V0h34v3h3v4h2v4H-1z"/>
+              <path stroke="#fa9b62" stroke-width="2" d="M5 2h33M2 6h36"/>
+              <path fill="#f3bf80" d="M-1 9h38v2H-1zM9 -4h5v10H9z"/>
+              <path fill="#593848" d="M8 -5h7v3H8zM23 3h7v4h-7z"/>
+            </g>
+            <g id="terrace-shop">
+              <path fill="#50384c" d="M0 0h48v30H0z"/>
+              <path fill="#e69f65" d="M2 2h44v26H2z"/>
+              <path fill="#28354b" d="M4 10h40v17H4z"/>
+              <path fill="#ffd47d" d="M5 14h12v8H5zm25 0h13v8H30zm-10 0h6v11h-6z"/>
+              <path fill="currentColor" d="M-1 4h50v10H-1z"/>
+              <path stroke="#ffe8b2" stroke-width="9" stroke-dasharray="5 5" d="M-1 8h50"/>
+              <path fill="#ed8845" d="M5 21h5v4H5zm25 0h5v4h-5z"/>
+              <path fill="#8bb457" d="M11 20h6v5h-6zm25 0h7v5h-7z"/>
+            </g>
+            <g id="closed-stall">
+              <use href="#terrace-shop" color="#777984"/>
+              <path fill="#595468" stroke="#32334a" d="M3 10h42v18H3zM4 14h40M4 18h40M4 22h40"/>
+            </g>
+            <g id="courtyard">
+              <path fill="#806b70" d="M0 0h69v58H0z"/>
+              <path fill="#548057" d="M2 2h65v53H2z"/>
+              <path fill="#caa665" d="M12 9h43v37H12z"/>
+              <path fill="#724839" d="M15 12h16v30H15zm21 0h16v30H36z"/>
+              <path stroke="#add760" stroke-width="12" stroke-dasharray="3 4" d="M23 13v29M44 13v29"/>
+              <path stroke="#f3904d" stroke-width="4" stroke-dasharray="3 6" d="M20 13v27M46 15v27"/>
+              <use href="#tree" x="6" y="12"/><use href="#tree" x="59" y="42"/>
+            </g>
+            <g id="mill">
+              <path fill="#492f42" d="M0 10h61v32H0z"/>
+              <path fill="#bb694a" d="M2 12h57v27H2z"/>
+              <path fill="#5c6170" stroke="#483749" d="M-1 26V14L19 5v9l20-9v9l20-9v21z"/>
+              <path stroke="#ffd19d" stroke-width="2" d="M0 15l18-8m2 8 18-8m2 8 18-8"/>
+              <path stroke="#483749" stroke-width="9" stroke-dasharray="6 4" d="M5 33h51"/>
+              <path stroke="#f0be71" stroke-width="4" stroke-dasharray="5 5" d="M5 32h51"/>
+              <path fill="#9d5140" stroke="#553742" d="M6 22V-9h8v31z"/>
+              <path stroke="#ffd6a2" stroke-width="3" d="M6 -5h8M6 1h8"/>
+            </g>
+            <g id="cafe">
+              <use href="#terrace-shop" color="#2a9895"/>
+              <path fill="#654258" d="M5 39h4v11H5zm25 0h4v11h-4z"/>
+              <path fill="#fbce78" stroke="#925344" d="M-3 40v-5l6-4h8l6 4v5zm25 0v-5l6-4h8l6 4v5z"/>
+              <path fill="#dc6443" d="M4 32h6v8H4zm25 0h6v8h-6z"/>
+            </g>
+            <g id="bench">
+              <path fill="#553b43" d="M0 0h19v7H0zM1 7h3v2H1zm14 0h3v2h-3z"/>
+              <path stroke="#ebad65" stroke-width="2" d="M1 2h17M1 5h17"/>
+            </g>
+            <g id="garden">
+              <path fill="#547255" d="M0 0h52v49H0z"/>
+              <path fill="#99ad5d" d="M2 2h48v44H2z"/>
+              <path stroke="#f8ce85" stroke-width="6" d="M25 0v49M0 25h52"/>
+              <path fill="#47758b" stroke="#f0d195" stroke-width="3" d="M17 17h17v17H17z"/>
+              <path fill="#95ecdb" d="M20 20h10v3H20zm4 6h6v4h-6z"/>
+              <use href="#tree" x="9" y="9"/><use href="#tree" x="42" y="35"/>
+            </g>
+            <g id="car">
+              <path fill="#312e41" d="M0 1h23v10H0zM4 0h4v12H4zm12 0h4v12h-4z"/>
+              <path fill="currentColor" d="M1 2h21v7H1z"/>
+              <path fill="#344459" d="M4 2h3v7H4zm10 0h4v7h-4z"/>
+              <path fill="#fff1ba" d="M20 2h2v2h-2zm0 5h2v2h-2zM8 2h5v2H8z"/>
+            </g>
+            <g id="rec-house">
+              <path fill="#422e40" d="M0 0h60v67H0z"/>
+              <path fill="currentColor" d="M2 4h55v60H2z"/>
+              <path fill="#873f3d" stroke="#432e42" d="M-1 10V4h5v-6h50v4h5v4h3v4z"/>
+              <path stroke="#ec9264" stroke-width="2" d="M4 0h48M1 4h56M0 8h60"/>
+              <path fill="#663943" d="M11 -7h7V6h-7zM0 32h60v5H0z"/>
+              <path fill="#f3bf83" d="M10 -7h9v3h-9zM0 32h59v2H0z"/>
+            </g>
+            <g id="rec-window">
+              <path fill="#523b44" d="M0 0h16v18H0z"/>
+              <path fill="#ffca64" d="M2 2h5v12H2zm7 0h5v12H9z"/>
+              <path fill="#fff5b4" d="M2 2h5v4H2zm7 0h5v4H9z"/>
+              <path fill="#74984f" d="M4 13h8v4H4z"/>
+              <path fill="#fa8a79" d="M5 11h3v3H5zm5 1h2v2h-2z"/>
+            </g>
+            <g id="rec-empty">
+              <path fill="#201e30" d="M0 0h16v18H0z"/>
+              <path stroke="#64535c" stroke-width="3" d="M1 3h14M1 7h14"/>
+              <path stroke="#a5765d" stroke-width="2" d="M1 16 15 9"/>
+            </g>
+            <g id="rec-lease">
+              <use href="#closed-stall"/>
+              <path fill="#9d3440" stroke="#edb18e" d="M1 9h46v16H1z"/>
+              <text x="3" y="21" font-size="10" fill="#fff4cc">LLOGUER</text>
+            </g>
+            <path id="rec-cracks" fill="none" stroke="#67434a" stroke-width="2" d="M57 9l-5 5 5 6-4 9M6 38l-4 5 3 6-4 8M38 31l-4 5 2 3"/>
+            <g id="vapor-base">
+              <path fill="#809169" d="M0 12h193v67H0z"/>
+              <path fill="#d2bf99" d="M7 68h184v10H7zm99-56h9v57h-9z"/>
+              <path fill="#624e54" stroke="#352f41" d="M10 28h84v43H10z"/>
+              <path fill="#c59a79" d="M12 30h80v38H12z"/>
+              <path fill="#42384a" d="M6 26h92v7H6zm37 27h17v18H43z"/>
+              <path stroke="#575267" stroke-width="10" stroke-dasharray="8 5" d="M16 43h75"/>
+              <use href="#tree" x="125" y="33"/><use href="#tree" x="165" y="23"/>
+              <use href="#tree" x="150" y="51"/><use href="#bench" x="161" y="60"/>
+            </g>
+            <g id="vapor-glass">
+              <path fill="#24394d" stroke="#192637" stroke-width="2" d="M0 0h84v49H0z"/>
+              <path fill="#40809c" d="M2 3h68v43H2z"/>
+              <path fill="#8ce5e4" d="M7 3h13L2 21V8zm19 0h22L6 45H2V27zm35 0h8v2L28 46h-9z"/>
+              <path stroke="#244257" stroke-width="2" d="M0 15h83M0 29h83M16 2v45M33 2v45M51 2v45M69 2v45"/>
+              <path fill="#f9ce70" d="M-3 -2h89v5H-3zm20 36h41v4H17zM0 46h84v3H0z"/>
+              <path fill="#18243c" d="M27 38h20v11H27z"/>
+              <path stroke="#ffdf91" stroke-width="2" d="M37 38v11M74 3v42"/>
+            </g>
+            <g id="vapor-tower">
+              <path fill="#30574f" stroke="#dfae54" d="M0 7h97v67H0z"/>
+              <path fill="#192d49" d="M12 4h68v61H12z"/>
+              <path fill="#477797" d="M16 5h48v24H16z"/>
+              <path stroke="#bceff2" stroke-width="4" d="M20 6h44M20 14h44"/>
+              <use href="#vapor-glass" transform="translate(12 23) scale(.8)"/>
+              <path fill="#ffdb78" d="M9 0h73v4H9zm55 3h3v21h-3zM1 70h93v3H1z"/>
+              <use href="#tree" x="9" y="57"/><use href="#tree" x="86" y="56"/>
+            </g>
+            <g id="vapor-pool">
+              <path fill="#f7d780" stroke="#5d3c42" d="M0 0h89v16H0z"/>
+              <path fill="#129cc3" d="M6 2h60v12H6z"/>
+              <path stroke="#8ffff0" stroke-width="2" d="M9 5h22m5 5h25m-18-5h10M17 10h8"/>
+              <path fill="#fff6c4" d="M70 3h6v10h-6zm9 0h6v10h-6z"/>
+              <use href="#car" x="82" y="63" color="#f4c754"/>
+            </g>
+            <clipPath id="district-frame"><path d="M0 47h500v420H0z"/></clipPath>
+          </defs>
+          <path fill="#151d34" d="M0 -100h500v600H0z"/>
+          <g transform="translate(0 -53)">
+            <path fill="url(#tiles)" d="M0 0h500v81H0z"/>
+            <path fill="#4a4858" d="M274 0h20v81h-20z"/>
+            <path stroke="#ffcd88" stroke-dasharray="6 5" d="M284 0v81"/>
+            <g id="rec-buildings"></g>
+            <text id="rec-count" x="6" y="96" fill="#ffbc9b" font-size="14"></text>
+            <text id="vapor-level" x="303" y="96" fill="#ffe698" font-size="15"></text>
+          </g>
+          <g clip-path="url(#district-frame)">
+            <path fill="url(#tiles)" d="M0 47h500v420H0z"/>
+            <g id="district-roads" fill="none">
+              <path id="avenue" d="M0 173H500M0 293H500M0 411H500M97 40V293M201 173V411M304 40V173M396 173V411"/>
+              <use href="#avenue" stroke="#ffe2a6" stroke-width="24"/>
+              <use href="#avenue" stroke="#53495b" stroke-width="20"/>
+              <use href="#avenue" stroke="#dfb587" stroke-width="1" stroke-dasharray="8 6"/>
+              <path stroke="#f7dcc0" stroke-width="7" stroke-dasharray="2 2" d="M78 164v19M222 284v19M323 164v19M374 402v19M191 270h20M386 200h20"/>
+            </g>
+            <g id="district-buildings"></g>
+            <g id="district-cars"></g>
+          </g>
+          <g id="district-links" shape-rendering="geometricPrecision"></g>
+          <text x="12" y="-81" fill="#ffcf64">EL VAPOR · <tspan id="district-mood"></tspan></text>
+          <text x="12" y="-61" id="district-count" fill="#fff"></text>
+          <text x="10" y="490" fill="#77ebd0">■ Llauneria</text>
+          <text x="143" y="490" fill="#ffc266">■ Fusteria</text>
+          <text x="268" y="490" fill="#fff">→ Encàrrec</text>
+          <text x="385" y="490" fill="#ff958e">⇢ Anul·lat</text>
+        </svg>
+        <div id="district-life" aria-hidden="true"></div>
         <div id="shopfronts" role="group" aria-label="Tallers del barri"></div>
         <button id="street-motion" aria-label="Pausa el moviment del barri">Ⅱ</button>
         <button id="school" aria-haspopup="dialog">Escola</button>
@@ -75,9 +258,11 @@
         <button id="wood" aria-haspopup="dialog">Fusters</button>
       </div>
       <div id="info" aria-live="polite"></div>
+      <div id="district-report" aria-live="polite"></div>
+      <div id="district-contrast" aria-live="polite"></div>
       <div id="market">
-        <div id="shop-detail" aria-live="polite"></div>
         <div id="market-summary"></div>
+        <div id="shop-detail" aria-live="polite"></div>
       </div>
     </section>
     <aside>
@@ -92,6 +277,7 @@
         </details>
       </div>
       <div id="metrics"></div>
+      <p id="resumed" role="status"></p>
       <article aria-live="polite">
         <small id="label"></small>
         <h2 id="title" tabindex="-1"></h2>
@@ -107,7 +293,7 @@
       </details>
       <footer>Humanforged.dev · Beta 0.2 · Simulació fictícia<br>
         Les xifres i els escenaris no són prediccions. El joc tracta l’atur, el deute i l’ansietat.
-        La partida no es desa: si actualitzes la pàgina, tornaràs a començar.</footer>
+        <span id="saving">La partida es desa automàticament en aquest navegador. No s’envia enlloc.</span></footer>
     </aside>
   </main>
   <dialog id="plant" aria-labelledby="plant-title">
@@ -164,7 +350,7 @@
   <dialog id="confirm">
     <form method="dialog">
       <h2>Vols tornar al primer torn?</h2>
-      <p>Perdràs les decisions d’aquesta partida.</p>
+      <p>S’esborrarà la partida desada en aquest navegador.</p>
       <button value="cancel">Continua jugant</button>
       <button value="reset">Reinicia</button>
     </form>

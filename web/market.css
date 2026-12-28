@@ -1,5 +1,69 @@
 #market { background: #10172b; border-top: 2px solid var(--line); font-size: 14px; padding: 10px 14px }
-#shop-detail { margin-bottom: 6px }
+#shop-detail { margin-top: 7px; color: #d3dbed; font-size: 13px }
+#shop-detail strong { color: #fff0cf; font: bold 14px monospace }
+.workshop-voice { background: #1b2540; border-left: 3px solid var(--mint); margin: 7px 0; padding: 8px 12px; color: #fff; font: 15px/1.45 system-ui,sans-serif }
+.workshop-voice b { display: block; color: var(--mint); font: bold 14px/1.6 monospace }
+.workshop-voice div { margin-top: 5px; color: #ffda92 }
+#market-summary .demand { color: #e6eafb; font: 13px/1.5 system-ui,sans-serif }
+.accounts { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; margin: 6px 0 }
+.accounts div { background: #222c48; padding: 4px; font-size: 12px }
+.accounts b { display: block; color: var(--mint); font-size: 14px }
+#market .deficit { color: #ff958e }
+.accounts .deficit { grid-column: 1 / -1 }
+.map-switch { display: flex; padding: 6px; gap: 5px; background: #10172b }
+.map-switch button { flex: 1; padding: 7px 2px; font: bold 14px monospace; color: #d3dbed; background: #202942 }
+.map-switch [aria-pressed=true] { color: #0e162a; background: var(--mint) }
+#district { display: none; position: absolute; inset: 0; width: 100%; font: bold 17px monospace }
+#map.aerial #district { display: block }
+#map.aerial { aspect-ratio: 5 / 6 }
+#map.aerial > img { display: none }
+#district-contrast { display: none }
+#map.aerial ~ #district-contrast { display: block; padding: 6px 14px; color: #ffda92; font-size: 14px }
+#map.aerial + #info { display: none }
+#map.aerial > :is(img,#streets,#pavement,button) { visibility: hidden }
+#map.aerial #street-motion { visibility: visible; left: auto; right: 6px; top: 4px; width: clamp(24px, 6vw, 32px); height: auto; min-height: 24px }
+#district-life, #district-report { display: none }
+#map.aerial ~ #district-report { display: block; padding: 8px 14px; background: #1b2540; font-size: 14px }
+#map.aerial #district-life { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; container-type: size }
+#map.aerial #shopfronts, #map.aerial #district-life { top: calc(100% / 6) }
+#district-life span { font-size: 1.65cqw }
+#district .job-centre { font-size: 15px; fill: #fff3cc; stroke: #2b253c; stroke-width: 4; paint-order: stroke }
+#district-cars g { animation: drive var(--travel) linear var(--start) infinite }
+#district-cars .reverse { animation-direction: reverse }
+@keyframes drive {
+  from { transform: translate(-26px,var(--lane)) }
+  to { transform: translate(504px,var(--lane)) }
+}
+#streets.still ~ :is(#district,#district-life) *,
+body:has(dialog[open]) :is(#district,#district-life) * { animation-play-state: paused }
+#map.aerial #shopfronts { filter: none }
+#map.aerial .premises {
+  left: var(--east) !important; top: var(--south) !important; width: 11%;
+}
+#map.aerial .premises::after {
+  display: block; content: attr(data-shop); border: none; background: #12172d; color: var(--paint);
+  font: bold 3.2cqw/1.2 monospace; padding: 0 .4em; left: 50%; transform: translateX(-50%);
+}
+#map.aerial .vacant::after { color: #d0ccd5 }
+#map.aerial .new-shop::after { content: '+ ' attr(data-shop); color: #ffe696 }
+#map.aerial .premises[aria-pressed=true]::after { background: white; color: #10172b }
+#district-links path { fill: none; stroke: #fff; stroke-width: 3; filter: drop-shadow(1px 2px 1px #111428) }
+#district-links .cancelled { stroke: #ff726b; stroke-dasharray: 6 3 }
+#shop-detail button {
+  display: block; width: 100%; background: #17213a; color: #a0efde;
+  text-align: left; font: 14px/1.45 system-ui,sans-serif; padding: 8px; margin-top: 6px;
+}
+#shop-detail .cancelled { color: #ffb1a6 }
+#map .premises i {
+  position: absolute; bottom: 1%; left: 12%; width: 76%; height: max(4px, 8%);
+  border: 1px solid #16182a; box-shadow: 0 1px #171830;
+  background: linear-gradient(to right, var(--paint) var(--load), #363045 var(--load));
+}
+#map .premises.risk i { --paint: var(--red) }
+#map .premises.vacant i { display: none }
+.premises.discount:not(.risk) span:not(:empty) { background: #204967 }
+.premises.risk .light { fill: #f18255 }
+.premises.risk .clients { display: none }
 #market-summary { font: bold 13px/1.6 monospace }
 #market-summary .pipes { color: var(--mint) }
 #market-summary .wood { color: var(--gold) }

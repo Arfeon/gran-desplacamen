@@ -5,6 +5,9 @@ let selected = 'office'
 let scene = null
 let role = ''
 let previous = null
+let moves = ''
+let handlers = []
+let replaying = false
 
 function showMap(s, e) {
   function pin(id, name, value, note, warning = false) {
@@ -68,11 +71,61 @@ function showMetrics(s, e) {
 }
 
 function reset() {
+  moves = ''
   role = ''
   state = initialState()
   scene = null
   selected = 'office'
   render()
+}
+
+// Clicks and replays share this path. A move is a role initial or an action number.
+function perform(move) {
+  const chosen = roles.find(name => name[0] === move)
+  if (chosen) {
+    if (el('role').disabled) return false
+    moves = moves.replace(/[LDG]$/, '') + move
+    role = chosen
+    render()
+    return true
+  }
+  const handler = handlers[move]
+  if (!handler) return false
+  moves += move
+  handler()
+  return true
+}
+
+function save() {
+  el('resumed').textContent = ''
+  el('saving').textContent = writeSave(moves, state)
+    ? 'La partida es desa automàticament en aquest navegador. No s’envia enlloc.'
+    : 'Aquest navegador no permet desar la partida. Si tanques la pàgina, la perdràs.'
+}
+
+function replay(saved) {
+  replaying = true
+  try {
+    return [...saved.moves].every(perform)
+  } catch {
+    return false
+  } finally {
+    replaying = false
+  }
+}
+
+function resume() {
+  const saved = readSave()
+  previous = null
+  reset()
+  if (!saved) return
+  let notice = 'No s’ha pogut recuperar la partida desada. Comences de nou.'
+  if (!saved.invalid && replay(saved)) {
+    notice = fingerprint(state) === saved.check ? 'Partida recuperada. Continues on ho vas deixar.' :
+      'El joc ha canviat des de l’última visita. Hem aplicat les teves decisions a la versió nova.'
+    render()
+  } else reset()
+  el('resumed').textContent = notice
 }
 
 function render() {
@@ -88,8 +141,10 @@ function render() {
   const priorMonth = scene && !scene.pending && !scene.voting && !graduating
   const month = Math.min(campaignMonths, priorMonth ? s.turn - 1 : s.turn)
   el('turn').textContent = 'Mes ' + month + ' / ' + campaignMonths
-  showMap(s, e)
-  showMetrics(s, e)
+  if (!replaying) {
+    showMap(s, e)
+    showMetrics(s, e)
+  }
   el('voice').textContent = ''
   el('echo').textContent = ''
   el('endings').replaceChildren()
@@ -101,12 +156,15 @@ function render() {
   }))
   const actions = el('actions')
   actions.replaceChildren()
+  handlers = []
   function action(label, handler) {
+    const move = String(handlers.push(handler) - 1)
     const button = document.createElement('button')
     button.textContent = label
     button.onclick = event => {
       if (event.detail > 1) return
-      handler()
+      perform(move)
+      save()
       el('title').focus({ preventScroll: true })
       if (window.innerWidth <= 760) el('label').scrollIntoView({ block: 'start' })
       else window.scrollTo(0, 0)
@@ -123,10 +181,14 @@ function render() {
     scene = (s.turn > 12 ? futureTurn : resolveTurn)(s, role, index, voting)
     state = scene.next
     if (!scene.pending) {
-      updateMarket(s, state)
+      const ripples = updateMarket(s, state)
       const notices = Object.entries(state.market).filter(([, street]) => street.notice)
         .map(([id, street]) => avenues[id][0] + ' · ' + street.notice)
-      if (notices.length) scene.echo = [scene.echo, ...notices].filter(Boolean).join('\n')
+      notices.push(...ripples)
+      if (notices.length) {
+        scene.echo = [scene.echo, ...notices].filter(Boolean).join('\n')
+        state.history[state.history.length - 1] += '\n' + notices.join('\n')
+      }
     }
     if (s.turn > 12) {
       selected = futureChoices(s).field === 'repairs' ? 'pipes' : 'wood'
@@ -177,6 +239,9 @@ function render() {
       scene = talk ? { talk, voting: scene.voting } : null
       render()
     })
+  } else if (done && replaying) {
+    // The final render, after the replay, shows the ending once.
+    return
   } else if (done) {
     const result = e.living + '/' + e.total + ' amb sou suficient · ' + s.margin + ' M€ de resultat · Laia: ' + s.balance + ' € i estrès ' + s.stress + '%'
     page('El barri del Vapor · Tres anys després', (e.total - e.living) + ' persones sense prou ingressos',
@@ -230,8 +295,8 @@ function jobName(s) {
 }
 
 el('role').onchange = event => {
-  role = event.target.value
-  render()
+  perform(event.target.value[0])
+  save()
 }
 
 el('restart').onclick = () => {
@@ -239,6 +304,12 @@ el('restart').onclick = () => {
   el('confirm').showModal()
 }
 el('confirm').onclose = () => {
-  if (el('confirm').returnValue === 'reset') reset()
+  if (el('confirm').returnValue !== 'reset') return
+  reset()
+  save()
 }
-render()
+// Keep a second tab from overwriting newer progress with its older moves.
+window.addEventListener('storage', event => {
+  if (event.key === saveKey || event.key === null) resume()
+})
+resume()

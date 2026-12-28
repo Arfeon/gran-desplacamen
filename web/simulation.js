@@ -13,16 +13,18 @@ function initialState() {
 function economy(s) {
   const pupils = s.course ? s.course.pipes + s.course.wood : 0
   const displaced = 200 - s.office - s.factory
-  const lostOrders = Math.floor(displaced / 4)
-  function trade(people, orders) {
+  // A lost payroll reduces spending; households still out of work cut back further.
+  const lostOrders = Math.floor((displaced + s.waiting) / 8)
+  function trade(people, demand, postponed) {
+    const orders = Math.max(0, demand - postponed)
     const hours = Math.min(1, orders / people)
     const income = Math.min(1, hours * (s.sharing ? 1.25 : 1))
     // Established workshops keep their clients unless the cooperative pools orders.
     const living = s.sharing ? (income >= .8 ? people : 0) : Math.min(people, orders)
-    return { people, orders, hours, income, living }
+    return { people, orders, hours, income, living, postponed: Math.min(Math.max(0, demand), postponed) }
   }
-  const pipes = trade(s.pipes, 100 + s.repairs - Math.floor(lostOrders / 2))
-  const wood = trade(s.wood, 60 + s.furniture - lostOrders)
+  const pipes = trade(s.pipes, 100 + s.repairs, Math.floor(lostOrders / 2))
+  const wood = trade(s.wood, 60 + s.furniture, lostOrders)
   const total = s.office + s.factory + s.waiting + pupils + s.pipes + s.wood
   const living = s.office + s.factory + pipes.living + wood.living
   const tension = Math.min(100, Math.round(300 * (total - living) / total))

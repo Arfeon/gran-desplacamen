@@ -47,6 +47,8 @@ p, blockquote { color: #e2e4ef; white-space: pre-line }
 blockquote { border-left: 4px solid var(--mint); background: #171f38; padding: 13px; font-style: italic }
 li { margin-bottom: 10px; white-space: pre-line }
 blockquote:empty { display: none }
+#resumed { margin: 12px 0 0; color: var(--mint); font-size: 14px }
+#resumed:empty { margin: 0 }
 #echo:not(:empty), #endings section { background: #171f38; padding: 12px 15px; margin: 12px 0; border-left: 3px solid var(--gold); white-space: pre-line }
 #endings section { position: static; border-color: var(--mint); color: #e2e4ef }
 #endings h3 { margin: 0 0 5px; font: bold 18px monospace; color: var(--mint) }
