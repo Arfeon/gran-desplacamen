@@ -68,12 +68,12 @@ function conversation(s, role) {
     const trust = second.by === me
       ? second.yes ? 'La Marta m’ha ensenyat els comptes que vas acceptar fer públics.' : 'Quan la Marta et va demanar les xifres li vas dir que no.'
       : second.yes ? 'Tinc la llibreta que va preparar la Marta.' : 'Només tinc els testimonis del torn de tarda.'
-    const situation = s.lateCuts ? 'La Marta s’ha quedat fora. Ara és ella qui necessita que algú li obri la porta.' :
-      'La Marta ha conservat la feina i vol que els que van marxar tinguin una segona oportunitat.'
+    const situation = s.lateCuts ? 'Han acomiadat la Marta de la fàbrica. Ara és ella qui necessita que algú li obri la porta.' :
+      'La Marta ha conservat la feina a la fàbrica i vol que els que van marxar tinguin una segona oportunitat.'
     const ask = {
-      Laia: 'Si aconseguim una reunió amb el Vapor, defensaràs una convocatòria oberta encara que acabem competint per la mateixa plaça?',
-      Bernat: 'Acceptaràs seure amb nosaltres i revisar les incidències abans de repartir els diners?',
-      Núria: 'Convocaràs el Vapor i el comitè a la mateixa taula abans del repartiment de dividends?'
+      Laia: 'Els errors de l’assistent ens donen arguments per recuperar deu llocs de suport a les oficines. Si el Vapor ens rep, defensaràs una convocatòria oberta encara que acabem competint per la mateixa plaça?',
+      Bernat: 'L’assistent que em va substituir acumula errors. Acceptaràs revisar-los amb nosaltres i parlar de recuperar deu llocs a les oficines abans de repartir els diners?',
+      Núria: 'L’assistent que em va substituir acumula errors. Convocaràs el Vapor i el comitè per parlar de recuperar deu llocs a les oficines abans que reparteixin dividends?'
     }
     return {
       key: 'hearing', from: 'Pau', to: me, title: { Laia: 'A la porta de casa', Bernat: 'Sol·licitud de reunió', Núria: 'Una taula de negociació' }[me],
@@ -98,60 +98,112 @@ function answerConversation(s, talk, index) {
   return { ...s, relationships, history }
 }
 
-function initiative(month, s) {
+const namedPerson = { Laia: 'la Laia', Bernat: 'en Bernat', Núria: 'la Núria' }
+
+// Laia hears the news from someone she knows. The other viewpoints read it as an outside account.
+function initiative(month, s, role) {
   const ties = s.relationships
+  const course = s.lives.pauCourse
+  const tell = (toLaia, account) => role === 'Laia' ? toLaia : account
   if (month === 3 && ties.minutes) {
     const { by, yes } = ties.minutes
     ties.delegate = yes ? by : 'Marta'
-    if (yes && by === 'Bernat') return 'Pau → Marta · «El director ha vingut. Li he fet llegir la promesa en veu alta. He demanat que consti en acta.»'
-    if (yes && by === 'Núria') return 'Marta → Pau · «La consellera ha pres nota. Guarda la còpia segellada. Si canvien de despatx, que no ens facin començar de zero.»'
-    return yes ? 'Pau → Marta · «He entrat amb ' + by + '. El comitè ha acceptat que consti en acta el que ens van prometre.»' :
-      'Marta → Pau · «Ja he reservat la sala. Si ningú més vol acompanyar-te, ho faré jo.» Des d’avui preparen junts les reunions del comitè.'
+    if (!yes) return tell(
+      'Marta · «Soc del torn de tarda de la fàbrica. Com que ningú més hi podia anar, acompanyaré jo en Pau al comitè d’empresa. Des d’avui preparem junts les reunions.»',
+      'La Marta, del torn de tarda de la fàbrica, acompanya en Pau al comitè d’empresa. Des d’avui preparen junts les reunions.')
+    if (by === 'Laia') return tell(
+      'Pau · «Gràcies per acompanyar-me al comitè d’empresa. Ja consta en acta: ens van prometre que l’assistent només ens trauria feina repetitiva.»',
+      'En Pau i la Laia van al comitè d’empresa. Fan constar en acta que el Vapor va prometre que l’assistent només trauria feina repetitiva.')
+    return by === 'Bernat' ? tell(
+      'Pau · «En Bernat ha vingut al comitè d’empresa. Li he fet llegir en veu alta el que ens va prometre: que l’assistent només ens trauria feina repetitiva. Ja consta en acta.»',
+      'Al comitè d’empresa, en Pau fa llegir a en Bernat la promesa que l’assistent només trauria feina repetitiva. Demana que consti en acta.') : tell(
+      'Pau · «La Núria ha vingut al comitè d’empresa i ha pres nota del que ens va prometre el Vapor. La Marta, de la fàbrica, vol que en guardi una còpia segellada.»',
+      'La Núria escolta al comitè d’empresa què va prometre el Vapor als treballadors. La Marta, de la fàbrica, demana a en Pau que en guardi una còpia segellada.')
   }
   if (month === 4 && ties.minutes) {
     const { by, yes } = ties.minutes
-    if (by !== 'Laia') return 'Pau → Marta · «M’han agafat a ' + s.lives.pauCourse + '. ' +
-      (yes ? 'He deixat una còpia de l’acta a secretaria. Que sàpiguen d’on venim.»' : 'Fes córrer el telèfon de secretaria entre els del torn.»')
-    return yes ? 'Pau → ' + by + ' · «T’ho dic abans que surti la llista: m’han agafat a ' + s.lives.pauCourse + '. Gràcies per haver vingut al comitè.»' :
-      'Pau → Marta · «He entrat a ' + s.lives.pauCourse + '. No li ho he dit a ' + by + '. Des de la reunió no sé de què podem parlar.»'
+    if (by !== 'Laia') return yes ? tell(
+      'Pau · «M’han agafat a ' + course + '. He deixat a secretaria una còpia de l’acta del comitè. Que sàpiguen d’on venim.»',
+      'En Pau entra a ' + course + '. Deixa a secretaria una còpia de l’acta del comitè.') : tell(
+      'Pau · «M’han agafat a ' + course + '. La Marta farà córrer el telèfon de l’escola entre els del torn de tarda.»',
+      'En Pau entra a ' + course + '. La Marta passa el telèfon de l’escola als companys del torn de tarda.')
+    return yes ? tell(
+      'Pau · «T’ho dic abans que surti la llista: m’han agafat a ' + course + '. Gràcies per haver vingut al comitè.»',
+      'En Pau entra a ' + course + '. La primera a saber-ho és la Laia, que el va acompanyar al comitè.') : tell(
+      'Marta · «En Pau ha entrat a ' + course + '. No sabia com dir-t’ho. Des que no el vas acompanyar al comitè, li costa parlar amb tu.»',
+      'En Pau entra a ' + course + ' i ho explica a la Marta. A la Laia, que no el va acompanyar al comitè, encara no sap com dir-li-ho.')
   }
   if (month === 6 && ties.ledger) {
-    return ties.ledger.yes
-      ? 'Marta → ' + ties.ledger.by + ' · «Gràcies per publicar les xifres. Dues diputades ens han donat suport.' +
-        (s.sharing ? ' Demà repartim els primers encàrrecs.»' : ' No n’hi ha hagut prou per canviar el repartiment.»')
-      : 'Marta → Pau · «No he pogut portar els comptes. Els del torn de tarda han començat una llista pròpia.»'
+    const { by, yes } = ties.ledger
+    if (!yes) return tell(
+      'Marta · «No he pogut portar al ple què cobren de debò els graduats. Al torn de tarda hem començat a recollir testimonis pel nostre compte.»',
+      'La Marta no pot portar al ple què cobren de debò els graduats. Els companys del torn de tarda comencen a recollir testimonis.')
+    const outcome = s.sharing ? 'Demà es reparteixen els primers encàrrecs.' : 'No n’hi ha hagut prou per repartir els encàrrecs.'
+    const source = { Laia: 'Gràcies per deixar-me els teus comptes.', Bernat: 'En Bernat ens ha obert els llibres de compres.', Núria: 'La Núria ha llegit les nostres xifres al ple.' }[by]
+    return tell(
+      'Marta · «' + source + ' Dues diputades ens han donat suport. ' + outcome + '»',
+      'Al ple es llegeix què cobren de debò els graduats, amb els comptes que ha recollit la Marta. Dues diputades li donen suport. ' + outcome)
   }
   if (month === 7 && ties.ledger) {
     ties.alliance = s.lives.organised || ties.ledger.yes
-    if (ties.alliance) return s.lives.organised
-      ? 'Pau → Marta · «He trucat a la gent del curs. Si ens deixes explicar el que va passar, vindrem amb tu.»'
-      : 'Pau → Marta · «No arribaré a temps, però t’he deixat la llibreta a la bústia. Pots llegir-la en nom meu.»'
-    return 'Marta → Núria · «En Pau i jo no ens posem d’acord sobre les xifres. Et puc portar els testimonis del meu torn?»'
+    if (!ties.alliance) return tell(
+      'Marta · «En Pau i jo no ens posem d’acord sobre si cal fer públics els comptes. Portaré a la Núria els testimonis del meu torn.»',
+      'La Marta i en Pau no es posen d’acord sobre si cal fer públics els comptes. Ella proposa portar a la Núria els testimonis del torn de tarda.')
+    return s.lives.organised ? tell(
+      'Pau · «A mi ja em van acomiadar. Demà explicaré a l’assemblea què va passar a les oficines perquè a la Marta no li passi el mateix.»',
+      'En Pau, acomiadat de les oficines, es compromet a explicar el seu cas a l’assemblea per defensar els llocs de la fàbrica.') : tell(
+      'Pau · «Demà no arribaré a l’assemblea de la fàbrica. He deixat la meva llibreta de comptes a la Marta perquè la llegeixi per mi.»',
+      'En Pau no arribarà a l’assemblea de la fàbrica. Deixa la seva llibreta de comptes a la Marta perquè la llegeixi per ell.')
   }
   if (month === 8 && ties.ledger) {
     ties.martaTrustsLaia = !!s.strike || (ties.ledger.by === 'Laia' && ties.ledger.yes)
-    return ties.martaTrustsLaia ? 'Marta → Laia · «T’he deixat una còpia del dossier. Si em fan fora, vull que la tinguis tu.»' :
-      'Marta → Pau · «Guarda’m el dossier, si us plau. A la Laia encara no sé com demanar-li-ho.»'
+    return ties.martaTrustsLaia ? tell(
+      'Marta · «T’he deixat una còpia de les actes del comitè. Si em fan fora de la fàbrica, vull que les tinguis tu.»',
+      'La Marta deixa a la Laia una còpia de les actes del comitè, per si la fan fora de la fàbrica.') : tell(
+      'Pau · «La Marta m’ha demanat que li guardi les actes del comitè, per si la fan fora de la fàbrica. A tu encara no sap com demanar-t’ho.»',
+      'La Marta demana a en Pau que li guardi les actes del comitè, per si la fan fora de la fàbrica.')
   }
   if (month === 10 && ties.hearing) {
     ties.jointCase = ties.hearing.yes && (ties.ledger.yes || ties.alliance)
-    if (ties.jointCase) return 'Núria → Bernat · «La Marta i en Pau han contrastat les queixes amb les comandes. He convocat el comitè. Porta una proposta per recuperar els deu llocs de suport.»'
-    return ties.hearing.yes ? 'Bernat → Núria · «Els he escoltat per separat. Sense un informe conjunt, el consell no es compromet a res.»' :
-      'Pau → Marta · «He penjat les incidències a l’escala. Avui tres veïns hi han afegit reclamacions.»'
+    const marta = s.lives.martaLostJob ? 'acomiadada de la fàbrica' : 'de la fàbrica'
+    if (ties.jointCase) return tell(
+      'Pau · «Ja no treballo al Vapor, però encara conec les comandes. Amb la Marta, ' + marta + ', hem demostrat que l’assistent s’equivoca. La Núria ha convocat en Bernat perquè proposi com recuperar deu llocs de suport a les oficines.»',
+      'En Pau portava les comandes del Vapor abans que l’acomiadessin. Amb la Marta, ' + marta + ', demostra que l’assistent que el va substituir s’equivoca. La Núria demana a en Bernat una proposta per recuperar deu llocs de suport a les oficines.')
+    return ties.hearing.yes ? tell(
+      'Pau · «En Bernat ens ha escoltat a la Marta i a mi per separat. Sense un informe conjunt dels errors de l’assistent, el consell no es compromet a recuperar cap lloc a les oficines.»',
+      'En Bernat escolta en Pau i la Marta per separat. Sense un informe conjunt dels errors de l’assistent, el consell no es compromet a recuperar cap lloc a les oficines.') : tell(
+      'Pau · «He penjat a l’escala les comandes que l’assistent del Vapor no ha sabut resoldre. Avui tres veïns hi han afegit reclamacions.»',
+      'En Pau penja a l’escala del bloc les comandes que l’assistent del Vapor no ha sabut resoldre. Tres veïns hi afegeixen reclamacions.')
   }
   if (month === 11 && ties.hearing) {
     ties.boardTrust = !!s.rehired
-    if (s.rehired) return 'Bernat → Pau · «He autoritzat deu contractes. Aquesta vegada el comitè podrà revisar la llista.»'
-    return ties.jointCase ? 'Núria → Bernat · «Has escoltat els testimonis i has triat els dividends. A partir d’ara, tot per escrit.»' :
-      'Bernat → Núria · «El consell ha triat els dividends. No vindré a la roda de premsa.»'
+    if (s.rehired) return tell(
+      'Pau · «En Bernat m’ho ha confirmat: recuperen deu llocs de suport a les oficines. Aquesta vegada el comitè podrà revisar la llista.»',
+      'En Bernat autoritza deu llocs de suport a les oficines i ho comunica a en Pau. Aquesta vegada el comitè podrà revisar la llista.')
+    return ties.jointCase ? tell(
+      'Pau · «En Bernat tenia les proves dels errors de l’assistent. Tot i això, el consell paga dividends i no recupera cap lloc a les oficines. La Núria li ha dit que, a partir d’ara, tot per escrit.»',
+      'Tot i les proves dels errors de l’assistent, el consell paga dividends i no recupera cap lloc a les oficines. La Núria exigeix a en Bernat que, a partir d’ara, tot sigui per escrit.') : tell(
+      'Pau · «El consell del Vapor paga dividends i no recupera cap lloc a les oficines. En Bernat no anirà ni a la roda de premsa.»',
+      'El consell del Vapor paga dividends i no recupera cap lloc a les oficines. En Bernat avisa la Núria que no anirà a la roda de premsa.')
   }
   if (month === 12 && ties.hearing) {
     const { by, yes } = ties.hearing
-    if (!yes && by !== 'Laia') return 'Marta → Pau · «Sense reunió, ens tocarà insistir per registre. He guardat els justificants.»'
-    if (!yes) return 'Pau → ' + by + ' · «Al final vam fer la reunió al replà. Encara hi ha una cadira lliure, si algun dia vols venir.»'
-    if (by === 'Bernat' && !s.rehired) return 'Pau → Bernat · «Em vas dir que ens escoltaries. No sabia que els dividends ja tenien la cadira reservada.»'
-    return 'Pau → ' + by + ' · ' + (s.rehired ? '«Deu persones tornaran a entrar per aquella porta. Encara tinc la teva resposta guardada.»' :
-      '«No hem recuperat els llocs, però aquest cop no he hagut de parlar sol. Gràcies.»')
+    const person = namedPerson[by]
+    if (!yes && by !== 'Laia') return tell(
+      'Marta · «Vam demanar una reunió a ' + person + ' i no s’hi va comprometre. En Pau i jo continuarem reclamant per escrit. He guardat els justificants.»',
+      'La Marta i en Pau no van aconseguir que ' + person + ' es comprometés a una reunió. Continuaran reclamant per escrit.')
+    if (!yes) return tell(
+      'Pau · «Al final vam fer la reunió al replà. Encara hi ha una cadira lliure, si algun dia vols venir.»',
+      'En Pau fa la reunió al replà del bloc. Guarda una cadira lliure per a la Laia.')
+    if (s.rehired) return tell(
+      'Pau · «Deu persones tornaran a entrar a les oficines del Vapor. ' + (by === 'Laia' ? 'Tu em vas dir que sí quan tot just ho demanàvem.' : 'Quan ho vam demanar a ' + person + ', em va dir que sí.') + ' Encara en guardo la resposta.»',
+      'Deu persones tornaran a entrar a les oficines del Vapor. En Pau encara guarda la resposta de ' + person + ', que li va donar suport.')
+    if (by === 'Bernat') return tell(
+      'Pau · «En Bernat em va dir que ens escoltaria. No sabia que els diners dels deu llocs ja eren per als dividends.»',
+      'En Pau retreu a en Bernat que els escoltés quan els diners dels deu llocs ja eren per als dividends.')
+    return tell(
+      'Pau · «No hem recuperat els llocs de les oficines, però aquest cop no he hagut de parlar sol. ' + (by === 'Laia' ? 'Gràcies.»' : 'La Núria ens hi va ajudar.»'),
+      'No es recuperen els llocs de les oficines. En Pau agraeix a ' + person + ' que aquest cop no hagi hagut de parlar sol.')
   }
   return ''
 }

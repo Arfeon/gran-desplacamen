@@ -247,13 +247,15 @@ function futureTurn(s, role, index, voting) {
   const bill = 'Laia · Ingressos ' + next.pay + ' € − 1.200 € · Estrès ' + next.stress + '% · ' + next.nights + ' vespres de joc'
   const base = monthlyPay(s, economy(s))
   const pay = next.pay - extra
+  const orderEffect = delta ? effectOnLaia({ ...s, pay: base, repairs: 0, furniture: 0 },
+    { ...next, pay, repairs: 0, furniture: 0, [c.field]: delta }) : ''
   const personalEcho = pay !== base ? 'Sense comptar els extres, passo de ' + base + ' a ' + pay + ' €.' +
     (pay < 1200 ? ' Em falten ' + (1200 - pay) + ' € per cobrir el mes només amb l’ofici.' : ' Encara cobreixo el mes.') :
     s.turn === 20 && s.undercut ? (kind === 'organise' ? 'L’antic company ha reconegut el meu pressupost. Avui ha deixat passar l’ascensor.' : 'Guardo el pressupost a la butxaca. Quan el veig al replà, agafo les escales.') :
     s.turn === 25 && delta < 0 && kind === 'feed' ? 'Fa dos anys vaig ser jo qui va fer la demostració. Avui m’ha tocat seure a la primera fila.' :
     next.balance < 0 ? 'Dec ' + -next.balance + ' €. ' + (next.pay < 1200 ? 'Aquest mes el deute encara creix.' : 'Avui no he hagut de demanar més diners.') :
     next.pay < 1200 ? 'Aquest mes he tret ' + (1200 - next.pay) + ' € dels estalvis.' :
-    extra ? 'Sense el vespre extra hauria cobrat ' + pay + ' €.' : ''
+    extra ? 'Sense el vespre extra hauria cobrat ' + pay + ' €.' : orderEffect
   const echo = [role !== 'Laia' && extra ? 'Laia · ' + label + '. ' + voice : '',
     personalEcho ? 'Laia · ' + personalEcho : ''].filter(Boolean).join('\n')
   next.history = [...s.history, [c.title, headline, 'Laia · ' + label, line, bill, impact, ballot?.reason].filter(Boolean).join('\n')]

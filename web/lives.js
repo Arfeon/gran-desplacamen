@@ -123,24 +123,24 @@ function neighbourhoodNews(month, before, s, e) {
     }
     case 7:
       lines.push('Pau · La reunió de demà\n' + (m.organised
-        ? 'En Pau truca als companys de curs. Vindran a defensar el torn de la Marta. Dues diputades accepten donar suport al conveni.'
-        : 'En Pau té una instal·lació a primera hora. No arribarà a la reunió. La Marta demana a la Laia que hi vagi.'))
+        ? 'En Pau truca als companys de curs. Vindran a l’assemblea a defensar el torn de la Marta a la fàbrica. Dues diputades accepten donar suport al conveni.'
+        : 'En Pau té una instal·lació a primera hora. No arribarà a l’assemblea de la fàbrica. La Marta demana a la Laia que hi vagi.'))
       break
     case 8:
       lines.push('Marta → Laia · El torn de tarda\n' + (m.testimony ? '«He reconegut la teva veu a la plaça. Gràcies per tornar.»' : '«T’he guardat un lloc fins que han plegat les cadires.»') +
         (s.protection ? ' Desa el conveni al costat del contracte.' : ' S’endú la tassa a casa per si demà no la deixen entrar.'))
       break
     case 9:
-      lines.push('Marta · ' + (m.martaLostJob ? 'La targeta no obre\nÉs una de les trenta persones acomiadades. Cancel·la la reforma del pis. Al pressupost hi havia el telèfon del taller del barri.' :
-        'Un altre dilluns\n' + (s.protection ? 'En Bernat ha hagut de respectar el conveni.' : 'Sense cap llei que l’hi obligui, en Bernat ha mantingut el torn.') + ' La Marta torna a deixar la tassa a la feina.'))
+      lines.push('Marta · ' + (m.martaLostJob ? 'La targeta no obre\nÉs una de les trenta persones acomiadades de la fàbrica. Cancel·la la reforma del pis. Al pressupost hi havia el telèfon del taller del barri.' :
+        'Un altre dilluns\n' + (s.protection ? 'En Bernat ha hagut de respectar el conveni.' : 'Sense cap llei que l’hi obligui, en Bernat ha mantingut el torn.') + ' La Marta conserva la feina a la fàbrica i torna a deixar-hi la tassa.'))
       break
     case 10:
-      lines.push('Pau · La llibreta\n' + (m.pauSecure ? 'Hi ha prou comandes de ' + m.pauCourse + ' perquè en Pau pugui viure de l’ofici.' :
+      lines.push('Pau · La llibreta\nVa perdre la feina a les oficines del Vapor. Ara és ' + (m.pauTrade === 'wood' ? 'fuster' : 'llauner') + '. ' + (m.pauSecure ? 'Hi ha prou comandes de ' + m.pauCourse + ' perquè en Pau pugui viure de l’ofici.' :
         'En Pau ja suma ' + m.pauDryMonths + ' mesos sense prou encàrrecs. Ha apuntat al marge el telèfon de recursos humans.'))
       break
     case 11:
       lines.push('Bernat · La reunió del consell\n' + (s.margin < 20 ? 'El benefici queda per sota dels 20 M€ exigits. El consell convoca una votació sobre el seu càrrec.' :
-        'El consell confirma en Bernat al càrrec.') + (m.martaBack ? ' La Marta rep una de les deu ofertes de suport.' : m.pauBack ? ' Una de les deu trucades és per a en Pau.' : ''))
+        'El consell confirma en Bernat al càrrec.') + (m.martaBack ? ' La Marta rep una de les deu ofertes de suport a les oficines.' : m.pauBack ? ' Una de les deu places de suport a les oficines és per a en Pau.' : ''))
       break
     case 12:
       lines.push('Núria · Balanç del primer any\n' + (e.tension >= 60 ? 'La plaça s’omple de llibretes buides. Els socis de govern amenacen de retirar el suport a la Núria.' :

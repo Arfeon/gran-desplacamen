@@ -1,5 +1,6 @@
 const el = id => document.getElementById(id)
 const percent = n => Math.round(n * 100) + '%'
+const deciders = { Direcció: 'la direcció', Govern: 'el Govern' }
 let state = initialState()
 let selected = 'office'
 let scene = null
@@ -171,6 +172,7 @@ function render() {
     }
     actions.append(button)
   }
+  const me = role === 'Laia' ? 'Laia, ' + jobName(s).toLowerCase() : speakers[role]
   function page(label, title, story, voice = '') {
     el('label').textContent = label
     el('title').textContent = title
@@ -212,7 +214,7 @@ function render() {
     }))
   } else if (scene?.talk) {
     const talk = scene.talk
-    page('Conversa · ' + talk.from + ' → ' + talk.to, talk.title, talk.question,
+    page('Conversa · ' + talk.from + ' → ' + (talk.to === 'Laia' ? me : talk.to), talk.title, talk.question,
       scene.response || 'Respon com a ' + talk.to + '. La conversa no consumeix cap mes.')
     if (scene.response) {
       action('Continua →', () => {
@@ -227,12 +229,12 @@ function render() {
       }))
     }
   } else if (scene?.pending) {
-    page('Parlament · Pendent de votació', scene.headline, scene.line, scene.bill)
+    page('Parlament · Pendent de votació' + (role === 'Laia' ? ' · ' + me : ''), scene.headline, scene.line, scene.bill)
     action(s.turn === campaignMonths ? 'Veure la votació final' : 'Mes següent · Veure la votació', () => choose(scene.index, true))
   } else if (scene) {
     el('info').textContent = scene.impact
     el('echo').textContent = scene.echo
-    page((scene.voting ? 'Votació' : 'Conseqüències') + ' · ' + (scene.actor === role ? 'La teva decisió' : role === 'Laia' ? 'Laia · Decideix ' + scene.actor : speakers[role] + ' · Decideix ' + scene.actor),
+    page((scene.voting ? 'Votació' : 'Conseqüències') + ' · ' + (scene.actor === role ? 'La teva decisió' : me + ' · Decideix ' + deciders[scene.actor]),
       scene.headline, scene.line, scene.bill)
     const talk = s.turn <= 13 && conversation(s, role)
     action(talk ? 'Missatge · ' + talk.from + ' →' : done ? 'Veure el balanç' : scene.voting || graduating ? 'Continua →' : 'Mes següent →', () => {
@@ -282,9 +284,9 @@ function render() {
     const employee = responses[automaticWorker(s)]
     const [title, text, ...choices] = worker ? personalChoice(s) : decisions({ ...s, ...employee[1] })
     const last = s.history.at(-1)?.split('\n')[1]
-    page(worker ? 'Laia · ' + jobName(s) : speakers[role] + (auto ? ' · Decideix ' + actor : ' · Tu decideixes'),
+    page(worker ? 'Laia · ' + jobName(s) : speakers[role] + (auto ? ' · Decideix ' + deciders[actor] : ' · Tu decideixes'),
       title, worker ? text : perspective(s, role) + '\n\n' + text, worker ? perspective(s, role) : (last ? 'Fins ara · ' + last : ''))
-    if (auto) action('Veure què decideix ' + (actor === 'Govern' ? 'el Govern' : 'la direcció'), () => choose(null))
+    if (auto) action('Veure què decideix ' + deciders[actor], () => choose(null))
     else choices.forEach(([label], i) => action(label, () => choose(i)))
   }
 }

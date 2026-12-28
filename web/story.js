@@ -27,7 +27,7 @@ function personalChoice(s) {
       ['Explicar-li les tarifes reals', { honest: true, strain: -3 }], ['Dir-li que segur que anirà bé', { strain: 6 }]],
     ['La llibreta', (s.lateCuts ? 'Des dels acomiadaments, els veïns ajornen les reformes.' : 'La Marta conserva el sou, però al bloc encara hi ha famílies que no poden pagar les obres.') + ' El bloc ha enviat al ple els pressupostos que han quedat al calaix. Hi ha diners per a 25 jornades: canonades o finestres.',
       ['Reclamar els baixants', { demand: 'pipes', strain: 2 }], ['Reclamar les finestres', { demand: 'wood', strain: 2 }]],
-    ['Tornar a començar', 'Recursos humans ha obert una borsa de treball. No la passo al grup. Primer vull saber quants ens hi presentem. L’assistent no resol totes les incidències. Busquen candidats per a deu places de suport que el consell encara no ha aprovat. Em demanen cinc anys d’experiència amb una eina que no existia fa un any.',
+    ['Tornar a començar', 'Recursos humans ha obert una borsa de treball. No la passo al grup. Primer vull saber quants ens hi presentem. L’assistent no resol totes les incidències. Busquen candidats per a deu places de suport a les oficines que el consell encara no ha aprovat. Em demanen cinc anys d’experiència amb una eina que no existia fa un any.',
       ['Passar la nit refent el currículum', { applied: true, strain: 10 }], ['Tancar el formulari i sortir a caminar', { strain: -8 }]],
     ['Diumenge al vespre', 'El Govern estudia finançar deu jornades d’obres al bloc. Mentre esperem la llista, torna a aparèixer el noi del primer vídeo. Ara ven un curs per automatitzar els pressupostos dels tallers.',
       ['Silenciar el canal i trucar a en Pau', { disconnect: true, strain: -9 }], ['Obrir el vídeo per si de cas', { strain: 8 }]]
@@ -127,7 +127,7 @@ function resolveTurn(s, role, index, voting = false) {
   next.balance = s.balance + next.pay - 1200 - (person.cost || 0)
   next.stress = Math.max(0, Math.min(100, s.stress + person.strain + (next.pay < 1200 ? 8 : -2)))
   const news = reaction(s, next, e)
-  const echo = [rememberMonth(s, next, e, ballot), initiative(s.turn, next)].filter(Boolean).join('\n\n')
+  const echo = [rememberMonth(s, next, e, ballot), initiative(s.turn, next, role)].filter(Boolean).join('\n\n')
   const headline = actor + ' · ' + policy[0]
   const opening = role === 'Laia' ? '' : firstYearReaction(s, next, role, ballot) + '\n\nLaia · '
   const line = (verdict ? verdict + '\n\n' : '') + opening + news
@@ -144,6 +144,22 @@ function monthlyPay(s, e) {
   if (!trade) return ['factory', 'office'].includes(s.job) ? 1500 : 675
   const ratio = s.sharing ? trade.income : Math.max(0, 1 - (trade.people - trade.living) / 20)
   return Math.round(1500 * ratio)
+}
+
+// Says how a new order reaches Laia's own work, including when it does not.
+function effectOnLaia(s, n) {
+  const trades = { pipes: ['llaunera', 'llauners', n.repairs > s.repairs], wood: ['fustera', 'fusters', n.furniture > s.furniture] }
+  const pay = n.pay > s.pay ? 'passo de cobrar ' + s.pay + ' € a ' + n.pay + ' €.' :
+    n.pay < s.pay ? 'aquest mes cobro ' + n.pay + ' €.' : 'continuo cobrant ' + n.pay + ' €.'
+  if (!trades[n.job]) return ({
+    factory: 'Jo segueixo de programadora a la fàbrica: ', office: 'Jo treballo a suport tècnic: ',
+    waiting: 'Jo segueixo a l’atur: ', course: 'Jo segueixo estudiant: '
+  })[n.job] + pay
+  const [name, , ownOrder] = trades[n.job]
+  const [, others, otherOrder] = trades[n.job === 'pipes' ? 'wood' : 'pipes']
+  if (ownOrder) return 'Soc ' + name + ' i l’encàrrec és del meu ofici' +
+    (n.pay > s.pay ? ': ' : n.pay >= 1500 ? ', però ja tenia el mes ple: ' : ', però encara som massa gent per a tan poca feina: ') + pay
+  return 'Jo soc ' + name + (otherOrder ? ' i aquest encàrrec és per als ' + others : '') + ': ' + pay
 }
 
 function displacement(s, e) {
@@ -226,28 +242,30 @@ function reaction(s, n, e) {
     case 5: return (n.member ? 'Recollim les eines compartides a la nau.' : 'Surto de la botiga amb 240 € menys.') +
       (n.furniture ? ' El Vapor encarrega les taules al barri: vint jornades més de fusteria.' : ' Les taules arriben en un camió de fora. Els fusters perden l’encàrrec que esperaven.') +
       ' En començar el mes 6 es gradua la segona promoció. A ' + job + ' hi ha ' + t.people + ' professionals per a ' + t.orders + ' jornades. ' +
-      (n.job === 'factory' ? 'En Pau em pregunta on ha de deixar el currículum.' : 'Ja no cobro la prestació. Aquest mes facturo ' + n.pay + ' €.')
+      (n.job === 'factory' ? 'Jo continuo a la fàbrica. En Pau em pregunta on ha de deixar el currículum.' : 'Ara soc ' + (n.job === 'wood' ? 'fustera' : 'llaunera') + '. Ja no cobro la prestació: aquest mes facturo ' + n.pay + ' €.')
     case 6: return (n.campaign ? 'Llegeixo les tarifes al ple.' : 'La cooperativa presenta les tarifes sense mi.') +
       (n.sharing ? ' A partir d’ara es reparteixen les hores amb un complement del 25 %.' : ' Els veterans conserven els clients. A la resta ens queda el tauler de la nau.') +
-      ' A ' + job + ', ' + t.living + ' de ' + t.people + ' professionals arriben al mínim. A la porta hi ha un avís: el Vapor vol recuperar el pati.'
+      ' A ' + job + ', ' + t.living + ' de ' + t.people + ' professionals arriben al mínim. ' + effectOnLaia(s, n) + ' A la porta de la nau hi ha un avís: el Vapor vol recuperar el pati.'
     case 7: return (n.game ? 'En Pau em torna una captura del nivell que he acabat. A sota hi ha la foto de la nau.' : 'Després de dues hores de vídeos, obro la foto que m’ha enviat en Pau.') +
       (n.privateGate ? ' Una reixa talla el pas al pati del Vapor. La direcció ha gastat 3 M€ en vigilància. Ja no podem consultar el tauler i les 12 jornades de llauneria del taller es queden en un projecte. Demà ens trobarem al carrer.' :
         ' El Vapor obre el taller al pati. Conservem el tauler i els llauners guanyen 12 jornades. Hi quedem demà amb la plantilla.') +
-      (n.job === 'wood' ? ' Per als fusters, la comanda continua igual.' : '')
+      ' ' + effectOnLaia(s, n)
     case 8: return (n.strike ? 'Explico a l’assemblea què va passar amb el meu equip.' : 'Segueixo la vaga per la ràdio.') +
       (n.protection ? ' El conveni protegeix trenta llocs. La Marta em truca des del vestidor: «Demà hi tornem». ' :
         ' No hi ha conveni. Demà el consell pot suprimir trenta llocs. La Marta, del torn de tarda, em pregunta pel curs.')
     case 9: return (n.honest ? 'La Marta fa escoltar al consell el que cobren els nous professionals.' : 'La Marta els diu que confiem en la reconversió.') +
       (n.factory < s.factory ? (s.job === 'factory' ? ' Aquest cop em toca a mi. Soc una de les trenta persones acomiadades. Passo a cobrar la prestació.' : ' Trenta acomiadaments més. Al bloc ja ajornen les reformes.') :
-        n.furniture > s.furniture ? ' Conserven la plantilla i encarreguen quinze jornades als fusters per reformar el taller.' : ' El conveni aguanta. Els accionistes es reparteixen l’estalvi.')
+        n.furniture > s.furniture ? ' Conserven la plantilla i encarreguen quinze jornades als fusters per reformar el taller.' : ' El conveni aguanta. Els accionistes es reparteixen l’estalvi.') +
+      (s.job === 'factory' && n.job !== 'factory' ? '' : ' ' + effectOnLaia(s, n))
     case 10: return (n.funds === s.funds ? 'Els dos pressupostos tornen al calaix.' : (n.repairs > s.repairs ? 'Els llauners' : 'Els fusters') + ' reben vint-i-cinc jornades.') +
-      (n.pay > s.pay ? ' Passo de cobrar ' + s.pay + ' € a ' + n.pay + ' €.' : ' Jo continuo cobrant ' + n.pay + ' €.') + ' Al vespre arriba un correu del Vapor. Assumpte: «Borsa de suport».'
+      ' ' + effectOnLaia(s, n) + ' Al vespre arriba un correu del Vapor. Assumpte: «Borsa de suport». Potser busquen gent per a les oficines.'
     case 11: return n.job === 'factory' ? (n.office > s.office ? 'Obren deu llocs de suport. Jo continuo a la línia.' : 'No obren cap plaça de suport. Jo continuo a la línia.') +
       (n.applied ? ' Havia enviat el currículum per tenir una sortida si el pròxim cop em toca a mi.' : ' Aquesta nit no he mirat més ofertes.') :
       n.job === 'office' ? 'He tornat a entrar amb una targeta nova. La primera tasca és documentar com faig la feina.' :
       (n.office > s.office ? 'Deu persones recuperen la feina. Jo no soc a la llista.' : 'No han obert cap plaça. Els diners van als accionistes.') +
-      (n.applied ? ' Al portal, al costat del meu currículum, encara hi diu «pendent de lectura».' : ' M’he estalviat una altra nit en blanc.')
-    case 12: return (n.funds === s.funds ? 'El bloc es queda sense brigada.' : 'Les deu jornades de la brigada són per als ' + (n.repairs > s.repairs ? 'llauners.' : 'fusters.')) + ' ' + (n.disconnect ? 'En Pau contesta. Feia mesos que no parlàvem de res que no fos feina.' : 'El vídeo comença amb la mateixa frase de fa un any. Aquesta vegada me la sé de memòria.') +
+      (n.applied ? ' Al portal, al costat del meu currículum, encara hi diu «pendent de lectura».' : ' M’he estalviat una altra nit en blanc.') +
+      ' ' + effectOnLaia(s, n)
+    case 12: return (n.funds === s.funds ? 'El bloc es queda sense brigada.' : 'Les deu jornades de la brigada són per als ' + (n.repairs > s.repairs ? 'llauners.' : 'fusters.')) + ' ' + effectOnLaia(s, n) + ' ' + (n.disconnect ? 'En Pau contesta. Feia mesos que no parlàvem de res que no fos feina.' : 'El vídeo comença amb la mateixa frase de fa un any. Aquesta vegada me la sé de memòria.') +
       (n.pay >= 1200 ? ' Puc pagar el lloguer. Encara em costa fer plans.' : ' Torno a treure la calculadora. Em falten ' + (1200 - n.pay) + ' € aquest mes.')
   }
 }
