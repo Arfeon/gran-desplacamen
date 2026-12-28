@@ -89,6 +89,12 @@ function contractVoice(s, role) {
   return { title, text: scene + '\n\n' + stakes }
 }
 
+// The company and the block never commission the same thing. Each list alternates carpentry and plumbing.
+const vaporOrders = ['taules de reunions', 'lavabos', 'prestatgeries', 'fonts d’aigua', 'taquilles', 'escalfadors',
+  'taulells modulars', 'circuits de refrigeració', 'mobles del menjador', 'bombes d’aigua', 'bancs dels vestidors', 'desguassos']
+const blockOrders = ['portes', 'baixants', 'finestres', 'calderes', 'armaris', 'aixetes',
+  'mobles modulars', 'canonades prefabricades', 'cuines', 'radiadors', 'persianes', 'dutxes']
+
 function futureChoices(s, role = 'Laia') {
   let [title, text, label, , kind] = evenings[s.turn - 13]
   if (s.turn >= 19 && !s.madeSite) text = text.replace('La noia del web', 'La noia del taller que em va demanar el web')
@@ -113,9 +119,8 @@ function futureChoices(s, role = 'Laia') {
   const wood = s.turn % 4 === 1 || s.turn % 4 === 2
   const field = wood ? 'furniture' : 'repairs'
   const trade = wood ? 'fusteria' : 'llauneria'
-  const order = ['portes', 'baixants', 'finestres', 'calderes', 'armaris', 'aixetes',
-    'mobles modulars', 'canonades prefabricades', 'cuines', 'radiadors', 'persianes', 'dutxes'][Math.floor((s.turn - 13) / 2)]
   const publicWorks = institution(s.turn) === 'Govern'
+  const order = (publicWorks ? blockOrders : vaporOrders)[Math.floor((s.turn - 13) / 2)]
   const robot = s.turn >= 25
   const contract = publicWorks ? 'El bloc vol renovar ' + order + '. ' + (s.funds < 5 ? 'No hi ha prou pressupost per dur-ho a votació.' : 'Calen 51 vots. Les obres duren quatre mesos.') :
     'El Vapor renova ' + order + '. ' + (robot ? 'La línia robotitzada pot substituir vuit jornades de ' + trade + ' cada mes.' +
@@ -154,12 +159,12 @@ function contractAftermath(role, c, delta, ballot, next, sector) {
     if (ballot && !ballot.approved) return 'Núria · Em falten ' + (51 - ballot.votes) + ' vots. ' + deferredWork[order]
     if (c.publicWorks && !delta) return 'Núria · ' + (next.funds < 5 ? 'Sense partida, no hi ha votació. ' : 'He reservat els diners. ') + deferredWork[order]
     if (delta < 0) return 'Núria · ' + ({
-      'mobles modulars': 'El vídeo de la fira acaba amb aplaudiments. El primer avís de cancel·lació ha arribat abans que s’acabessin.',
-      'canonades prefabricades': 'Els autònoms em porten els contractes. El Vapor hi figura com a client. No els ha de donar cap carta d’acomiadament.',
-      cuines: 'A l’oficina em demanen un acomiadament per obrir expedient. Quina carta pot portar algú que ha deixat de rebre trucades?',
-      radiadors: 'Al registre no hi ha cap baixa nova. A la plataforma hi ha vuit jornades menys per repartir.',
-      persianes: 'L’institut encara espera la meva recomanació. He ratllat la frase «un ofici per sempre».',
-      dutxes: 'Afegeixo els instal·ladors a la llista de la funcionària. No caben al full del traspàs.'
+      'taulells modulars': 'El vídeo de la fira acaba amb aplaudiments. El primer avís de cancel·lació ha arribat abans que s’acabessin.',
+      'circuits de refrigeració': 'Els autònoms em porten els contractes. El Vapor hi figura com a client. No els ha de donar cap carta d’acomiadament.',
+      'mobles del menjador': 'A l’oficina em demanen un acomiadament per obrir expedient. Quina carta pot portar algú que ha deixat de rebre trucades?',
+      'bombes d’aigua': 'Al registre no hi ha cap baixa nova. A la plataforma hi ha vuit jornades menys per repartir.',
+      'bancs dels vestidors': 'L’institut encara espera la meva recomanació. He ratllat la frase «un ofici per sempre».',
+      desguassos: 'Afegeixo els instal·ladors a la llista de la funcionària. No caben al full del traspàs.'
     })[order]
     if (!delta) return 'Núria · La compra de ' + order + ' se’n va fora. Al registre no hi consta cap acomiadament. Eren encàrrecs, no nòmines.'
     return 'Núria · ' + (c.publicWorks ? 'He signat la partida de ' : 'En Bernat ha encarregat al barri la feina de ') + order +
@@ -176,12 +181,12 @@ function contractAftermath(role, c, delta, ballot, next, sector) {
     (next.margin < 20 ? 'Em falten ' + (20 - next.margin) + ' M€ per arribar al mínim del consell.' : 'Conservo el marge que em demanen. El taller em pregunta per la renovació.')
   if (!delta) return 'Bernat · Comprem fora. A la carpeta de ' + order + ' hi escric «3 M€ d’estalvi». No hi adjunto el pressupost del barri.'
   return 'Bernat · ' + ({
-    'mobles modulars': 'He aprovat la compra del braç. El vídeo de la prova ja corre per l’escola. Encara no he trucat al taller.',
-    'canonades prefabricades': 'El pressupost del taller incloïa les guàrdies. El del fabricant, no. M’he apuntat el telèfon d’urgències.',
-    cuines: 'La màquina ja té les mides de totes les cuines. M’ha trucat qui les va prendre per saber quan torna. He deixat sonar el telèfon.',
-    radiadors: 'Ara depenem del fabricant fins i tot per canviar una vàlvula. Els sis milions, en canvi, els puc apuntar avui.',
-    persianes: 'A l’institut he dit que cal aprendre a adaptar-se. De tornada he signat la baixa de vuit jornades del taller que acull els alumnes.',
-    dutxes: 'Última compra. Al resum del consell hi consten sis milions més i cap acomiadament. Els instal·ladors facturaven a part.'
+    'taulells modulars': 'He aprovat la compra del braç. El vídeo de la prova ja corre per l’escola. Encara no he trucat al taller.',
+    'circuits de refrigeració': 'El pressupost del taller incloïa les guàrdies. El del fabricant, no. M’he apuntat el telèfon d’urgències.',
+    'mobles del menjador': 'La màquina ja té totes les mides del menjador. M’ha trucat qui les va prendre per saber quan torna. He deixat sonar el telèfon.',
+    'bombes d’aigua': 'Ara depenem del fabricant fins i tot per canviar una vàlvula. Els sis milions, en canvi, els puc apuntar avui.',
+    'bancs dels vestidors': 'A l’institut he dit que cal aprendre a adaptar-se. De tornada he signat la baixa de vuit jornades del taller que acull els alumnes.',
+    desguassos: 'Última compra. Al resum del consell hi consten sis milions més i cap acomiadament. Els instal·ladors facturaven a part.'
   })[order]
 }
 
@@ -240,7 +245,7 @@ function futureTurn(s, role, index, voting) {
   const headline = actor + ' · ' + (ballot && !ballot.approved ? 'Proposta rebutjada' : policy)
   const line = 'Encàrrec: ' + c.order + '. ' + (ballot ? ballot.votes + '/100 vots. ' : '') +
     (pressure && c.robot && delta > 0 ? 'Després de sentir la Laia a l’institut, en Bernat ha reservat aquesta comanda per als tallers. ' : '') +
-    (ending ? 'S’acaba el contracte: ' + ending.order + ' (−' + ending.days + ' jornades). ' : '') +
+    (ending ? 'S’acaba l’encàrrec de fa quatre mesos, ' + ending.order + ': −' + ending.days + ' jornades. ' : '') +
     (delta > 0 ? 'Entren ' + delta + ' jornades mensuals de ' + c.trade + ' durant quatre mesos.' :
       delta < 0 ? 'El robot assumeix vuit jornades mensuals de ' + c.trade + '. Ja no sortiran al tauler.' : 'No entra cap encàrrec nou.') +
     '\n\n' + (role === 'Laia' ? 'Laia · ' + voice : contractAftermath(role, c, delta, ballot, next, t))
