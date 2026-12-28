@@ -150,11 +150,7 @@ function render() {
   el('echo').textContent = ''
   el('endings').replaceChildren()
   document.body.classList.toggle('street', !!scene)
-  el('journal').replaceChildren(...s.history.map(entry => {
-    const li = document.createElement('li')
-    li.textContent = entry
-    return li
-  }))
+  el('journal').replaceChildren(...s.history.map(journalEntry).reverse())
   const actions = el('actions')
   actions.replaceChildren()
   handlers = []
@@ -291,9 +287,26 @@ function render() {
   }
 }
 
+// One foldable entry per month. The newest comes first and starts open.
+function journalEntry(entry, i, entries) {
+  const [title, ...lines] = entry.split('\n')
+  const item = document.createElement('li')
+  const month = document.createElement('details')
+  const heading = document.createElement('summary')
+  heading.textContent = monthLabel(i + 1) + ' · ' + title
+  month.open = i === entries.length - 1
+  month.append(heading, lines.join('\n'))
+  item.append(month)
+  return item
+}
+
 function jobName(s) {
   return { factory: 'Programadora', office: 'Suport tècnic', waiting: 'A l’atur',
     course: 'En formació', pipes: 'Llaunera', wood: 'Fustera' }[s.job]
+}
+
+function monthLabel(month) {
+  return 'Mes ' + month
 }
 
 el('role').onchange = event => {
